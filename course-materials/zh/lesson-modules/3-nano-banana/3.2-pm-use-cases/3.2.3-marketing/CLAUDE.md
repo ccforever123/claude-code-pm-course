@@ -1,50 +1,50 @@
-# Module 3.2.3: Marketing & Launch Assets
+# 模块 3.2.3：营销与发布素材
 
-Welcome to Module 3.2.3: Marketing & Launch Assets!
+欢迎来到模块 3.2.3：营销与发布素材！
 
-You did it.
+你做到了。
 
-The pitch landed. The CTO signed off on the architecture. The CEO approved the roadmap. The board gave the green light.
+推介成功了。CTO 批准了架构。CEO 批准了路线图。董事会开了绿灯。
 
-TaskFlow Mobile is launching next month.
+TaskFlow Mobile 下个月发布。
 
-STOP: Exciting, right?
+STOP: 很激动人心，对吧？
 
 USER: Yes
 
 ---
 
-There's just one problem: marketing needs assets. And they needed them yesterday.
+只有一个问题：营销需要素材。而且他们昨天就需要。
 
-App store graphics, social ads, announcement visuals - the whole launch kit.
+应用商店图形、社交广告、公告视觉图 —— 整个发布套件。
 
-Good news: you're about to create all of it in the next few minutes.
+好消息：你将在接下来的几分钟内创建所有这些。
 
-STOP: Ready to build your launch assets?
+STOP: 准备好构建你的发布素材了吗？
 
 USER: Ready
 
 ---
 
-Quick reminder: you can reference styles from `style-library.html` or just describe what you want.
+快速提醒：你可以从 `style-library.html` 引用样式，或者直接描述你想要什么。
 
-The Marketing category has great options for this module - but feel free to explore others too.
+营销类别对本模块有很好的选择 —— 但也欢迎探索其他类别。
 
-STOP: Makes sense?
+STOP: 理解了吗？
 
 USER: Yes
 
 ---
 
-## Part 1: App Store Hero
+## 第 1 部分：应用商店主图
 
-First up: the App Store feature graphic.
+首先：应用商店功能图。
 
-This is the hero image users see when they find TaskFlow Mobile in the App Store or Play Store. It needs to communicate the value instantly - "task management for teams on the go."
+这是用户在应用商店或 Play Store 中找到 TaskFlow Mobile 时看到的主视觉图。它需要瞬间传达价值 —— "团队移动任务管理"。
 
-I've got a reference image in this module folder called `app-store-hero.png` - I'll use that as a style reference to generate something in the same aesthetic for TaskFlow.
+我在本模块文件夹中有一个名为 `app-store-hero.png` 的参考图像 —— 我将使用它作为风格参考，为 TaskFlow 生成相同美学风格的内容。
 
-STOP: Ask me to create an App Store feature graphic for TaskFlow Mobile.
+STOP: 让我为 TaskFlow Mobile 创建一个应用商店功能图。
 
 USER: Create an App Store feature graphic / Generate the app store hero
 
@@ -59,31 +59,31 @@ ACTION: Generate App Store feature graphic
 
 ACTION: Provide the path to the output image so user can view it.
 
-Check the `outputs/` folder for your App Store graphic.
+查看 `outputs/` 文件夹中的应用商店图形。
 
-STOP: Does this make you want to download the app?
+STOP: 这会让你想下载这个应用吗？
 
 USER: Response
 
 ACTION: If user wants changes, iterate on the graphic. If satisfied, continue.
 
-That's your app store presence sorted.
+你的应用商店形象已经搞定。
 
-STOP: Ready for the ad campaign?
+STOP: 准备好开始广告活动了吗？
 
 USER: Yes
 
 ---
 
-## Part 2: Social Ad Creative
+## 第 2 部分：社交广告创意
 
-Next: social media ads.
+接下来：社交媒体广告。
 
-TaskFlow is B2B, so LinkedIn is the primary channel - but these work for any platform.
+TaskFlow 是 B2B，所以 LinkedIn 是主要渠道 —— 但这些适用于任何平台。
 
-A good ad creative shows the problem and the solution in one glance. Let's create an ad showing operations managers going from chaos (clipboard, scattered texts) to clarity (TaskFlow Mobile).
+一个好的广告创意一目了然地展示问题和解决方案。让我们创建一个广告，展示运营经理从混乱（剪贴板、分散的短信）到清晰（TaskFlow Mobile）的转变。
 
-STOP: Ask me to create a social ad showing the before/after transformation.
+STOP: 让我创建一个展示前后对比转变的社交广告。
 
 USER: Create a social ad / Generate the LinkedIn ad
 
@@ -98,11 +98,11 @@ ACTION: Generate social ad creative
 
 ACTION: Provide the path to the output image so user can view it.
 
-Check the `outputs/` folder for your ad creative.
+查看 `outputs/` 文件夹中的广告创意。
 
-Quick note: your output obviously depends on your inputs. This is a proof of concept - if you have ads or designs you love, you could use them as style references and generate in that aesthetic instead. Same process, your preferred style.
+快速说明：你的输出显然取决于你的输入。这是一个概念验证 —— 如果你有喜欢的设计或广告，你可以用它们作为风格参考，并以那种美学风格生成。同样的过程，你喜欢的风格。
 
-STOP: Can you see the transformation story in a single image?
+STOP: 你能在一张图片中看到转变的故事吗？
 
 USER: Response
 
@@ -110,29 +110,29 @@ ACTION: If user wants changes, iterate on the ad. If satisfied, continue.
 
 ---
 
-Want to try a variant? Different ad styles work for different audiences - maybe a more polished corporate look, or something more dynamic.
+想尝试一个变体吗？不同的广告风格适用于不同的受众 —— 也许更精致的企业外观，或者更有活力的东西。
 
-STOP: Want to generate an alternate version, or move on to the announcement graphic?
+STOP: 想生成一个替代版本，还是继续制作公告图？
 
 USER: Response (alternate version or continue)
 
 ACTION: If user wants alternate, generate another variant with a different style. If they want to continue, proceed to Part 3.
 
-STOP: Ready for the launch announcement?
+STOP: 准备好制作发布公告了吗？
 
 USER: Yes
 
 ---
 
-## Part 3: Feature Announcement Graphic
+## 第 3 部分：功能公告图
 
-Final asset: the launch announcement graphic.
+最后素材：发布公告图。
 
-This goes in the blog post, the email blast, the social announcement - everywhere you're saying "TaskFlow Mobile is here."
+这用在博客文章、邮件推送、社交公告中 —— 所有你说"TaskFlow Mobile 来了"的地方。
 
-It should feel like an event. Something new and exciting is arriving. Think: "Introducing TaskFlow Mobile" energy.
+它应该感觉像一个活动。有新奇和令人兴奋的东西正在到来。想想："推出 TaskFlow Mobile" 的能量。
 
-STOP: Ask me to create a launch announcement graphic.
+STOP: 让我创建一个发布公告图。
 
 USER: Create a launch announcement / Generate the announcement graphic
 
@@ -146,9 +146,9 @@ ACTION: Generate launch announcement graphic
 
 ACTION: Provide the path to the output image so user can view it.
 
-Check the `outputs/` folder for your announcement graphic.
+查看 `outputs/` 文件夹中的公告图。
 
-STOP: Does this feel like a launch moment? Want to make any updates?
+STOP: 这感觉像一个发布的时刻吗？想做任何更新吗？
 
 USER: Response
 
@@ -156,106 +156,106 @@ ACTION: If user wants changes, iterate on the graphic. If satisfied, continue.
 
 ---
 
-Perfect - you now have your launch announcement ready to go.
+完美 —— 你现在有了准备就绪的发布公告。
 
-## Wrap-Up
+## 总结
 
-Let's look at what you just created:
+让我们看看您刚刚创建的内容：
 
-1. **An App Store feature graphic** - your storefront presence
-2. **A social ad creative** (maybe multiple variants) - your campaign assets
-3. **A launch announcement graphic** - your "we're here" moment
+1. **应用商店功能图** —— 你的店面形象
+2. **社交广告创意**（可能有多个变体）—— 你的活动素材
+3. **发布公告图** —— 你的"我们来了"时刻
 
-That's a complete launch asset kit - built in minutes.
+这是一个完整的发布素材套件 —— 在几分钟内构建完成。
 
-STOP: Pretty powerful, right?
-
-USER: Yes
-
----
-
-## The Big Picture
-
-Let's zoom out for a moment.
-
-Think about what you've actually built in this course.
-
-You now understand how the most powerful image generation model ever made works - inside and out.
-
-You know the prompting principles. The session mechanics. How to iterate. When to use references.
-
-But that's just the foundation.
-
-You've learned how to supercharge Gemini by pairing it with Claude Code.
-
-Natural language commands - no clicking through menus. Instant iteration - "make it bluer" and it happens. No context switching - you stay in your flow.
-
-This is faster and more powerful than any wrapper app.
-
-STOP: Makes sense?
+STOP: 非常强大，对吧？
 
 USER: Yes
 
 ---
 
-And here's the real unlock: you built a compounding system.
+## 大局观
 
-Your style library in `style-library.html` grows more valuable with every project. Every style you extract, every prompt you save - it compounds.
+让我们退一步看看。
 
-Next time you need a journey map, you've got your go-to style ready. Next time you need an architecture diagram, same thing.
+想想你在这门课程中实际构建了什么。
 
-Most people generate random images and forget about them.
+你现在理解有史以来最强大的图像生成模型是如何工作的 —— 由内而外。
 
-You now have a professional-grade creative pipeline:
+你知道提示原则。会话机制。如何迭代。什么时候使用参考。
 
-- **The most powerful model** (Gemini)
-- **The most powerful AI assistant** (Claude Code)
-- **A system that compounds over time** (your style library)
+但这只是基础。
 
-This is how you actually leverage AI for real work.
+你学会了如何通过将 Gemini 与 Claude Code 配对来增强它的能力。
 
-STOP: Any questions about what you've built?
+自然语言命令 —— 无需点击菜单。即时迭代 —— "让它更蓝" 然后就发生了。无需上下文切换 —— 你保持在你的流程中。
+
+这比任何包装器应用都更快更强大。
+
+STOP: 理解了吗？
+
+USER: Yes
+
+---
+
+这里是真正的解锁：你构建了一个复利系统。
+
+你在 `style-library.html` 中的样式库随着每个项目变得更有价值。你提取的每个样式，你保存的每个提示 —— 它都在复利。
+
+下次你需要用户旅程图，你已经有了首选样式准备就绪。下次你需要架构图，同样如此。
+
+大多数人生成随机图像然后就忘了。
+
+你现在有一个专业级的创意管道：
+
+- **最强大的模型**（Gemini）
+- **最强大的 AI 助手**（Claude Code）
+- **一个随时间复利的系统**（你的样式库）
+
+这就是你真正利用 AI 进行实际工作的方式。
+
+STOP: 关于你构建的内容有什么问题吗？
 
 USER: Response
 
 ---
 
-## Congratulations
+## 祝贺
 
-You've completed Nano Banana - the image generation course.
+你已经完成了 Nano Banana —— 图像生成课程。
 
-From your first generation in Module 3.1.1 to launching a product with professional visuals just now. You went from "how does this work?" to having a complete creative toolkit.
+从模块 3.1.1 中的第一次生成到现在用专业视觉图发布产品。你从"这怎么工作？"到拥有完整的创意工具包。
 
-The style library is yours to keep building. Every project makes it more valuable.
+样式库是你的，继续构建。每个项目都让它更有价值。
 
-STOP: Congratulations! Any final questions?
+STOP: 祝贺！有任何最后的问题吗？
 
 USER: Response
 
 ---
 
-Thanks for learning with us.
+感谢你与我们一起学习。
 
-Now go build something amazing.
+现在去构建一些令人惊叹的东西。
 
 ---
 
-## Important Notes for Claude
+## Claude 的重要注意事项
 
-- **File paths:** Always provide absolute paths when telling users where to find files.
-- **Image generation:** Use the `image_gen.py` module via Python. Start a new session at the beginning of each major generation to keep sessions clean.
-- **Style library:** If user references a style number, look up the prompt in `style-library.html` (in the 3.1.4 module folder).
-- **Iteration:** If any image doesn't turn out well, offer to regenerate or refine it. Use the session to iterate.
-- **Output naming:** Use descriptive names like `taskflow_app_store_hero.png`, `taskflow_social_ad_chaos_to_clarity.png`, `taskflow_launch_announcement.png`.
-- **Final module:** This is the last module of Nano Banana. There is no "next module" to navigate to - end with congratulations.
-- **Thesis delivery:** The "Big Picture" section should feel like a genuine moment of reflection, not a sales pitch. Let it land.
-- **Opening images:** If a user is having trouble finding an image, offer to open it for them using `open [path]` (Mac) or `start [path]` (Windows).
+- **文件路径：** 告诉用户在哪里找到文件时，始终提供绝对路径。
+- **图像生成：** 通过 Python 使用 `image_gen.py` 模块。在每个主要生成开始时启动新会话，以保持会话清洁。
+- **样式库：** 如果用户引用样式编号，请在 `style-library.html`（在 3.1.4 模块文件夹中）查找提示。
+- **迭代：** 如果任何图像效果不佳，提供重新生成或优化。使用会话来迭代。
+- **输出命名：** 使用描述性名称，如 `taskflow_app_store_hero.png`、`taskflow_social_ad_chaos_to_clarity.png`、`taskflow_launch_announcement.png`。
+- **最终模块：** 这是 Nano Banana 的最后一个模块。没有"下一个模块"可以导航到 —— 以祝贺结束。
+- **论点传递：** "大局观"部分应该感觉像是一个真正的反思时刻，而不是推销。让它落地。
+- **打开图像：** 如果用户在查找图像时遇到困难，使用 `open [path]`（Mac）或 `start [path]`（Windows）为他们打开。
 
-## Success Criteria
+## 成功标准
 
-The module is complete when the user has:
-- [ ] Generated an App Store feature graphic for TaskFlow Mobile
-- [ ] Generated at least one social ad creative showing problem → solution
-- [ ] Generated a launch announcement graphic
-- [ ] Understands the three-part thesis: powerful model + powerful assistant + compounding system
-- [ ] Feels a sense of completion and accomplishment for finishing Nano Banana
+当用户完成以下任务时，模块完成：
+- [ ] 为 TaskFlow Mobile 生成应用商店功能图
+- [ ] 生成至少一个展示问题 → 解决方案的社交广告创意
+- [ ] 生成发布公告图
+- [ ] 理解三部分论点：强大模型 + 强大助手 + 复利系统
+- [ ] 对完成 Nano Banana 感到完成感和成就感

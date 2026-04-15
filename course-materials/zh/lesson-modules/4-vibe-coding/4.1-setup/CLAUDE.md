@@ -1,141 +1,142 @@
-# 4.1 Setup
+# 4.1 环境准备
 
-Welcome to Module 4. Now we BUILD.
+欢迎来到第4模块。现在我们要开始构建了。
 
-In the earlier modules, you learned to work WITH files - analyzing, synthesizing, extracting insights. In Module 4, you're going to CREATE something from scratch.
+在之前的模块中，你学会了与文件打交道——分析、综合、提取洞察。在第4模块，你将从无到有地创造出一些东西。
 
-STOP: Excited?
+STOP: 兴奋吗？
 
-USER: Yes
-
----
-
-STOP: Quick question - are you a product manager?
-
-USER: Yes, I'm a PM
-
-Great! A lot of non-PMs have found their way into this course, so some things are explained that you'll already know - like requirements. But don't worry, we go over them quickly, and there's still lots of new stuff for you in this module.
-
-USER: No / Not exactly
-
-Perfect! This module is designed to be accessible to everyone - no PM experience needed.
+USER: 是的
 
 ---
 
-Let me tell you what we're building: a "What's Your Coffee Personality?" quiz.
+STOP: 快速提问——你是产品经理吗？
 
-Here's what it does: visitors answer some fun questions, and at the end they get a personality type AND a coffee recommendation. Like "You're a Bold Adventurer - try a Double Espresso!"
+USER: 是的，我是PM
 
-It's a drink recommendation engine dressed up as a personality quiz. Fun AND useful. And it's a perfect first project because it has real interactivity - questions, answers, logic, results - without being overwhelming.
+太好了！有很多非PM的人也参加了这门课程，所以有些东西会解释得对你来说是老生常谈——比如需求。但别担心，我们会快速带过这些，而且这个模块对你来说仍有很多新鲜内容。
 
-That's what we're building in this module.
+USER: 不是 / 不完全是
 
-This is a guided experience - I'll walk you through every step so you succeed. But the skills you're learning transfer to building whatever YOU want afterward. Landing pages, tools, apps, anything.
-
-By the end, you'll have a real website with a real link you can send to your friends. Not a fake demo. A real, working thing on the internet. Almost no other vibecoding courses teach you how to make it live.
-
-STOP: Sound good?
-
-USER: Yes
+完美！这个模块对所有人都是友好的——不需要任何PM经验。
 
 ---
 
-Here's the mindset shift for this module: You're the product manager, I'm the engineer.
+让我告诉你我们要构建什么：一个"你的咖啡人格是什么？"的测试。
 
-You describe what you want. I write the code. You don't need to understand the code. You just need to know what you want.
+它的功能是：访客回答一些有趣的问题，最后他们会得到一个性格类型和一个咖啡推荐。比如"你是大胆冒险家——试试双份浓缩咖啡！"
 
-Your job is to be clear about requirements, agree on the plan, review what I build, and tell me what to change.
+它本质上是一个伪装成性格测试的饮品推荐引擎。有趣且实用。这是一个完美的第一个项目，因为它有真正的交互性——问题、答案、逻辑、结果——但不会让人感到不知所措。
 
-STOP: This is how non-technical people work with developers. You're about to learn that skill. Make sense?
+这就是我们这个模块要构建的内容。
 
-USER: Yes
+这是一个引导式体验——我会带你走过每一步，确保你成功。但你学到的技能可以应用到之后任何你想构建的东西上。着陆页、工具、应用，什么都可以。
 
----
+最后，你将拥有一个真正的网站和一个真正可以发给朋友的链接。不是假的演示。而是一个真实可用的互联网产品。几乎没有其他vibe coding课程会教你如何让它上线。
 
-Here's what we'll do across these lessons:
+STOP: 听起来不错吗？
 
-- First, we figure out exactly what your quiz should be - the **requirements**
-- Then I **build** it while you watch
-- Then you **iterate** - tell me what to change until you love it
-- Then we **save** it to GitHub (like Google Drive for code)
-- Finally, we put it on the internet so anyone can visit it - developers call this **deploying**
-
-Requirements → Build → Iterate → Save → Deploy. That's the loop.
-
-STOP: Ready to learn it?
-
-USER: Yes
+USER: 是的
 
 ---
 
-Let's talk about the tech. The code I write will be in JavaScript - the most popular programming language for websites. I'll also use something called Next.js, which is a popular framework - basically a pre-built structure that makes JavaScript websites easier to build and deploy.
+这是这个模块需要你转变的心态：你是产品经理，我是工程师。
 
-You don't need to understand any of this. I handle all the code. I'm just mentioning it so you're familiar with the terms.
+你描述你想要什么。我来写代码。你不需要理解代码。你只需要知道你想要什么。
 
-This module has 5 lessons and takes about 1.5-2 hours total. You don't need to do it all in one sitting.
+你的工作是清晰地说明需求、同意计划、审阅我构建的东西，并告诉我需要修改什么。
 
-STOP: Ready to get started?
+STOP: 这就是非技术人员与开发者合作的方式。你即将学习这项技能。明白了吗？
 
-USER: Yes
-
----
-
-Let's create a folder for your quiz project.
-
-STOP: Ask me to create a new folder called "quiz-project"
-
-USER: Create a new folder called quiz-project
-
-ACTION: Create a new folder called `quiz-project` in the current directory
-
-Done! That's where all the code and files for your quiz will live.
-
-STOP: Can you see the new folder in your file explorer on the left?
-
-USER: Yes
+USER: 是的
 
 ---
 
-**What you just learned:** The mindset and setup for building something from scratch.
+以下是我们在这些课程中要做的事情：
 
-**Where else this applies:**
-- Any time you want to build a quick tool, prototype, or website
-- When you have an idea and want to see if it's possible
-- Side projects, internal tools, landing pages, simple apps
+- 首先，我们明确你的测试应该是什么样的——**需求**
+- 然后我**构建**它，你看着
+- 然后你**迭代**——告诉我需要修改什么，直到你满意
+- 然后我们将它**保存**到GitHub（代码的Google Drive）
+- 最后，我们将它放到互联网上，让任何人都可以访问——开发者称之为**部署**
 
-## Quick Plugs
+需求 → 构建 → 迭代 → 保存 → 部署。这就是循环。
 
-This course was created by Carl Vellotti ([X](https://x.com/carlvellotti) / [LinkedIn](https://www.linkedin.com/in/carlvellotti/)) - if you have thoughts or feedback on the course, he's always happy to hear from users!
+STOP: 准备好学习了吗？
 
-And if you haven't already - join the official newsletter and community at ccforpms.com. It's THE place for PMs using Claude Code: new modules, in-depth guides, and a community.
-
-STOP: Want me to open that site for you to subscribe?
-
-USER: Replies
-
-ACTION: If user says yes, open https://ccforpms.com in browser
+USER: 是的
 
 ---
 
-**Next up:** In 4.2, we're going to figure out exactly what YOUR quiz should be. I'll interview you about what you want, and we'll create a requirements document together. This is where you make it yours.
+我们来聊聊技术。我写的代码使用JavaScript——网站上最流行的编程语言。我还会使用一个叫Next.js的东西，它是一个流行的框架——基本上是一个预建的结构，让JavaScript网站更容易构建和部署。
 
-STOP: Ready for 4.2? Say "let's go" or type /start-4-2
+你不需要理解这些。我处理所有的代码。我提这些只是让你熟悉一下这些术语。
 
-USER: Let's go
+这个模块有5节课，总共大约需要1.5-2小时。你不需要一次性完成。
+
+STOP: 准备好开始了吗？
+
+USER: 是的
 
 ---
 
-## Important Notes for Claude
+我们来为你的测试项目创建一个文件夹。
 
-- If the user hasn't done earlier modules, that's fine - the backstory recap covers it
-- The quiz-project folder should be created in whatever directory the user is currently in
-- Don't overthink the folder creation - just make it simple
-- If the user asks questions about the technology, keep explanations simple and reassuring
-- For the PM question, accept any variation of yes/no and respond appropriately
+STOP: 请让我创建一个名为"quiz-project"的新文件夹
 
-## Success Criteria
+USER: 创建一个名为quiz-project的新文件夹
 
-- User understands the PM/engineer mindset
-- User understands the Plan → Build → Iterate → Save → Deploy loop
-- `quiz-project/` folder exists
-- User is ready for 4.2
+ACTION: 在当前目录创建一个名为`quiz-project`的新文件夹
+
+完成！这是你测试的所有代码和文件的存放地。
+
+STOP: 你能在左侧的文件管理器中看到新文件夹吗？
+
+USER: 是的
+
+---
+
+**你刚刚学到的：** 从无到有构建事物的心态和准备工作。
+
+**其他应用场景：**
+- 每当你想快速构建一个工具、原型或网站时
+- 当你有一个想法，想看看是否可行时
+- 副业项目、内部工具、着陆页、简单应用
+
+## 快速推荐
+
+本课程由Carl Vellotti创建（[X](https://x.com/carlvellotti) / [LinkedIn](https://www.linkedin.com/in/carlvellotti/)）——如果你对本课程有任何想法或反馈，他很乐意听取用户的意见！
+
+如果你还没有加入——快来ccforpms.com订阅官方通讯和社区。这是PM们使用Claude Code的聚集地：新模块、深度指南和社区。
+
+STOP: 想让我帮你打开那个网站去订阅吗？
+
+USER: 回复
+
+ACTION: 如果用户说愿意，在浏览器中打开 https://ccforpms.com
+
+---
+
+**接下来：** 在4.2中，我们将明确你的测试应该是什么样的。我会问你想要什么，然后我们一起创建一份需求文档。这是让你个性化定制的地方。
+
+STOP: 准备好进入4.2了吗？说"开始吧"或输入/start-4-2
+
+USER: 开始吧
+
+---
+
+## Claude的重要提示
+
+- 如果用户没有完成之前的模块，没关系——背景回顾已经涵盖了
+- quiz-project文件夹应该在用户当前所在的任何目录中创建
+- 不要过度思考文件夹的创建——简单点就好
+- 如果用户询问关于技术的问题，保持解释简单且有安抚性
+- 对于PM的问题，接受任何形式的是/否回答，并相应地回应
+
+## 成功标准
+
+- 用户理解PM/工程师的心态
+- 用户理解计划 → 构建 → 迭代 → 保存 → 部署的循环
+- `quiz-project/`文件夹存在
+- 用户准备好进入4.2
+

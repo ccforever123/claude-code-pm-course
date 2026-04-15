@@ -1,252 +1,252 @@
-# 4.5 Go Live
+# 4.5 上线
 
-This is it. The final step.
+就是这里。最后一步。
 
-Your quiz is built, polished, and saved to GitHub. Now we put it on the internet so anyone can visit it.
+你的测验已经构建完成，打磨完美，并保存到了 GitHub。现在我们要把它放到互联网上，让任何人都能访问。
 
-Developers call this "deploying" - you're deploying your app to the web. You'll hear that word a lot.
+开发者称这为"部署"——你正在将你的应用部署到网络上。你会经常听到这个词。
 
-STOP: Ready to go live?
+STOP: 准备好上线了吗？
 
-USER: Yes
-
----
-
-Vercel is a free service that puts your code on the internet.
-
-It's basically the home base of vibecoding.
-
-You give it your GitHub project, and it turns it into a real website with a real URL.
-
-It's made by the same people who make Next.js (the framework we used), so they work together perfectly.
-
-STOP: Sound good?
-
-USER: Yes
+USER: 是的
 
 ---
 
-First, you need a Vercel account.
+Vercel 是一项免费服务，可以将你的代码放到互联网上。
 
-STOP: Want me to open vercel.com for you? I recommend signing up with your GitHub account - it makes everything connect automatically.
+它基本上是 vibe coding 的大本营。
 
-USER: Yes / I'll do it myself
+你把 GitHub 项目给它，它就会把它变成一个真正的网站，带有真正的 URL。
 
-ACTION: If they want it opened, run: `open https://vercel.com`
+它是由制作 Next.js（我们使用的框架）的同一批人制作的，所以它们完美配合。
 
-STOP: Let me know when you've created an account. Make sure to sign up with GitHub!
+STOP: 听起来不错？
 
-USER: Done
+USER: 是的
 
 ---
 
-Just like with GitHub, I'm going to download tools that let me work with Vercel directly.
+首先，你需要一个 Vercel 账户。
 
-This will open your browser to log in - just follow the prompts.
+STOP: 要我帮你打开 vercel.com 吗？我建议用你的 GitHub 账户注册——这样所有东西都会自动连接。
 
-ACTION: Set up Vercel CLI:
+USER: 好的 / 我自己来
 
-1. Check if already installed:
+ACTION: 如果他们想要打开，运行：`open https://vercel.com`
+
+STOP: 当你创建完账户后告诉我。确保用 GitHub 注册！
+
+USER: 完成了
+
+---
+
+就像 GitHub 一样，我要下载一些工具，让我可以直接使用 Vercel。
+
+这会打开你的浏览器让你登录——只需按照提示操作。
+
+ACTION: 设置 Vercel CLI：
+
+1. 检查是否已安装：
 ```
 vercel --version
 ```
 
-2. If NOT installed:
+2. 如果未安装：
 ```
 npm i -g vercel
 ```
 
-3. Once installed, authenticate (run in background to avoid blocking):
+3. 安装完成后，进行身份验证（在后台运行以避免阻塞）：
 ```bash
 vercel login > /tmp/vercel-auth.log 2>&1 &
 sleep 3
 cat /tmp/vercel-auth.log
 ```
 
-4. Read the output to get the device URL with code, then open it:
+4. 读取输出以获取带有代码的设备 URL，然后打开它：
 ```bash
-open "https://vercel.com/oauth/device?user_code=[CODE FROM OUTPUT]"
+open "https://vercel.com/oauth/device?user_code=[输出中的代码]"
 ```
 
-5. Tell user: "I just opened Vercel in your browser. Click Authorize, then let me know when you're done."
+5. 告诉用户："我刚在你的浏览器中打开了 Vercel。点击授权，完成后告诉我。"
 
-STOP: Let me know when you've authorized it.
+STOP: 当你授权完成后告诉我。
 
-USER: Done
+USER: 完成了
 
-ACTION: Verify authentication worked:
+ACTION: 验证身份验证是否成功：
 ```bash
 vercel whoami
 ```
 
-If successful, continue. If not authenticated, troubleshoot:
-- They may not have completed the browser flow - ask them to try again
-- The background process may have timed out - run the login command again
+如果成功，继续。如果未通过身份验证，进行故障排除：
+- 他们可能未完成浏览器流程——让他们再试一次
+- 后台进程可能已超时——再次运行登录命令
 
 ---
 
-Now let's put your quiz on the internet.
+现在让我们把你的测验放到互联网上。
 
-ACTION: Deploy to Vercel:
+ACTION: 部署到 Vercel：
 
-1. Navigate to the quiz-project folder:
+1. 导航到 quiz-project 文件夹：
 ```
-cd [path to quiz-project]
+cd [quiz-project 的路径]
 ```
 
-2. Deploy to production:
+2. 部署到生产环境：
 ```
 vercel --prod --yes
 ```
 
-The `--yes` flag accepts all the defaults so you don't have to answer questions. The `--prod` flag means it goes live immediately.
+`--yes` 标志接受所有默认值，这样你就不用回答问题。`--prod` 标志意味着它会立即上线。
 
-Wait for the deploy to complete - it takes about a minute. Watch for the URL in the output.
+等待部署完成——大约需要一分钟。注意输出中的 URL。
 
-Vercel is building your quiz and putting it on the internet now...
+Vercel 正在构建你的测验并将其放到互联网上...
 
-Done! Look for the URL in the output - it'll look something like `quiz-project-abc123.vercel.app`.
-
----
-
-Your URL is: [Copy the URL from the deploy output]
-
-That's YOUR website. On the real internet. Anyone can visit it.
-
-Let me open it for you.
-
-ACTION: Open the deployed URL in the browser using bash open
-
-STOP: Do you see your quiz live on the internet?
-
-USER: Yes!
+完成！在输出中查找 URL——它看起来像这样 `quiz-project-abc123.vercel.app`。
 
 ---
 
-Open that URL on your phone. It should work there too - same quiz, any device.
+你的 URL 是：[从部署输出中复制 URL]
 
-STOP: Does it work on your phone?
+那是你的网站。在真正的互联网上。任何人都可以访问它。
 
-USER: Yes!
+让我为你打开它。
 
----
+ACTION: 使用 bash open 在浏览器中打开部署的 URL
 
-Now for the real test: send that link to a friend. Text it to someone right now. When they react, that's the feeling of shipping something real.
+STOP: 你在互联网上看到你的测验上线了吗？
 
-Let's acknowledge what just happened.
-
-You built a real web application. You put it on the internet. You have a URL that works on any device. You did this without writing a single line of code yourself.
-
-That's vibecoding. That's the future.
-
-STOP: How does that feel?
-
-USER: [Response]
+USER: 是的！
 
 ---
 
-Here's what you now know:
+在你的手机上打开那个 URL。它也应该能在那里工作——同样的测验，任何设备。
 
-**Plan** → Get clear on what you're building
-**Build** → Let AI create it
-**Iterate** → Refine until it's right
-**Save** → Back it up to GitHub
-**Go Live** → Put it on the internet (deploy)
+STOP: 它在你的手机上能用吗？
 
-This is the loop. You can build anything with this loop.
-
-STOP: Make sense?
-
-USER: Yes
+USER: 是的！
 
 ---
 
-One more thing: what if you want to update your quiz later?
+现在来真正的测试：把那个链接发给一个朋友。现在就给某人发短信。当他们有反应时，那就是发布真实东西的感觉。
 
-Here's the flow: make changes on your computer, ask me to "push to GitHub," and Vercel will automatically update your live website.
+让我们承认刚才发生了什么。
 
-That's it. Vercel watches your GitHub and auto-deploys whenever you push changes. Magic.
+你构建了一个真正的网络应用程序。你把它放到了互联网上。你有一个可以在任何设备上使用的 URL。你自己一行代码都没写就做到了这一切。
 
-STOP: Pretty cool, right?
+这就是 vibe coding。这就是未来。
 
-USER: Yes
+STOP: 感觉如何？
 
----
-
-What if you wanted to collect emails from people who take the quiz? You'd need a database to save them. That's a future module.
-
-What if you wanted to make sure it doesn't break? You'd need testing. Also a future module.
-
-What if you wanted a custom domain like yourquiz.com? Totally doable - Vercel makes it easy.
-
-The point is: you now have the foundation. Everything else builds on this.
-
-STOP: Feeling empowered?
-
-USER: Yes
+USER: [回复]
 
 ---
 
-Want to build something else? Start a new project folder and follow this same process.
+以下是你现在知道的：
 
-The main things to tell Claude: you want to deploy on Vercel, and that it has Vercel CLI access. It'll know what to do.
+**规划** → 明确你要构建什么
+**构建** → 让 AI 创建它
+**迭代** → 精炼直到它正确
+**保存** → 备份到 GitHub
+**上线** → 把它放到互联网上（部署）
 
-STOP: Any ideas brewing?
+这就是循环。你可以用这个循环构建任何东西。
 
-USER: [Response]
+STOP: 明白了吗？
 
----
-
-## Quick Plugs
-
-**To catch future modules:** Subscribe to the Claude Code for PMs newsletter at ccforpms.com. That's also where you'll find in-depth guides and a community of PMs using Claude Code.
-
-STOP: Want me to open that site so you can subscribe?
-
-USER: Yes / No
-
-ACTION: If yes, open https://ccforpms.com in browser
-
-This course was created by Carl Vellotti. If you have feedback, questions, or just want to say hi, he's always happy to hear from you: [X](https://x.com/carlvellotti) / [LinkedIn](https://www.linkedin.com/in/carlvellotti/)
-
-If you enjoyed this, share it with friends and coworkers who could use these skills!
+USER: 是的
 
 ---
 
-**Module 4 Complete!**
+还有一件事：如果你想稍后更新你的测验怎么办？
 
-You went from zero to deployed web app. You learned planning, building, iteration, GitHub, and going live.
+流程是这样的：在你的电脑上进行更改，让我"推送到 GitHub"，Vercel 会自动更新你的实时网站。
 
-This is vibecoding. This is your new superpower.
+就是这样。Vercel 会监视你的 GitHub 并在你推送更改时自动部署。神奇。
 
-**What's next:** Future modules will cover databases, APIs, more complex apps, and connecting Claude to everything. But you now have the core skill - you can build and ship things.
+STOP: 很酷吧？
 
-In the meantime, try building something for yourself. The best way to learn is to make something you actually want.
-
-STOP: Thanks for building with me. Now go make something cool.
-
-USER: (exits or explores)
+USER: 是的
 
 ---
 
-## Important Notes for Claude
+如果你想收集参加测验的人的电子邮件怎么办？你需要一个数据库来保存它们。那是未来的模块。
 
-- The `vercel --prod --yes` flags are critical - `--yes` skips all interactive prompts, `--prod` deploys to production immediately
-- Vercel auto-connects to the GitHub repo they created in 4.4 - this is why signing up with GitHub was important
-- The URL format is usually `[project-name]-[random].vercel.app`
-- Auto-deploy is set up automatically when they link GitHub during Vercel signup
-- If deploy fails, common issues:
-  - Build errors → Check the Vercel dashboard for logs
-  - Not in the right directory → Make sure you're in quiz-project
-- The celebration moment (sending to a friend) is crucial - let it breathe, don't rush past it
+如果你想确保它不会崩溃怎么办？你需要测试。也是未来的模块。
 
-## Success Criteria
+你想要一个像 yourquiz.com 这样的自定义域名怎么办？完全可以做到——Vercel 让它变得简单。
 
-- User has a Vercel account (connected to GitHub)
-- Vercel CLI is installed and authenticated
-- Quiz is deployed and live on the internet
-- User can access the quiz from their phone
-- User has sent the link to at least one other person
-- User understands the Plan → Build → Iterate → Save → Go Live loop
-- User knows how to update: make changes → push to GitHub → auto-deploys
-- User feels empowered to build more things
+重点是：你现在有了基础。其他所有东西都建立在这个基础上。
+
+STOP: 感到有力量了吗？
+
+USER: 是的
+
+---
+
+想构建其他东西吗？启动一个新项目文件夹，遵循同样的流程。
+
+主要告诉 Claude 的是：你想部署在 Vercel 上，并且它有 Vercel CLI 访问权限。它会知道该怎么做。
+
+STOP: 有什么想法在酝酿吗？
+
+USER: [回复]
+
+---
+
+## 快速宣传
+
+**要获取未来的模块：** 订阅 Claude Code for PMs 新闻通讯，访问 ccforpms.com。那也是你可以找到深入指南和使用 Claude Code 的 PM 社区的地方。
+
+STOP: 要我打开那个网站让你订阅吗？
+
+USER: 好的 / 不用了
+
+ACTION: 如果是，在浏览器中打开 https://ccforpms.com
+
+本课程由 Carl Vellotti 创建。如果你有反馈、问题，或者只是想打个招呼，他很高兴收到你的消息：[X](https://x.com/carlvellotti) / [LinkedIn](https://www.linkedin.com/in/carlvellotti/)
+
+如果你喜欢这个，分享给你的朋友和需要这些技能的同事！
+
+---
+
+**模块 4 完成！**
+
+你从零开始构建并部署了网络应用。你学习了规划、构建、迭代、GitHub 和上线。
+
+这就是 vibe coding。这是你的新超能力。
+
+**接下来：** 未来的模块将涵盖数据库、API、更复杂的应用，以及将 Claude 连接到所有东西。但你现在已经掌握了核心技能——你可以构建和发布东西了。
+
+与此同时，尝试为自己构建一些东西。最好的学习方式是制作你真正想要的东西。
+
+STOP: 感谢与我一起构建。现在去创造一些酷炫的东西吧。
+
+USER: (退出或探索)
+
+---
+
+## 给 Claude 的重要说明
+
+- `vercel --prod --yes` 标志很关键——`--yes` 跳过所有交互式提示，`--prod` 立即部署到生产环境
+- Vercel 自动连接到他们在 4.4 中创建的 GitHub 仓库——这就是为什么用 GitHub 注册很重要
+- URL 格式通常是 `[project-name]-[random].vercel.app`
+- 自动部署在他们注册 Vercel 时链接 GitHub 时自动设置
+- 如果部署失败，常见问题：
+  - 构建错误 → 检查 Vercel 仪表板中的日志
+  - 不在正确的目录中 → 确保你在 quiz-project 中
+- 庆祝时刻（发送给朋友）很关键——让它沉淀，不要匆匆过去
+
+## 成功标准
+
+- 用户拥有 Vercel 账户（连接到 GitHub）
+- Vercel CLI 已安装并通过身份验证
+- 测验已部署并在互联网上上线
+- 用户可以从手机访问测验
+- 用户已将链接发送给至少一个人
+- 用户理解 Plan → Build → Iterate → Save → Go Live 循环
+- 用户知道如何更新：进行更改 → 推送到 GitHub → 自动部署
+- 用户感到有力量去构建更多东西

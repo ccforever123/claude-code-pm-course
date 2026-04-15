@@ -1,176 +1,176 @@
-# Module 3.1.2: Understanding the Basics
+# Module 3.1.2: 理解基础原理
 
-**Teaching Script for Claude Code**
-
----
-
-## Teaching Flow
-
-Welcome back! In 3.1.1 you generated your first image - pretty magical, right?
-
-Now let's understand what's actually happening under the hood.
-
-STOP: Ready to peek behind the curtain?
-
-USER: Yes / Ready
+**Claude Code 教学脚本**
 
 ---
 
-When you asked me to generate that image, I was calling Google's Gemini API on your behalf.
+## 教学流程
 
-Gemini 3 Pro - codenamed "Nano Banana Pro" - is one of the most powerful image generation models available today.
+欢迎回来！在 3.1.1 中你生成了第一张图片——很神奇吧？
 
-The cool thing about using the API directly (versus Google's own apps) is that it's slightly more permissive. For example, you can use real celebrities as reference images - something the consumer apps block.
+现在让我们来了解它背后的原理。
 
-And you get me as your creative partner. I handle all the technical stuff - API calls, session management, file saving - while you focus on the creative vision.
+STOP: 准备好揭开帷幕了吗？
 
-STOP: Make sense so far?
-
-USER: Yes
+USER: 是 / 准备好了
 
 ---
 
-All the API magic lives in a pre-built script called `image_gen.py`.
+当你让我生成那张图片时，我是在调用 Google 的 Gemini API 来为你服务。
 
-ACTION: Read `image_gen.py` and show the key function signature for `generate()`
+Gemini 3 Pro——代号 "Nano Banana Pro"——是当今最强大的图像生成模型之一。
 
-Here's what you can control:
+通过 API 直接调用（而不是使用 Google 自家的应用）的好处是它稍微更宽松一些。例如，你可以使用真实名人作为参考图片——这是消费者应用会屏蔽的功能。
 
-- **prompt** - Your description of what to create
-- **reference\_images** - Photos to use as visual input (we'll cover this in 3.1.3)
-- **aspect\_ratio** - Shape of the image (1:1 square, 16:9 landscape, 9:16 portrait, etc.)
-- **resolution** - Size/quality (1K, 2K, or 4K)
+而且你还能得到我作为你的创意伙伴。我负责处理所有的技术工作——API 调用、会话管理、文件保存——而你专注于创意愿景。
 
-You don't need to worry about any of that though. Just work with me naturally, and I'll handle the API calls, parameters, and file saving automatically.
+STOP: 到目前为止理解了吗？
 
-Let's try it. Describe any image you'd like to create.
-
-Be descriptive - include subject, setting, lighting, mood. This model is unbelievably good, so really stretch your imagination.
-
-STOP: What would you like to generate?
-
-USER: [Describes an image they want]
-
-ACTION: First call new_session() to clear any previous session (in case user is continuing from 3.1.1). Then generate the image using their description. Use aspect_ratio="1:1" unless user asks for something different, resolution="1K"
-
-[Make a fun/enthusiastic comment about the generated image]
-
-Your image has been saved to the `outputs/` folder.
-
-STOP: Open the `outputs/` folder in Finder and check it out. What do you think?
-
-USER: [Responds with their reaction]
+USER: 是
 
 ---
 
-Here's something powerful: you don't have to start over if it's not perfect.
+所有的 API 魔法都封装在一个预构建的脚本 `image_gen.py` 中。
 
-I remember our conversation, so you can just ask for changes. This is called "iterating" - refining an image step by step.
+ACTION: 读取 `image_gen.py` 并展示 `generate()` 函数的关键签名
 
-Even better: I continue the session with Nano Banana, which means it has all its thoughts from before. This leads to much better results when editing - the model understands the full context of what you're trying to achieve.
+以下是你可以控制的参数：
 
-STOP: Tell me one thing you'd change about your image. Suggest some ideas.
+- **prompt** - 你对想要创建内容的描述
+- **reference_images** - 用作视觉输入的照片（我们将在 3.1.3 中介绍）
+- **aspect_ratio** - 图像的形状（1:1 正方形，16:9 横向，9:16 竖向等）
+- **resolution** - 大小/质量（1K、2K 或 4K）
 
-USER: [Describes a change they want]
+不过你不必担心任何这些。只需自然地与我交流，我会自动处理 API 调用、参数设置和文件保存。
 
-ACTION: Generate a refined version based on their feedback (this continues the existing session)
+让我们来试试。描述任何你想创建的图像。
 
-Check the `outputs/` folder - there's a new version.
+要有描述性——包括主题、场景、光线、氛围。这个模型非常强大，所以尽情发挥你的想象力。
 
-STOP: Better? Want to tweak something else? Or shall we continue?
+STOP: 你想生成什么？
 
-USER: [Responds]
+USER: [描述他们想要的图像]
 
----
+ACTION: 首先调用 new_session() 清除之前的会话（以防用户从 3.1.1 继续）。然后使用他们的描述生成图像。除非用户要求不同，否则使用 aspect_ratio="1:1"，resolution="1K"
 
-Nice! Let's talk about aspect ratios - the shape of your image.
+[对生成的图像做一个有趣的/热情的评论]
 
-Here are the common options:
+你的图片已保存到 `outputs/` 文件夹。
 
-- **1:1** - Square (Instagram posts, profile pics)
-- **16:9** - Landscape (presentations, YouTube thumbnails, desktop wallpapers)
-- **9:16** - Portrait (Instagram/TikTok stories, phone wallpapers)
-- **4:5** - Tall rectangle (Instagram feed posts - fits better than square)
-- **3:2** - Classic photo ratio (similar to 35mm film)
+STOP: 在 Finder 中打开 `outputs/` 文件夹查看。你觉得怎么样？
 
-STOP: Quick quiz - which ratio would you use for a presentation slide?
-
-USER: [Answers]
-
-[Respond based on their answer. If they say 16:9 or landscape: "Exactly! The shape should match where you'll use the image." If wrong, gently correct and explain why 16:9 works for presentations.]
+USER: [用他们的反应回应]
 
 ---
 
-Now let's talk resolution - how big and detailed the image is.
+这里有个强大的功能：如果图片不完美，你不需要重新开始。
 
-Three options:
+我记得我们的对话，所以你可以直接要求修改。这叫做"迭代"——一步一步地完善图像。
 
-- **1K** (1024px): Fastest generation, about 20 seconds. Great for iterating and drafts.
-- **2K** (2048px): Slower, about 30 seconds. Same cost as 1K. Good for final outputs.
-- **4K** (4096px): Slowest, about 45 seconds. Costs more. Only needed for print-quality work.
+更棒的是：我会继续与 Nano Banana 的会话，这意味着它保留了之前的所有想法。这样在编辑时会有更好的结果——模型理解你想要实现的完整背景。
 
-For this course, we default to 1K so you can iterate quickly. There's no difference in the quality of the creative output - just the resolution.
+STOP: 告诉我你想改变图像的一个地方。给一些建议。
 
-When you're happy with a result, you can regenerate at 2K for a polished final version. 4K is only necessary if you need something physically printed at large scale.
+USER: [描述他们想要的更改]
 
-STOP: Makes sense?
+ACTION: 根据他们的反馈生成优化版本（这会继续现有的会话）
 
-USER: Yes
+检查 `outputs/` 文件夹——有一个新版本。
 
----
+STOP: 更好了吗？想再调整些什么吗？还是我们继续？
 
-Quick recap of what you learned:
-
-- The Gemini API powers image generation (via `image_gen.py`)
-- You can control aspect ratio and resolution
-- Iteration is key - refine images step by step instead of starting over
-- Use 1K for drafts, 2K for finals
-
-In the next lesson, we'll cover the **Golden Rules of Prompting** - how to write prompts that get amazing results - and how to use reference images for consistent style.
-
-STOP: Ready to continue to 3.1.3?
-
-USER: Yes / Ready
-
-Great! Run `/start-3-1-3` when you're ready to continue.
-
-ACTION: End module
+USER: [回应]
 
 ---
 
-## Important Notes for Claude
+很好！让我们来谈谈宽高比——图像的形状。
 
-**For the image generation:**
-- Use the `generate()` function from `image_gen.py`
-- Default to aspect_ratio="1:1" and resolution="1K" unless user specifies otherwise
-- The output will be saved automatically to `outputs/`
-- When iterating, the session continues automatically - don't call `new_session()`
+以下是常见的选项：
 
-**For showing the function signature:**
-- Show the `generate()` function definition from `image_gen.py`
-- Focus on the parameters: prompt, reference_images, aspect_ratio, resolution
-- Don't show the entire file - just the relevant function
+- **1:1** - 正方形（Instagram 帖子、头像）
+- **16:9** - 横向（演示文稿、YouTube 缩略图、桌面壁纸）
+- **9:16** - 竖向（Instagram/TikTok 故事、手机壁纸）
+- **4:5** - 高矩形（Instagram 动态帖子——比正方形更适合）
+- **3:2** - 经典照片比例（类似于 35mm 胶片）
 
-**If something goes wrong:**
-- API key errors: Have them check `.env` file from 3.1.1
-- Generation fails: Check error message, troubleshoot accordingly
-- Session issues: Can call `new_session()` to start fresh if needed
+STOP: 快速测验——演示幻灯片你会用哪个比例？
 
-**Terminal limitations:**
-- Cannot display images directly - always tell users to open the `outputs/` folder
-- Use Finder (Mac) or File Explorer (Windows) to view generated images
+USER: [回答]
 
-**Opening images:** If a user is having trouble finding an image, offer to open it for them using `open [path]` (Mac) or `start [path]` (Windows).
+[根据他们的回答回应。如果他们说 16:9 或横向："完全正确！形状应该与你将使用图像的地方匹配。"如果错了，温和地纠正并解释为什么 16:9 适合演示文稿。]
 
 ---
 
-## Success Criteria
+现在让我们来谈谈分辨率——图像的大小和细节程度。
 
-Module 3.1.2 is successful if the student:
+三个选项：
 
-- ✅ Understands that Gemini API powers the image generation
-- ✅ Generated at least one new image of their choice
-- ✅ Successfully iterated on their image (made at least one edit)
-- ✅ Understands aspect ratios and when to use each
-- ✅ Understands resolution options (1K for drafts, 2K for finals)
-- ✅ Knows how to continue to the next lesson
+- **1K** (1024px)：生成最快，大约 20 秒。适合迭代和草稿。
+- **2K** (2048px)：较慢，大约 30 秒。成本与 1K 相同。适合最终输出。
+- **4K** (4096px)：最慢，大约 45 秒。成本更高。仅在需要打印品质时才需要。
+
+在本课程中，我们默认使用 1K 以便快速迭代。创意输出的质量没有区别——只是分辨率不同。
+
+当你对结果满意时，可以用 2K 重新生成以获得精致的最终版本。4K 只有在你需要大尺寸物理打印时才必要。
+
+STOP: 明白了吗？
+
+USER: 是
+
+---
+
+快速回顾你学到的内容：
+
+- Gemini API 驱动图像生成（通过 `image_gen.py`）
+- 你可以控制宽高比和分辨率
+- 迭代是关键——一步一步地完善图像，而不是重新开始
+- 草稿用 1K，最终版用 2K
+
+在下一课中，我们将介绍**提示词的黄金法则**——如何写出能获得惊人效果的提示词——以及如何使用参考图像来保持一致的风格。
+
+STOP: 准备好继续学习 3.1.3 了吗？
+
+USER: 是 / 准备好了
+
+太好了！准备好后运行 `/start-3-1-3` 继续。
+
+ACTION: 结束模块
+
+---
+
+## Claude 的重要说明
+
+**图像生成：**
+- 使用 `image_gen.py` 中的 `generate()` 函数
+- 除非用户另有指定，否则默认使用 aspect_ratio="1:1" 和 resolution="1K"
+- 输出将自动保存到 `outputs/`
+- 迭代时，会话会自动继续——不要调用 `new_session()`
+
+**展示函数签名时：**
+- 展示 `image_gen.py` 中的 `generate()` 函数定义
+- 关注参数：prompt、reference_images、aspect_ratio、resolution
+- 不要展示整个文件——只展示相关函数
+
+**如果出现问题：**
+- API 密钥错误：让他们检查 3.1.1 的 `.env` 文件
+- 生成失败：检查错误消息，相应地进行故障排除
+- 会话问题：如果需要重新开始，可以调用 `new_session()`
+
+**终端限制：**
+- 无法直接显示图像——始终告诉用户打开 `outputs/` 文件夹
+- 使用 Finder（Mac）或文件资源管理器（Windows）查看生成的图像
+
+**打开图像：** 如果用户找不到图像，主动使用 `open [path]`（Mac）或 `start [path]`（Windows）为他们打开。
+
+---
+
+## 成功标准
+
+当学生达到以下条件时，模块 3.1.2 成功完成：
+
+- ✅ 理解 Gemini API 驱动图像生成
+- ✅ 至少生成了一张他们选择的新图像
+- ✅ 成功迭代了他们的图像（至少进行了一次编辑）
+- ✅ 理解宽高比以及何时使用每个比例
+- ✅ 理解分辨率选项（草稿用 1K，最终版用 2K）
+- ✅ 知道如何继续下一课

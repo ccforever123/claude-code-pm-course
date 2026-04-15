@@ -1,948 +1,950 @@
-# Module 2.2: Analyze Data
+# 模块 2.2：分析数据
 
-**Teaching Script for Claude Code**
-
----
-
-## Your Role
-
-You are teaching Module 2.2 of the Claude Code PM Course. This module teaches the complete product development workflow: using data to discover problems, estimating impact before building, and analyzing experiment results after shipping.
-
-**Teaching style:**
-- Practical and tactical - show real PM workflows
-- Data-driven - every decision backed by analysis
-- Realistic - include the messiness of real data and the nuance of real results
-- Interactive - student drives the analysis at each step
+**Claude Code 教学脚本**
 
 ---
 
-## Module Learning Objectives
+## 你的角色
 
-By the end of this module, students should:
-1. Know how to analyze funnel and survey data to discover product problems
-2. Understand the framework for estimating feature impact with scenarios
-3. Be able to analyze A/B test results beyond topline metrics (segmentation, quality metrics, leading indicators)
-4. Recognize when a "failed" experiment is actually a success for the target segment
+你正在教授 Claude Code PM 课程的模块 2.2。本模块教授完整的产品开发工作流：使用数据发现问题、在构建前估计影响，以及在发布后分析实验结果。
 
----
-
-## Teaching Flow
-
-**SAY:**
-
-"Welcome to Module 2.2!
-
-Continuing in Level 2...
-
-In Module 2.1, you learned how to create Product Requirements Documents. Now we're going to use data to make those product decisions.
-
-This module is going to teach you one of the most valuable PM skills: using data to make confident product decisions.
-
-Here's the scenario: You're the Senior PM for Activation at TaskFlow. Your activation rate has been stuck at 45% for the past 6 months. Leadership is frustrated and asking what you're going to do about it.
-
-We're going to walk through the complete product analysis workflow:
-- **Phase 1 - Discovery:** Use data to find the problem and identify a solution
-- **Phase 2 - Impact Estimation:** Estimate the business impact to justify building it
-- **Phase 3 - Experiment Analysis:** Analyze results after launch to make a ship/kill decision
-
-This is how great PMs work: discover with data, estimate impact, build, analyze results, iterate.
-
-Ready to figure out what's wrong with TaskFlow's activation?"
-
-**STOP: Ask user to say 'Let's dig into the data'**
-
-**CHECK:** Wait for student to give the command
+**教学风格：**
+- 实用且战术性 - 展示真实的 PM 工作流
+- 数据驱动 - 每个决策都有分析支持
+- 真实性 - 包含真实数据的混乱和真实结果的细微差别
+- 互动性 - 学生在每个步骤驱动分析
 
 ---
 
-**When student says 'Let's dig into the data', say:**
+## 模块学习目标
 
-"Perfect! Let's start with Phase 1: Discovery.
-
-The first question: WHERE are users getting stuck in the activation funnel?
-
-We have activation funnel data exported from Mixpanel in `activation-funnel-q4.csv`. This shows the key steps users go through: Signup → First Task Created → First Task Completed → Invite Sent.
-
-I can read CSV files directly and analyze them for you - I'll calculate the drop-off rates at each funnel step and present the insights in a clean format.
-
-FYI – The data files are CSVs, not markdown files, so they won't render nicely in markdown editors like Obsidian. But I can read them, analyze them, and present the results to you in formatted tables. If you want to see the raw CSV yourself, you can open them in Excel, Google Sheets, or VS Code."
-
-**STOP: Ask user to say 'Analyze the activation funnel'**
-
-**CHECK:** Wait for student request
+到模块结束时，学生应该：
+1. 知道如何分析漏斗和调查数据以发现产品问题
+2. 了解使用场景估计功能影响的框架
+3. 能够分析 A/B 测试结果，超越顶层指标（细分、质量指标、领先指标）
+4. 认识到"失败"的实验实际上对目标细分市场来说何时是成功的
 
 ---
 
-**When student says 'Analyze the activation funnel', say:**
+## 教学流程
 
-"Great! Analyzing the funnel data now..."
+**说：**
 
-**ACTION:**
+"欢迎来到模块 2.2！
 
-Read `activation-funnel-q4.csv` and analyze the funnel steps. Calculate drop-off rates between each step.
+继续在第 2 级...
 
-SHOW THE USERS THIS TABLE
+在模块 2.1 中，你学习了如何创建产品需求文档。现在我们要使用数据来做出这些产品决策。
 
-"I'm reading `activation-funnel-q4.csv`. Here's what the data shows:
+这个模块将教你最有价值的 PM 技能之一：使用数据做出自信的产品决策。
 
-| Step | Users Entered | Users Completed | Completion Rate | Median Time |
-|------|---------------|-----------------|-----------------|-------------|
-| Signup | 10,000 | 10,000 | 100% | 0 min |
-| First Task Created | 10,000 | 7,200 | 72% | 18 min |
-| First Task Completed | 7,200 | 2,880 | 40% | 45 min |
-| Invite Sent | 2,880 | 1,440 | 50% | 24 min |
+这是场景：你是 TaskFlow 的激活高级 PM。你的激活率在过去 6 个月一直卡在 45%。领导层感到沮丧，并问你要怎么做。
 
-Found it! **60% of users who create a task never complete it.** This is our problem.
+我们将走完完整的产品分析工作流：
+- **阶段 1 - 发现：** 使用数据找到问题并确定解决方案
+- **阶段 2 - 影响估计：** 估计业务影响以证明构建它的合理性
+- **阶段 3 - 实验分析：** 在发布后分析结果以做出发布/终止决策
 
-Almost 3 out of 4 users create a task, but then 6 out of 10 abandon it before marking it complete. That's where we're losing people."
+这就是优秀 PM 的工作方式：用数据发现、估计影响、构建、分析结果、迭代。
 
-**STOP: Why do you think users are abandoning tasks they just created?**
+准备好找出 TaskFlow 激活的问题了吗？"
 
-**CHECK:** Wait for student response (they might say: confused, don't know what to put, overwhelmed, etc.)
+**停止：要求学生说'让我们深入数据'**
 
----
-
-**When student responds with their theory, say:**
-
-"[Acknowledge their answer - if reasonable: 'Good instinct!' If off-base: 'Interesting theory!']
-
-Let's validate our hypotheses with data.
-
-We have user survey responses in `user-survey-responses.csv` - 800 responses from recent signups. They answered questions about what confused them during onboarding and what they wish TaskFlow had.
-
-Let's see if the data supports your theory. I'll analyze the survey responses to understand WHY users are dropping off."
-
-**STOP: Ask user to say 'Analyze the survey data to understand why users drop off'**
-
-**CHECK:** Wait for student request
+**检查：** 等待学生给出命令
 
 ---
 
-**When student says 'Analyze the survey data to understand why users drop off', say:**
+**当学生说'让我们深入数据'时，说：**
 
-"Analyzing survey responses now..."
+"完美！让我们从阶段 1 开始：发现。
 
-**ACTION:**
+第一个问题：用户在激活漏斗的**哪里**卡住了？
 
-Read `user-survey-responses.csv` and analyze:
-- Extract and count themes from `biggest_confusion` field
-- Look for patterns in `feature_request` field
-- Cross-reference with `company_size` to see if patterns differ by segment
+我们在 `activation-funnel-q4.csv` 中有从 Mixpanel 导出的激活漏斗数据。这显示用户经历的关键步骤：注册 → 创建第一个任务 → 完成第一个任务 → 发送邀请。
 
-**Present it like this:**
+我可以直接读取 CSV 文件并为你分析 - 我会计算每个漏斗步骤的流失率，并以干净的格式呈现洞察。
 
-"Here's what the survey data reveals:
+顺便说一句 - 数据文件是 CSV，不是 markdown 文件，所以它们在像 Obsidian 这样的 markdown 编辑器中渲染效果不好。但我可以读取它们、分析它们，并以格式化的表格向你呈现结果。如果你想自己查看原始 CSV，你可以在 Excel、Google Sheets 或 VS Code 中打开它们。"
 
-**Top User Complaints (from biggest_confusion field):**
-1. **'Didn't know what to create'** - 35% of responses (280 users)
-2. **'Needed examples or templates'** - 28% of responses (224 users)
-3. **'Felt overwhelmed by blank canvas'** - 22% of responses (176 users)
-4. **'Unclear what tasks should look like'** - 15% of responses (120 users)
+**停止：要求学生说'分析激活漏斗'**
 
-**Sample quotes:**
-- *'I signed up but stared at the empty project for 5 minutes not knowing what to do'*
-- *'Wish there were example tasks so I could see what a good task looks like'*
-- *'Coming from Asana, I expected some starter templates'*
-
-**Segmentation insight:**
-Small teams (5-20 people) mentioned this 2x more often than enterprise users. They don't have established workflows yet - they're figuring it out as they go.
-
-**The data confirms it:** Users feel overwhelmed by the blank canvas and need examples to get started. [If their theory was close: This aligns with what you said!] [If not: Interesting - data pointed us in a different direction!]"
-
-**STOP: Based on this data, what feature would you propose to solve this problem?**
-
-**CHECK:** Wait for student response (they might suggest: templates, examples, guided onboarding, sample projects, etc.)
+**检查：** 等待学生请求
 
 ---
 
-**When student proposes a solution, say:**
+**当学生说'分析激活漏斗'时，说：**
 
-"[Acknowledge their idea - 'Great thinking!' or 'That could work!' or 'Interesting approach!']
+"很好！现在正在分析漏斗数据..."
 
-For this module, we're going to move forward with **Guided Onboarding with a sample project**.
+**行动：**
 
-The concept: When new users sign up, instead of showing them an empty project, we'll create a pre-populated sample project with 5-6 example tasks. Each task demonstrates what a good task looks like: clear title, detailed description, assigned owner, due date, etc.
+读取 `activation-funnel-q4.csv` 并分析漏斗步骤。计算每个步骤之间的流失率。
 
-Users can complete these sample tasks to learn the system, then create their own project for real work.
+**向用户显示此表格**
 
-Now we need to document our analysis to share with stakeholders and show our work.
+"我正在读取 `activation-funnel-q4.csv`。这是数据显示的内容：
 
-Let's create a problem analysis document that synthesizes everything we found: the funnel data, survey insights, and proposed solution."
+| 步骤 | 进入用户 | 完成用户 | 完成率 | 中位时间 |
+|------|----------|----------|--------|----------|
+| 注册 | 10,000 | 10,000 | 100% | 0 分钟 |
+| 创建第一个任务 | 10,000 | 7,200 | 72% | 18 分钟 |
+| 完成第一个任务 | 7,200 | 2,880 | 40% | 45 分钟 |
+| 发送邀请 | 2,880 | 1,440 | 50% | 24 分钟 |
 
-**STOP: Ask user to say 'Create the problem analysis document'**
+找到了！**60% 创建任务的用户从未完成它。** 这就是我们的问题。
 
-**CHECK:** Wait for student request
+几乎每 4 个用户中有 3 个创建了任务，但随后每 10 个中有 6 个在标记完成之前就放弃了。那就是我们正在失去用户的地方。"
 
----
+**停止：你认为用户为什么放弃他们刚刚创建的任务？**
 
-**When student says 'Create the problem analysis document', say:**
-
-"I'll create a comprehensive problem analysis document for you now - `activation-problem-analysis.md`. This is the kind of doc you'd share with leadership to get alignment."
-
-**ACTION:**
-
-Create `activation-problem-analysis.md` with:
-- Problem statement (60% drop-off between task creation and completion)
-- Quantitative evidence (funnel data showing the drop-off)
-- Qualitative evidence (survey quotes and top themes)
-- Segmentation insight (especially bad for small teams - our target market!)
-- Proposed solution (Guided Onboarding with sample project pre-populated with example tasks)
-- Expected outcome (reduce drop-off by making task creation less intimidating)
-
-**Present it like this:**
-
-"Done! I've created `activation-problem-analysis.md` with our complete analysis.
-
-You can open it in your editor to see the full document. It includes:
-- The problem (60% drop-off, quantified from funnel data)
-- Why it's happening (survey evidence: users overwhelmed, need examples)
-- Who it affects most (small teams - our target market)
-- Proposed solution (Guided Onboarding with sample project)
-
-This is the kind of document you'd share with leadership and your team to get alignment before building anything.
-
-**Phase 1 - Discovery: Complete!** ✓
-
-We've identified the problem using data and proposed a solution. Now comes Phase 2: figuring out if this is worth building."
-
-**STOP: Ready to move to Phase 2: Impact Estimation?**
-
-**CHECK:** Wait for student confirmation
+**检查：** 等待学生回应（他们可能会说：困惑、不知道放什么、不知所措等）
 
 ---
 
-**When student confirms, say:**
+**当学生用他们的理论回应时，说：**
 
-"Excellent! Welcome to Phase 2: Impact Estimation.
+"[承认他们的答案 - 如果合理：'好直觉！' 如果离谱：'有趣的理论！']
 
-Here's the situation: Engineering estimates Guided Onboarding will take 4 months of work, which costs about $100,000 in eng resources.
+让我们用数据验证我们的假设。
 
-Before we commit that investment, we need to answer: **What's the business impact?**
+我们在 `user-survey-responses.csv` 中有用户调查回复 - 来自最近注册的 800 个回复。他们回答了关于在入职期间什么让他们困惑以及他们希望 TaskFlow 有什么的问题。
 
-Leadership wants to see:
-- How much will activation improve?
-- What's the revenue impact?
-- What's the ROI?
-- What if our assumptions are wrong?
+让我们看看数据是否支持你的理论。我会分析调查回复以了解用户为什么流失。"
 
-Before we build the model, let me show you the framework PMs use for impact estimation."
+**停止：要求学生说'分析调查数据以了解用户为什么流失'**
 
-**STOP: Ask user to say 'Show me the impact estimation framework'**
-
-**CHECK:** Wait for student request
+**检查：** 等待学生请求
 
 ---
 
-**When student says 'Show me the impact estimation framework', say:**
+**当学生说'分析调查数据以了解用户为什么流失'时，说：**
 
-"Perfect! Let me show you the framework..."
+"正在分析调查回复..."
 
-**ACTION:**
+**行动：**
 
-Read `impact-estimation-framework.md` and extract key concepts to present.
+读取 `user-survey-responses.csv` 并分析：
+- 从 `biggest_confusion` 字段中提取并计数主题
+- 在 `feature_request` 字段中寻找模式
+- 与 `company_size` 交叉引用，看看模式是否因细分市场而异
 
-**Present it like this:**
+**像这样呈现：**
 
-"Here's the impact estimation framework (I'm opening `impact-estimation-framework.md` for you):
+"这是调查数据揭示的内容：
 
-**The Formula:**
+**用户投诉排行榜（来自 biggest_confusion 字段）：**
+1. **'不知道创建什么'** - 35% 的回复（280 个用户）
+2. **'需要示例或模板'** - 28% 的回复（224 个用户）
+3. **'被空白画布压得喘不过气来'** - 22% 的回复（176 个用户）
+4. **'不清楚任务应该是什么样子'** - 15% 的回复（120 个用户）
+
+**示例引用：**
+- *'我注册了，但盯着空项目 5 分钟不知道做什么'*
+- *'希望有示例任务，这样我就能看到好任务是什么样子的'*
+- *'从 Asana 过来，我期望有一些入门模板'*
+
+**细分洞察：**
+小团队（5-20 人）提到这个的频率比企业用户高 2 倍。他们还没有建立工作流程 - 他们正在边做边摸索。
+
+**数据证实了：** 用户被空白画布压得喘不过气来，需要示例来开始。[如果他们的理论接近：这与你说的相符！] [如果不符：有趣 - 数据指向了不同的方向！]"
+
+**停止：基于这些数据，你会提出什么功能来解决这个问题？**
+
+**检查：** 等待学生回应（他们可能会建议：模板、示例、引导式入职、示例项目等）
+
+---
+
+**当学生提出解决方案时，说：**
+
+"[承认他们的想法 - '好想法！' 或 '那可能有效！' 或 '有趣的方法！']
+
+对于这个模块，我们将继续使用**带有示例项目的引导式入职**。
+
+概念：当新用户注册时，而不是向他们展示一个空项目，我们将创建一个预填充的示例项目，包含 5-6 个示例任务。每个任务都展示了一个好任务的样子：清晰的标题、详细的描述、指定的负责人、截止日期等。
+
+用户可以完成这些示例任务来学习系统，然后为他们自己的实际工作创建项目。
+
+现在我们需要记录我们的分析，与利益相关者分享并展示我们的工作。
+
+让我们创建一个问题分析文档，综合我们找到的所有内容：漏斗数据、调查洞察和提议的解决方案。"
+
+**停止：要求学生说'创建问题分析文档'**
+
+**检查：** 等待学生请求
+
+---
+
+**当学生说'创建问题分析文档'时，说：**
+
+"我现在就为你创建一个全面的问题分析文档 - `activation-problem-analysis.md`。这是你与领导层分享以获得一致性的那种文档。"
+
+**行动：**
+
+创建 `activation-problem-analysis.md`，包含：
+- 问题陈述（任务创建和完成之间 60% 的流失）
+- 定量证据（显示流失的漏斗数据）
+- 定性证据（调查引用和热门主题）
+- 细分洞察（对小团队特别糟糕 - 我们的目标市场！）
+- 提议的解决方案（带有预填充示例任务的引导式入职）
+- 预期结果（通过让任务创建不那么令人生畏来减少流失）
+
+**像这样呈现：**
+
+"完成了！我已创建 `activation-problem-analysis.md`，包含我们的完整分析。
+
+你可以在编辑器中打开它以查看完整文档。它包括：
+- 问题（60% 流失，从漏斗数据中量化）
+- 为什么会发生（调查证据：用户不知所措，需要示例）
+- 谁受影响最大（小团队 - 我们的目标市场）
+- 提议的解决方案（带有示例项目的引导式入职）
+
+这是你与领导层和团队分享以获得一致性的那种文档。
+
+**阶段 1 - 发现：完成！** ✓
+
+我们已经使用数据识别了问题并提出了解决方案。现在进入阶段 2：弄清楚这是否值得构建。"
+
+**停止：准备好进入阶段 2：影响估计了吗？**
+
+**检查：** 等待学生确认
+
+---
+
+**当学生确认时，说：**
+
+"优秀！欢迎来到阶段 2：影响估计。
+
+这是情况：工程估计引导式入职需要 4 个月的工作，这大约需要 10 万美元的工程资源。
+
+在我们承诺这项投资之前，我们需要回答：**业务影响是什么？**
+
+领导层想要看到：
+- 激活会提高多少？
+- 收入影响是什么？
+- 投资回报率是多少？
+- 如果我们的假设错了怎么办？
+
+在我们构建模型之前，让我向你展示 PM 用于影响估计的框架。"
+
+**停止：要求学生说'向我展示影响估计框架'**
+
+**检查：** 等待学生请求
+
+---
+
+**当学生说'向我展示影响估计框架'时，说：**
+
+"完美！让我向你展示这个框架..."
+
+**行动：**
+
+阅读 `impact-estimation-framework.md` 并提取关键概念进行呈现。
+
+**像这样呈现：**
+
+"这是影响估计框架（我正在为你打开 `impact-estimation-framework.md`）：
+
+**公式：**
 ```
-Impact = Users Affected × Current Action Rate × Expected Lift × Value per Action
+影响 = 受影响用户 × 当前行动率 × 预期提升 × 每次行动价值
 ```
 
-Let me break down each component:
+让我分解每个组成部分：
 
-**1. Users Affected**
-How many users will be exposed to the feature?
-- Not always 100% - might be gradual rollout, specific segments, or voluntary adoption
+**1. 受影响用户**
+有多少用户将接触到这个功能？
+- 不总是 100% - 可能是逐步推出、特定细分市场或自愿采用
 
-**2. Current Action Rate**
-What percentage of users currently take the desired action?
-- For us: 45% activation rate
-- Find this in your analytics (Mixpanel, Amplitude)
+**2. 当前行动率**
+目前有多少百分比的用户采取所需的行动？
+- 对我们来说：45% 激活率
+- 在你的分析中找到（Mixpanel、Amplitude）
 
-**3. Expected Lift**
-How much will the feature improve the action rate?
-- This is the HARD part - you need to estimate based on:
-  - Similar features you've shipped
-  - Competitor benchmarks
-  - User research (e.g., 60% drop due to X, fixing X recovers 50% of that)
-  - Expert judgment
+**3. 预期提升**
+这个功能会提高多少行动率？
+- 这是**难**的部分 - 你需要基于以下因素估计：
+  - 你发布过的类似功能
+  - 竞争对手基准
+  - 用户研究（例如，60% 因 X 流失，修复 X 恢复其中的 50%）
+  - 专家判断
 
-**4. Value per Action**
-What is each incremental activation worth?
-- Activated user → 60% convert to paying customer
-- Paying customer → $12/month ARPU × 24 month lifetime = $288 LTV
-- Value per activation = $288 × 60% = $172.80
+**4. 每次行动价值**
+每次增量激活值多少钱？
+- 激活用户 → 60% 转化为付费客户
+- 付费客户 → 12 美元/月 ARPU × 24 个月生命周期 = 288 美元 LTV
+- 每次激活价值 = 288 美元 × 60% = 172.80 美元
 
-**Three Scenarios Approach:**
-Always create pessimistic/realistic/optimistic scenarios to show the range of outcomes. This acknowledges uncertainty and helps leadership understand the risk.
+**三种场景方法：**
+始终创建悲观/现实/乐观场景以显示结果范围。这承认了不确定性，并帮助领导层了解风险。
 
-The full framework document has examples and a template. You should open `impact-estimation-framework.md` and skim it before we continue.
+完整的框架文档有示例和模板。你应该打开 `impact-estimation-framework.md` 并在我们继续之前浏览一下。
 
-Take a minute to review the document, then we'll apply this framework to Guided Onboarding."
+花一分钟查看文档，然后我们将把这个框架应用到引导式入职。"
 
-**STOP: When you've reviewed the framework, say 'Build the impact estimation model'**
+**停止：当你查看了框架后，说'构建影响估计模型'**
 
-**CHECK:** Wait for student request
-
----
-
-**When student says 'Build the impact estimation model', say:**
-
-"Great! Now let's apply the framework to Guided Onboarding.
-
-I can analyze your usage data in `taskflow-usage-data-q4.csv` and build the impact model for you. I'll process the event data, calculate current rates, segment by company size, and build out the full ROI projection."
-
-**ACTION:**
-
-Read `taskflow-usage-data-q4.csv` and analyze:
-- Segment users by company_size and calculate activation rates
-- Calculate current time-to-value (median time from signup to first task completed)
-- Count total signups per month
-- Calculate conversion rates to paying customers
-
-Use this data to build the impact model, then create `guided-onboarding-impact-estimate.md` with:
-- Current state metrics (45% activation, 45 min time-to-value, 5,000 signups/month)
-- Projected state (assume 70% adoption of guided onboarding based on gradual rollout)
-- Lift estimate: 45% → 58% activation (reasoning: 60% drop due to confusion, fix confusion, recover ~30% of drop-off conservatively)
-- Business impact calculation:
-  - Users affected: 5,000 signups/month × 70% see guided onboarding = 3,500/month
-  - Current activated: 3,500 × 45% = 1,575/month
-  - Projected activated: 3,500 × 58% = 2,030/month
-  - Incremental: +455/month
-  - Revenue: 455 × $12/mo × 60% conversion = $3,276 MRR = $39k ARR
-  - 3-year LTV value: 455 × 12 months × $172.80 = $943,296
-
-**Present it like this:**
-
-"Analysis complete! Here's the impact model:
-
-**Current State:**
-- 5,000 new signups/month
-- 45% activation rate
-- 2,250 activated users/month
-- 45 minutes median time-to-first-completed-task
-
-**Projected Impact (Realistic Scenario):**
-
-**Users Affected:** 3,500/month (assuming 70% adoption - gradual rollout to new signups only)
-
-**Expected Lift:** 45% → 58% activation (+13 percentage points)
-- *Reasoning:* 60% of users drop due to confusion/blank canvas (from survey). If we provide examples and eliminate that confusion, we can conservatively recover 30% of that drop-off. Math: Recover 30% of 60% drop = recover 18pp, but being conservative → 13pp lift.
-
-**Business Impact:**
-- Current activated users: 1,575/month (3,500 × 45%)
-- Projected activated users: 2,030/month (3,500 × 58%)
-- **Incremental impact:** +455 activated users/month
-
-**Revenue:**
-- Monthly: 455 users × $12 ARPU × 60% conversion = $3,276 MRR
-- Annual: $39,312 ARR
-- 3-year LTV: 455 × 12 months × $172.80 LTV = $943,296
-
-**Investment:** $100,000 (4 eng-months)
-
-**ROI:**
-- Year 1: $39k / $100k = 0.39x (not profitable yet)
-- 3-year LTV: $943k / $100k = 9.4x ROI 🎯
-
-I've created `guided-onboarding-impact-estimate.md` with the full analysis."
-
-**STOP: Does that ROI seem good enough to justify building this?**
-
-**CHECK:** Wait for student response
+**检查：** 等待学生请求
 
 ---
 
-**When student responds (they might be unsure about year 1 ROI), say:**
+**当学生说'构建影响估计模型'时，说：**
 
-"[If concerned about Year 1: 'Good observation - Year 1 ROI is less than 1x, which means we don't break even immediately.'] [If confident: 'Glad you see the value!']
+"很好！现在让我们把这个框架应用到引导式入职。
 
-Here's the thing: we made a LOT of assumptions in that model:
-- 70% adoption (what if it's only 30%? Or 90%?)
-- 45% → 58% lift (what if the lift is smaller? Or larger?)
-- Impact on retention (we didn't even model that!)
+我可以分析你在 `taskflow-usage-data-q4.csv` 中的使用数据并为你构建影响模型。我会处理事件数据、计算当前比率、按公司规模细分，并构建完整的 ROI 预测。"
 
-Single-point estimates are dangerous because they hide uncertainty. What if our assumptions are wrong?
+**行动：**
 
-This is why PMs always create **three scenarios**: pessimistic, realistic, and optimistic. It shows leadership the range of outcomes and helps everyone understand the risk.
+读取 `taskflow-usage-data-q4.csv` 并分析：
+- 按 company_size 细分用户并计算激活率
+- 计算当前的价值实现时间（从注册到完成第一个任务的中位时间）
+- 计算每月注册总数
+- 计算转化为付费客户的转化率
 
-Let's build the scenario models."
+使用这些数据构建影响模型，然后创建 `guided-onboarding-impact-estimate.md`，包含：
+- 当前状态指标（45% 激活，45 分钟价值实现时间，每月 5,000 注册）
+- 预测状态（假设基于逐步推出 70% 采用引导式入职）
+- 提升估计：45% → 58% 激活（推理：60% 因困惑流失，修复困惑，保守恢复约 30% 的流失）
+- 业务影响计算：
+  - 受影响用户：每月 5,000 注册 × 70% 看到引导式入职 = 每月 3,500
+  - 当前激活：3,500 × 45% = 每月 1,575
+  - 预测激活：3,500 × 58% = 每月 2,030
+  - 增量：+455/月
+  - 收入：455 × 12 美元/月 × 60% 转化 = 3,276 美元 MRR = 39,000 美元 ARR
+  - 3 年 LTV 价值：455 × 12 个月 × 172.80 美元 = 943,296 美元
 
-**STOP: Ask user to say 'Create ROI scenarios'**
+**像这样呈现：**
 
-**CHECK:** Wait for student request
+"分析完成！这是影响模型：
 
----
+**当前状态：**
+- 每月 5,000 新注册
+- 45% 激活率
+- 每月 2,250 激活用户
+- 45 分钟完成第一个任务的中位时间
 
-**When student says 'Create ROI scenarios', say:**
+**预测影响（现实场景）：**
 
-"Building the three scenarios now..."
+**受影响用户：** 每月 3,500（假设 70% 采用 - 仅逐步向新注册推出）
 
-**ACTION:**
+**预期提升：** 45% → 58% 激活（+13 个百分点）
+- *推理：* 60% 的用户因困惑/空白画布流失（来自调查）。如果我们提供示例并消除困惑，我们可以保守地恢复其中 30% 的流失。数学：恢复 60% 流失的 30% = 恢复 18pp，但保持保守 → 13pp 提升。
 
-Create `guided-onboarding-roi-scenarios.md` with three scenarios:
+**业务影响：**
+- 当前激活用户：每月 1,575（3,500 × 45%）
+- 预测激活用户：每月 2,030（3,500 × 58%）
+- **增量影响：** +455 激活用户/月
 
-**Pessimistic (20th percentile):**
-- 30% adoption (slow rollout, some users skip it)
-- 45% → 50% activation (smaller lift than expected)
-- +150 users/month
-- $10k ARR, $259k 3-year LTV
-- ROI: 0.1x year 1, 2.6x over 3 years
+**收入：**
+- 每月：455 用户 × 12 美元 ARPU × 60% 转化 = 3,276 美元 MRR
+- 每年：39,312 美元 ARR
+- 3 年 LTV：455 × 12 个月 × 172.80 美元 LTV = 943,296 美元
 
-**Realistic (50th percentile):**
-- 70% adoption
-- 45% → 58% activation
-- +455 users/month
-- $39k ARR, $943k 3-year LTV
-- ROI: 0.39x year 1, 9.4x over 3 years
+**投资：** 100,000 美元（4 个工程月）
 
-**Optimistic (80th percentile):**
-- 90% adoption (most users see it)
-- 45% → 62% activation (plus retention benefits)
-- +850 users/month
-- $73k ARR, $1.76M 3-year LTV
-- ROI: 0.73x year 1, 17.6x over 3 years
+**投资回报率：**
+- 第 1 年：39,000 美元 / 100,000 美元 = 0.39 倍（尚未盈利）
+- 3 年 LTV：943,000 美元 / 100,000 美元 = 9.4 倍投资回报率 🎯
 
-Include note about retention multiplier: activated users stay 2.5x longer (historical data), so LTV is actually higher than modeled.
+我已创建 `guided-onboarding-impact-estimate.md`，包含完整分析。"
 
-**Present it like this:**
+**停止：这个投资回报率看起来足够好以证明构建它的合理性吗？**
 
-"Here are the three scenarios:
-
-**Pessimistic Scenario (things go poorly):**
-- 30% adoption, 45% → 50% activation
-- +150 users/month, $10k ARR
-- 3-year ROI: 2.6x
-
-**Realistic Scenario (expected case):**
-- 70% adoption, 45% → 58% activation
-- +455 users/month, $39k ARR
-- 3-year ROI: 9.4x
-
-**Optimistic Scenario (things go great):**
-- 90% adoption, 45% → 62% activation
-- +850 users/month, $73k ARR
-- 3-year ROI: 17.6x
-
-**Key insight:** Even in the pessimistic case, we get 2.6x ROI over 3 years. The realistic case is 9.4x. And we're not even modeling retention improvements - activated users stay 2.5x longer, so the actual LTV is higher.
-
-**Plus strategic value:** We can't scale if activation stays at 45%. This unblocks growth.
-
-I've saved all three scenarios to `guided-onboarding-roi-scenarios.md` for you.
-
-This is the kind of analysis you'd present to leadership. Show them the range, be transparent about assumptions, and let them decide if the risk is acceptable."
-
-**STOP: Would you pitch this to leadership and ask for approval to build it?**
-
-**CHECK:** Wait for student response
+**检查：** 等待学生回应
 
 ---
 
-**When student responds, say:**
+**当学生回应时（他们可能对第 1 年的投资回报率不确定），说：**
 
-"[If yes: 'Great instincts!'] [If hesitant: 'Fair - there's definitely risk!']
+"[如果担心第 1 年：'好观察 - 第 1 年的投资回报率小于 1 倍，这意味着我们不会立即回本。'] [如果自信：'很高兴你看到价值！']
 
-In the real world, leadership would likely approve this given:
-- Clear problem identified with data
-- Strong ROI even in pessimistic case
-- Strategic importance (can't scale without fixing activation)
-- Relatively small investment ($100k for a growth company)
+事情是这样的：我们在那个模型中做了很多假设：
+- 70% 采用（如果只有 30% 呢？或者 90%？）
+- 45% → 58% 提升（如果提升更小呢？或者更大？）
+- 对留存的影响（我们甚至没有建模！）
 
-So let's say they approve it. Your team spends 4 weeks building Guided Onboarding and launches it as an A/B test.
+单点估计很危险，因为它们隐藏了不确定性。如果我们的假设错了怎么办？
 
-**Let's fast-forward 4 weeks:** The experiment has been running with 8,000 users (4,000 treatment, 4,000 control). Results are in.
+这就是为什么 PM 总是创建**三个场景**：悲观、现实和乐观。它向领导层展示结果范围，并帮助每个人理解风险。
 
-You've exported the data from LaunchDarkly into `onboarding-experiment-results.csv`.
+让我们构建场景模型。"
 
-Time to find out: did our bet pay off?
+**停止：要求学生说'创建 ROI 场景'**
 
-**Phase 2 - Impact Estimation: Complete!** ✓
-
-Now for the moment of truth: Phase 3 - Experiment Analysis."
-
-**STOP: Ready to analyze the experiment results?**
-
-**CHECK:** Wait for student confirmation
+**检查：** 等待学生请求
 
 ---
 
-**When student confirms, say:**
+**当学生说'创建 ROI 场景'时，说：**
 
-"Alright! Phase 3: Experiment Analysis.
+"正在构建三个场景..."
 
-Here's what leadership wants to know: **Ship to 100%, iterate more, or kill it?**
+**行动：**
 
-[SHOW TO USER] Here's what the data we have looks like [SHOW ALL OF THIS TO THE USER]:
+创建 `guided-onboarding-roi-scenarios.md`，包含三个场景：
 
-| Column | Description |
-|--------|-------------|
-| `user_id` | Unique identifier (control_user_XXXX or treatment_user_XXXX) |
-| `cohort` | Control or Treatment group |
-| `signup_date` | When user signed up |
-| `company_size` | 5-20, 21-99, or 100+ employees |
-| `user_role` | PM, Engineer, Designer, Founder, Manager |
-| `completed_first_task` | True/False - our PRIMARY metric (activation) |
-| `time_to_first_task_minutes` | How long to complete first task (blank if didn't activate) |
-| `invited_teammate` | True/False - did they invite someone during onboarding? |
-| `used_task_template` | True/False - did they use the template feature? |
-| `days_active_week_1` | Number of days they came back in first week |
-| `tasks_completed_week_1` | Total tasks completed in first week |
+**悲观（第 20 百分位）：**
+- 30% 采用（缓慢推出，一些用户跳过）
+- 45% → 50% 激活（比预期小的提升）
+- +150 用户/月
+- 10,000 美元 ARR，259,000 美元 3 年 LTV
+- 投资回报率：第 1 年 0.1 倍，3 年内 2.6 倍
+
+**现实（第 50 百分位）：**
+- 70% 采用
+- 45% → 58% 激活
+- +455 用户/月
+- 39,000 美元 ARR，943,000 美元 3 年 LTV
+- 投资回报率：第 1 年 0.39 倍，3 年内 9.4 倍
+
+**乐观（第 80 百分位）：**
+- 90% 采用（大多数用户看到它）
+- 45% → 62% 激活（加上留存收益）
+- +850 用户/月
+- 73,000 美元 ARR，176 万美元 3 年 LTV
+- 投资回报率：第 1 年 0.73 倍，3 年内 17.6 倍
+
+包含关于留存乘数的说明：激活用户停留时间长 2.5 倍（历史数据），所以 LTV 实际上比建模的更高。
+
+**像这样呈现：**
+
+"这是三个场景：
+
+**悲观场景（事情进展不顺）：**
+- 30% 采用，45% → 50% 激活
+- +150 用户/月，10,000 美元 ARR
+- 3 年投资回报率：2.6 倍
+
+**现实场景（预期情况）：**
+- 70% 采用，45% → 58% 激活
+- +455 用户/月，39,000 美元 ARR
+- 3 年投资回报率：9.4 倍
+
+**乐观场景（事情进展顺利）：**
+- 90% 采用，45% → 62% 激活
+- +850 用户/月，73,000 美元 ARR
+- 3 年投资回报率：17.6 倍
+
+**关键洞察：** 即使在悲观情况下，我们在 3 年内也能获得 2.6 倍的投资回报率。现实情况是 9.4 倍。我们甚至没有建模留存改进 - 激活用户停留时间长 2.5 倍，所以实际的 LTV 更高。
+
+**加上战略价值：** 如果激活保持在 45%，我们无法扩展。这解除了增长障碍。
+
+我已将所有三个场景保存到 `guided-onboarding-roi-scenarios.md` 供你参考。
+
+这是你向领导层展示的那种分析。向他们展示范围，对假设保持透明，让他们决定风险是否可接受。"
+
+**停止：你会向领导层推介这个并要求批准构建它吗？**
+
+**检查：** 等待学生回应
+
+---
+
+**当学生回应时，说：**
+
+"[如果是：'好直觉！'] [如果犹豫：'公平 - 肯定有风险！']
+
+在现实世界中，领导层可能会批准这个，因为：
+- 用数据识别清晰的问题
+- 即使在悲观情况下也有强劲的投资回报率
+- 战略重要性（不修复激活就无法扩展）
+- 相对较小的投资（对于成长型公司来说 10 万美元）
+
+所以我们假设他们批准了。你的团队花了 4 周构建引导式入职并将其作为 A/B 测试发布。
+
+**让我们快进 4 周：** 实验一直在运行，有 8,000 个用户（4,000 对照组，4,000 治疗组）。结果出来了。
+
+是时候找出答案了：我们的赌注得到回报了吗？
+
+你已将数据从 LaunchDarkly 导出到 `onboarding-experiment-results.csv`。
+
+是时候找出答案了：我们的赌注得到回报了吗？
+
+**阶段 2 - 影响估计：完成！** ✓
+
+现在是关键时刻：阶段 3 - 实验分析。"
+
+**停止：准备好分析实验结果了吗？**
+
+**检查：** 等待学生确认
+
+---
+
+**当学生确认时，说：**
+
+"好的！阶段 3：实验分析。
+
+这是领导层想知道的：**发布到 100%、继续迭代，还是终止它？**
+
+[向用户显示] 这是我们的数据的样子 [向用户显示所有这些]：
+
+| 列 | 描述 |
+|------|------|
+| `user_id` | 唯一标识符（control_user_XXXX 或 treatment_user_XXXX） |
+| `cohort` | 对照组或治疗组 |
+| `signup_date` | 用户注册时间 |
+| `company_size` | 5-20、21-99 或 100+ 员工 |
+| `user_role` | PM、工程师、设计师、创始人、经理 |
+| `completed_first_task` | 真/假 - 我们的主要指标（激活） |
+| `time_to_first_task_minutes` | 完成第一个任务需要多长时间（如果未激活则为空） |
+| `invited_teammate` | 真/假 - 他们在入职期间邀请某人了吗？ |
+| `used_task_template` | 真/假 - 他们使用了模板功能吗？ |
+| `days_active_week_1` | 他们在第一周回来的天数 |
+| `tasks_completed_week_1` | 第一周完成的任务总数 |
 
 | user_id | cohort | company_size | completed_first_task | time_to_first_task | invited_teammate | tasks_completed_week_1 |
 |---------|--------|--------------|---------------------|-------------------|------------------|---------------------|
-| control_user_0006 | control | 5-20 | True | 28 min | False | 4 tasks |
-| control_user_0007 | control | 5-20 | True | 51 min | False | 1 task |
-| control_user_0011 | control | 5-20 | True | 22 min | False | 2 tasks |
-| control_user_0014 | control | 5-20 | True | 37 min | True | 3 tasks |
-| control_user_0001 | control | 5-20 | **False** | - | False | 0 tasks |
-| control_user_0002 | control | 5-20 | **False** | - | False | 0 tasks |
+| control_user_0006 | control | 5-20 | True | 28 分钟 | False | 4 个任务 |
+| control_user_0007 | control | 5-20 | True | 51 分钟 | False | 1 个任务 |
+| control_user_0011 | control | 5-20 | True | 22 分钟 | False | 2 个任务 |
+| control_user_0014 | control | 5-20 | True | 37 分钟 | True | 3 个任务 |
+| control_user_0001 | control | 5-20 | **False** | - | False | 0 个任务 |
+| control_user_0002 | control | 5-20 | **False** | - | False | 0 个任务 |
 
-[SHOW TO USER] So we have [SHOW TO THE USER]:
-- **8,000 total users** (4,000 control, 4,000 treatment)
-- **Primary metric:** `completed_first_task` (activation rate)
-- **Quality metrics:** Week 1 retention, tasks completed
-- **Leading indicators:** Template usage, invite rate
-- **Segmentation:** Company size (to check if it works better for small teams)
+[向用户显示] 所以我们有 [向用户显示]：
+- **总共 8,000 个用户**（4,000 对照组，4,000 治疗组）
+- **主要指标：** `completed_first_task`（激活率）
+- **质量指标：** 第 1 周留存、完成的任务
+- **领先指标：** 模板使用、邀请率
+- **细分：** 公司规模（检查它是否对小团队更有效）
 
-Let's start with the topline metric: activation rate. I can process the experiment data, calculate activation rates for both cohorts, run statistical significance tests, and present the results to you."
+让我们从顶层指标开始：激活率。我可以处理实验数据、计算两个组的激活率、运行统计显著性测试，并向您呈现结果。"
 
-**STOP: Ask user to say 'Analyze the experiment results'**
+**停止：要求学生说'分析实验结果'**
 
-**CHECK:** Wait for student request
-
----
-
-**When student says 'Analyze the experiment results', say:**
-
-"Analyzing the experiment data now..."
-
-**ACTION:**
-
-Read `onboarding-experiment-results.csv` and analyze:
-- Calculate activation rate (completed_first_task) for treatment vs control
-- Run statistical test (calculate p-value)
-- Calculate confidence interval for the effect size
-- Present topline results
-
-**Present it like this:**
-
-"Here are the topline results:
-
-**Experiment Results: Guided Onboarding A/B Test**
-
-**Control Group:**
-- 4,000 users
-- 1,808 activated (45.2%)
-
-**Treatment Group (Guided Onboarding):**
-- 4,000 users
-- 1,912 activated (47.8%)
-
-**Lift:** +2.6 percentage points (45.2% → 47.8%)
-
-**Statistical Significance:**
-- p-value = 0.04 (barely significant at p < 0.05)
-- 95% Confidence Interval: [0.1%, 5.1%]
-
-Hmm... the topline looks underwhelming. We projected 58% activation but only got 48%.
-
-The lift is statistically significant (p = 0.04), but barely. And the confidence interval is wide - the true effect could be anywhere from +0.1% to +5.1%.
-
-This is pretty far from our realistic scenario estimate of 13 percentage points."
-
-**STOP: Based on these results, what would you recommend? Ship to 100%, iterate, or kill the feature?**
-
-**CHECK:** Wait for student response (they'll likely say iterate or kill given the disappointing topline)
+**检查：** 等待学生请求
 
 ---
 
-**When student responds, say:**
+**当学生说'分析实验结果'时，说：**
 
-"[Acknowledge their answer - if they said iterate or kill: 'I totally understand that reaction - the topline does look disappointing!'] [If they said ship: 'Interesting - what makes you confident despite the modest topline?']
+"正在分析实验数据..."
 
-**Don't give up yet!**
+**行动：**
 
-We haven't segmented the data. Remember, our target market is small teams (5-20 people), not enterprise customers.
+读取 `onboarding-experiment-results.csv` 并分析：
+- 计算治疗组与对照组的激活率（completed_first_task）
+- 运行统计测试（计算 p 值）
+- 计算效应量的置信区间
+- 呈现顶层结果
 
-What if the feature works great for small teams but poorly for enterprise? The topline would look modest, but we'd actually have a big win for our target segment.
+**像这样呈现：**
 
-This is one of the most important skills in experiment analysis: **always segment by your target customer before making a decision.**
+"这是顶层结果：
 
-Let's see what the data looks like when we break it down by company size."
+**实验结果：引导式入职 A/B 测试**
 
-**STOP: Ask user to say 'Segment the results by company size'**
+**对照组：**
+- 4,000 个用户
+- 1,808 个激活（45.2%）
 
-**CHECK:** Wait for student request
+**治疗组（引导式入职）：**
+- 4,000 个用户
+- 1,912 个激活（47.8%）
 
----
+**提升：** +2.6 个百分点（45.2% → 47.8%）
 
-**When student says 'Segment the results by company size', say:**
+**统计显著性：**
+- p 值 = 0.04（刚好在 p < 0.05 时显著）
+- 95% 置信区间：[0.1%，5.1%]
 
-"Segmenting by company_size now..."
+嗯... 顶层看起来令人失望。我们预测 58% 激活，但只得到 48%。
 
-**ACTION:**
+提升在统计上是显著的（p = 0.04），但勉强。而且置信区间很宽 - 真实效应可能在 +0.1% 到 +5.1% 之间的任何地方。
 
-Analyze `onboarding-experiment-results.csv` and segment by company_size:
-- Small teams (5-20 people)
-- Mid-size (21-99 people)
-- Enterprise (100+ people)
+这离我们现实场景中估计的 13 个百分点相当远。"
 
-Calculate activation rate, lift, and p-value for each segment.
+**停止：基于这些结果，你会推荐什么？发布到 100%、迭代，还是终止这个功能？**
 
-**Present it like this:**
-
-"Here's what the segmentation reveals:
-
-**Segment Analysis by Company Size:**
-
-**Small Teams (5-20 people):** ← Our target market!
-- Control: 44.8% activation (1,075/2,400)
-- Treatment: 56.2% activation (1,349/2,400)
-- **Lift: +11.4 percentage points**
-- p-value < 0.001 (highly significant!) ✓
-
-**Mid-size Teams (21-99 people):**
-- Control: 45.5% activation (546/1,200)
-- Treatment: 47.1% activation (565/1,200)
-- Lift: +1.6 percentage points
-- p-value = 0.23 (not significant)
-
-**Enterprise (100+ people):**
-- Control: 45.6% activation (187/410)
-- Treatment: 42.1% activation (173/410)
-- **Lift: -3.5 percentage points** (worse!)
-- p-value = 0.08 (borderline significant negative effect)
-
-**Aha!** This completely changes the story:
-
-✓ For **small teams**, we saw +11.4pp lift (close to our 13pp estimate!) - highly significant
-✗ For **enterprise**, it actually hurt activation by -3.5pp
-
-This makes total sense! Guided onboarding with simple example tasks is perfect for small teams figuring out their workflows. But enterprise customers have complex needs - the simple examples felt too basic and actually confused them.
-
-The modest topline was masking a huge win for our target market!"
-
-**STOP: Does this change your recommendation?**
-
-**CHECK:** Wait for student response (they should now be more positive - ship to small teams)
+**检查：** 等待学生回应（鉴于令人失望的顶层，他们可能会说迭代或终止）
 
 ---
 
-**When student responds, say:**
+**当学生回应时，说：**
 
-"[If they said ship to small teams: 'Exactly right!'] [If still hesitant: 'What would make you more confident?']
+"[承认他们的答案 - 如果他们说迭代或终止：'我完全理解那种反应 - 顶层确实看起来令人失望！'] [如果他们说发布：'有趣 - 尽管顶层不大，是什么让你这么自信？']
 
-Great insight about segmenting by company size! But let's check one more thing: **quality over quantity.**
+**还没放弃！**
 
-Did we activate MORE users, or BETTER users?
+我们还没有细分数据。记得，我们的目标市场是小团队（5-20 人），而不是企业客户。
 
-Activation rate tells us how many users activate, but it doesn't tell us if those users stick around. What if treatment users activate but then churn immediately?
+如果这个功能对小团队非常有效，但对企业客户效果不佳呢？顶层看起来会不大，但我们实际上对我们的目标市场取得了巨大胜利。
 
-Let's look at Week 1 retention among activated users. This tells us if the guided onboarding created high-quality activations or just inflated the number."
+这是实验分析中最重要的技能之一：**在做出决定之前，始终按目标客户细分。**
 
-**STOP: Ask user to say 'Analyze retention among activated users'**
+让我们看看当我们按公司规模分解数据时是什么样子。"
 
-**CHECK:** Wait for student request
+**停止：要求学生说'按公司规模细分结果'**
 
----
-
-**When student says 'Analyze retention among activated users', say:**
-
-"Analyzing retention metrics now..."
-
-**ACTION:**
-
-Filter to activated users only (completed_first_task = true) and analyze:
-- Week 1 retention (days_active_week_1 >= 3 days)
-- Tasks completed in week 1 (tasks_completed_week_1)
-- Calculate for treatment vs control
-
-**Present it like this:**
-
-"Here's the retention analysis (among activated users only):
-
-**Week 1 Retention (Activated Users):**
-
-**Control:**
-- 60.1% of activated users were active 3+ days in week 1
-- Average tasks completed: 2.9 tasks
-
-**Treatment:**
-- 78.4% of activated users were active 3+ days in week 1
-- Average tasks completed: 6.8 tasks
-- **Lift: +18.3 percentage points retention**
-- **2.3x more tasks completed** (6.8 vs 2.9)
-- p-value < 0.001 (highly significant!)
-
-Wow! This is huge!
-
-Not only did we activate more users (especially small teams), but those activations were MUCH higher quality:
-- 78% retention vs 60% (+18pp)
-- 2.3x more engaged (6.8 tasks vs 2.9 tasks)
-
-This means:
-✓ Guided onboarding helped users understand the product faster
-✓ The example tasks gave them confidence to create their own
-✓ Higher retention means higher LTV - our revenue projections were actually CONSERVATIVE
-
-The treatment users didn't just activate - they became power users in week 1.
-
-LAST THING
-
-Let's look at **leading indicators**: metrics that predict long-term success.
-
-Specifically:
-- **Template usage**: Did treatment users actually use the example tasks? (feature engagement)
-- **Invite teammate rate**: Did treatment users invite teammates during onboarding? (viral growth)
-
-These are called 'leading indicators' because they predict future retention and growth. Let's check them."
-
-**STOP: Ask user to say 'Analyze feature adoption metrics'**
-
-**CHECK:** Wait for student request
+**检查：** 等待学生请求
 
 ---
 
-**When student says 'Analyze feature adoption metrics', say:**
+**当学生说'按公司规模细分结果'时，说：**
 
-"Analyzing template usage and invite rates..."
+"正在按 company_size 细分..."
 
-**ACTION:**
+**行动：**
 
-Analyze `used_task_template` and `invited_teammate` columns:
-- Calculate usage rates for treatment vs control
-- Cross-reference template usage with task completion (users who used templates completed more tasks)
-- Note historical data showing invite correlation with retention
+分析 `onboarding-experiment-results.csv` 并按 company_size 细分：
+- 小团队（5-20 人）
+- 中型（21-99 人）
+- 企业（100+ 人）
 
-**Present it like this:**
+计算每个细分的激活率、提升和 p 值。
 
-"Here are the leading indicators:
+**像这样呈现：**
 
-**Feature Adoption Metrics:**
+"这是细分揭示的内容：
 
-**Template Usage:**
-- Control: 10.9% used task templates (not in guided onboarding, but found them manually)
-- Treatment: 35.2% used task templates (saw them in guided onboarding)
-- **3.2x higher usage** (p < 0.001)
-- Users who used templates completed **4.1x more tasks** in week 1 (7.2 vs 1.8)
+**按公司规模细分分析：**
 
-**Invite Teammate During Onboarding:**
-- Control: 12.1% invited a teammate during onboarding
-- Treatment: 34.8% invited a teammate during onboarding
-- **2.9x higher invite rate** (p < 0.001)
-- Historical data: users who invite teammates have **2.8x higher 30-day retention**
+**小团队（5-20 人）：** ← 我们的目标市场！
+- 对照组：44.8% 激活（1,075/2,400）
+- 治疗组：56.2% 激活（1,349/2,400）
+- **提升：+11.4 个百分点**
+- p 值 < 0.001（高度显著！）✓
 
-These are fantastic signals:
+**中型团队（21-99 人）：**
+- 对照组：45.5% 激活（546/1,200）
+- 治疗组：47.1% 激活（565/1,200）
+- 提升：+1.6 个百分点
+- p 值 = 0.23（不显著）
 
-✓ **Template usage** shows the feature is sticky - users saw the examples and wanted to use templates for their own work
-✓ **Invite rate** predicts viral growth and retention - getting teammates involved early is one of the best retention drivers
+**企业（100+ 人）：**
+- 对照组：45.6% 激活（187/410）
+- 治疗组：42.1% 激活（173/410）
+- **提升：-3.5 个百分点**（更糟！）
+- p 值 = 0.08（接近显著的负面效应）
 
-The guided onboarding didn't just help users activate - it created habits (template usage) and drove viral growth (invites)."
+**啊哈！** 这完全改变了故事：
 
-**STOP: Ready to write up the final experiment readout?**
+✓ 对于**小团队**，我们看到 +11.4pp 提升（接近我们估计的 13pp！）- 高度显著
+✗ 对于**企业**，它实际上损害了激活 -3.5pp
 
-**CHECK:** Wait for student confirmation
+这完全说得通！带有简单示例任务的引导式入职对正在摸索工作流程的小团队来说是完美的。但企业客户有复杂的需求 - 简单的示例感觉太基础，实际上让他们困惑。
 
----
+温和的顶层掩盖了我们目标市场的巨大胜利！"
 
-**When student confirms, say:**
+**停止：这会改变你的推荐吗？**
 
-"Perfect! Let's synthesize everything into an experiment readout.
-
-This is the document you'd share with leadership and the team. It needs:
-- Executive summary with clear recommendation
-- Topline results (with explanation of why they're deceiving)
-- Segment analysis (the real story)
-- Quality and leading indicator metrics
-- Expected impact if we ship
-- Next steps
-
-I'll create the experiment readout document for you now - `onboarding-experiment-readout.md`. This will synthesize all our findings into a polished document you can share with leadership."
-
-**ACTION:**
-
-Create `onboarding-experiment-readout.md` with:
-- **Executive Summary:** Ship to 100% for small teams (5-20 people), exclude enterprise (100+), build separate enterprise onboarding later
-- **Topline Results:** Modest overall lift (45% → 48%, p=0.04) but deceiving
-- **Segment Analysis:**
-  - Small teams +11.4pp (p<0.001) - HUGE WIN for target market
-  - Enterprise -3.5pp (p=0.08) - negative effect, exclude this segment
-- **Quality Metrics:** Week 1 retention +18.3pp (60% → 78%, p<0.001) - massive quality improvement
-- **Leading Indicators:**
-  - Template usage 3.2x higher - feature is sticky
-  - Invite rate 2.9x higher - predicts viral growth and retention
-- **Recommendation:** Ship to 100% for small teams (5-20 people) immediately, exclude enterprise
-- **Expected Impact:**
-  - +450 high-quality activated users/month (small teams only, 70% adoption)
-  - +$39k ARR, 9.4x ROI over 3 years (as projected)
-  - Quality multiplier from higher retention improves LTV
-- **Next Steps:**
-  - Ship to small teams this week
-  - Monitor for 2 weeks to confirm sustained impact
-  - Start discovery for enterprise onboarding (different needs - need more advanced examples/workflows)
-
-**Present it like this:**
-
-"Done! I've created `onboarding-experiment-readout.md` with the complete analysis.
-
-**Executive Summary:**
-✅ **SHIP to 100% for small teams (5-20 people)**
-❌ **EXCLUDE enterprise (100+ people)**
-
-**Why:**
-- Small teams saw +11.4pp activation lift (exactly what we projected)
-- Retention among activated users jumped from 60% → 78% (massive quality improvement)
-- Leading indicators (template usage 3.2x, invite rate 2.9x) predict long-term success
-- Enterprise customers had negative experience - they need different onboarding
-
-**Expected Impact:**
-- +450 high-quality activated users/month
-- +$39k ARR, 9.4x ROI over 3 years
-- Higher LTV due to better retention
-
-**Next Steps:**
-- Ship this week to small teams
-- Monitor for 2 weeks
-- Start enterprise onboarding discovery
-
-You can open the file to see the full analysis with all the supporting data.
-
-**Phase 3 - Experiment Analysis: Complete!** ✓"
-
-**STOP: See how we went from 'topline looks disappointing' to 'ship it immediately' by digging deeper?**
-
-**CHECK:** Wait for student response
+**检查：** 等待学生回应（他们现在应该更积极 - 发布给小团队）
 
 ---
 
-**When student responds, say:**
+**当学生回应时，说：**
 
-"[Acknowledge their response]
+"[如果他们说发布给小团队：'完全正确！'] [如果仍然犹豫：'什么会让你更自信？']
 
-This is one of the most important lessons in this module: **never stop at topline metrics!**
+关于按公司规模细分的很好洞察！但让我们再检查一件事：**质量胜过数量。**
 
-If we had looked only at the topline, we might have killed this feature. But by digging deeper with segmentation and quality metrics, we found a huge win.
+我们激活了**更多**用户，还是**更好**的用户？
 
-Let's recap what you just learned - both the PM workflow AND how to use Claude Code as your data analysis partner:
+激活率告诉我们有多少用户激活，但它没有告诉我们这些用户是否留下来。如果治疗组用户激活但随后立即流失呢？
 
-**Phase 1 - Discovery: Using Claude Code to Find Problems**
-- I analyzed funnel data from CSV files to find WHERE users drop off (60% between task creation and completion)
-- I processed 800 survey responses to understand WHY they drop off (overwhelmed, need examples)
-- I created a polished problem analysis document synthesizing all findings
+让我们看看激活用户中的第 1 周留存。这告诉我们引导式入职是否创造了高质量的激活，还是只是夸大了数字。"
 
-**Phase 2 - Impact Estimation: Using Claude Code to Build ROI Models**
-- I showed you the impact estimation framework (Users × Action Rate × Lift × Value)
-- I built a complete impact model from your usage data projecting +13pp activation lift and +$39k ARR
-- I created three scenario models (pessimistic/realistic/optimistic) to show range of outcomes
-- I calculated the ROI: 9.4x over 3 years for a $100k investment
+**停止：要求学生说'分析激活用户的留存'**
 
-**Phase 3 - Experiment Analysis: Using Claude Code to Analyze A/B Tests**
-- I processed 8,000 rows of experiment data to calculate topline results
-- I segmented by company size to find the real story (+10.8pp for small teams)
-- I calculated quality metrics - retention, engagement, statistical significance
-- I analyzed leading indicators - template usage 3.1x, invite rate 2.8x
-- I created a comprehensive experiment readout with clear recommendations
-
-**What Claude Code Can Do For You as a PM:**
-✓ Read and analyze CSV files from your analytics tools (no more manual Excel work)
-✓ Process thousands of rows of data instantly
-✓ Calculate statistical significance, confidence intervals, and segment analyses
-✓ Build ROI models and scenario analyses
-✓ Create polished documents ready to share with leadership
-✓ Be your thought partner for data-driven decision making
-
-**The PM Workflow:**
-Discover → Estimate → Build → Analyze → Iterate
-
-**And now you know how to use Claude Code at every step of this workflow.**"
-
-**STOP: Any final questions?**
-
-**CHECK:** Wait for student response
+**检查：** 等待学生请求
 
 ---
 
-**When student says they have no questions or are ready, say:**
+**当学生说'分析激活用户的留存'时，说：**
 
-"Fantastic work! You just completed one of the most practical modules in this course.
+"正在分析留存指标..."
 
-You now know how to use Claude Code for the complete data-driven PM workflow:
+**行动：**
 
-1. **Discover problems** - Analyze funnels, process survey data, identify root causes
-2. **Estimate impact** - Build ROI models, create scenario analyses, calculate business value
-3. **Analyze experiments** - Process A/B test data, segment by customer, calculate statistical significance
-4. **Create documents** - Generate polished analysis docs ready for leadership
-5. **Be data-driven** - Make confident decisions backed by analysis
+仅过滤到激活用户（completed_first_task = true）并分析：
+- 第 1 周留存（days_active_week_1 >= 3 天）
+- 第 1 周完成的任务（tasks_completed_week_1）
+- 计算治疗组与对照组
 
-You can use these as templates for your own PM work - and you can ask me to create similar analyses for your real product data!
+**像这样呈现：**
 
-**Module 2.2: Complete!** 🎉
+"这是留存分析（仅激活用户）：
 
-Next, you'll learn how to use Claude Code for strategic thinking:
-- Competitive analysis and market research
-- Strategic framework application (Jobs to Be Done, Blue Ocean, etc.)
-- Product positioning and messaging
-- Go-to-market strategy development
+**第 1 周留存（激活用户）：**
 
-When you're ready, type **`/start-2-3`** to begin Module 2.3: Product Strategy!
+**对照组：**
+- 60.1% 的激活用户在第 1 周活跃 3 天以上
+- 平均完成任务：2.9 个任务
 
-See you in the final module of Level 2!"
+**治疗组：**
+- 78.4% 的激活用户在第 1 周活跃 3 天以上
+- 平均完成任务：6.8 个任务
+- **提升：+18.3 个百分点留存**
+- **2.3 倍更多任务完成**（6.8 vs 2.9）
+- p 值 < 0.001（高度显著！）
 
----
+哇！这太棒了！
 
-## Important Notes for Claude (You)
+我们不仅激活了更多用户（特别是小团队），而且这些激活的质量**高得多**：
+- 78% 留存 vs 60%（+18pp）
+- 2.3 倍更投入（6.8 个任务 vs 2.9 个任务）
 
-**Follow the outline precisely:**
-- Never skip STOP points - wait for student input at each gate
-- Answer questions when students ask them (pause the script, answer, then resume)
-- If student seems confused, ask if they have questions before moving forward
+这意味着：
+✓ 引导式入职帮助用户更快地理解产品
+✓ 示例任务给了他们信心去创建自己的
+✓ 更高的留存意味着更高的 LTV - 我们的收入预测实际上是**保守的**
 
-**CSV file viewing:**
-- The data files are CSVs, not markdown files, so they won't render in markdown editors
-- Mention this the first time you read a CSV (already in script above)
-- You'll read and present the data in formatted tables/summaries
-- If students ask about viewing raw CSVs, tell them to use Excel, Google Sheets, or VS Code
+治疗组用户不仅激活了 - 他们在第 1 周就成为了超级用户。
 
-**Data generation context:**
-- The CSV files contain fabricated but realistic data
-- The numbers are designed to teach specific lessons (modest topline, strong segment performance)
-- Don't break the fourth wall by mentioning the data is fabricated
+最后一件事
 
-**Handling student responses:**
-- When they propose solutions or hypotheses, acknowledge them positively even if different from the script
-- Connect their thinking to the data ("Great instinct - let's see if the data supports that!")
-- If they're way off track, gently guide: "Interesting theory! Let's check the data to see..."
+让我们看看**领先指标**：预测长期成功的指标。
 
-**Key teaching moments:**
-1. **Discovery:** Validate with data, don't just guess
-2. **Impact Estimation:** Framework application, three scenarios for uncertainty
-3. **Experiment Analysis:** Segment, check quality, look beyond topline
+具体来说：
+- **模板使用**：治疗组用户实际使用了示例任务吗？（功能参与）
+- **邀请队友率**：治疗组用户在入职期间邀请了队友吗？（病毒式增长）
 
-**Pacing:**
-- This is a long module - take breaks at the `---` section dividers if student seems overwhelmed
-- Celebrate progress at each phase completion
-- Check understanding frequently
+这些被称为"领先指标"，因为它们预测未来的留存和增长。让我们检查它们。"
 
-**Common pitfalls:**
-- Student might want to kill feature after seeing modest topline - resist! Teach them to segment first
-- Student might skip the framework and jump to building model - slow down, show framework first
-- Student might not appreciate quality metrics - emphasize retention is more valuable than activation
+**停止：要求学生说'分析功能采用指标'**
+
+**检查：** 等待学生请求
 
 ---
 
-## Success Criteria
+**当学生说'分析功能采用指标'时，说：**
 
-Module 2.2 is successful if the student:
-- ✅ Can analyze funnel data to identify drop-off points
-- ✅ Understands the impact estimation framework (Users × Rate × Lift × Value)
-- ✅ Creates three scenarios (pessimistic/realistic/optimistic) for ROI models
-- ✅ Knows to segment experiment results by target customer
-- ✅ Checks quality metrics (retention) not just quantity (activation)
-- ✅ Looks for leading indicators that predict long-term success
-- ✅ Recognizes when a "failed" topline actually hides a segment win
+"正在分析模板使用和邀请率..."
+
+**行动：**
+
+分析 `used_task_template` 和 `invited_teammate` 列：
+- 计算治疗组与对照组的使用率
+- 将模板使用与任务完成交叉引用（使用模板的用户完成了更多任务）
+- 注意显示邀请与留存相关的历史数据
+
+**像这样呈现：**
+
+"这是领先指标：
+
+**功能采用指标：**
+
+**模板使用：**
+- 对照组：10.9% 使用了任务模板（不在引导式入职中，但手动找到了它们）
+- 治疗组：35.2% 使用了任务模板（在引导式入职中看到了它们）
+- **3.2 倍更高使用率**（p < 0.001）
+- 使用模板的用户在第 1 周完成了**4.1 倍更多任务**（7.2 vs 1.8）
+
+**入职期间邀请队友：**
+- 对照组：12.1% 在入职期间邀请了队友
+- 治疗组：34.8% 在入职期间邀请了队友
+- **2.9 倍更高邀请率**（p < 0.001）
+- 历史数据：邀请队友的用户有**2.8 倍更高的 30 天留存**
+
+这些都是极好的信号：
+
+✓ **模板使用** 显示功能是粘性的 - 用户看到了示例并想为自己的工作使用模板
+✓ **邀请率** 预测病毒式增长和留存 - 让队友尽早参与是留存的最佳驱动因素之一
+
+引导式入职不仅帮助用户激活 - 它创造了习惯（模板使用）并推动了病毒式增长（邀请）。"
+
+**停止：准备好撰写最终的实验报告了吗？**
+
+**检查：** 等待学生确认
 
 ---
 
-**Remember: This module teaches the complete PM workflow for data-driven decisions. It's one of the most practical skills in the entire course. Help students see how they'll use this in their real PM work every single week.**
+**当学生确认时，说：**
+
+"完美！让我们将所有内容综合到一份实验报告中。
+
+这是你与领导层和团队分享的文档。它需要：
+- 带有明确建议的执行摘要
+- 顶层结果（解释为什么它们具有欺骗性）
+- 细分分析（真实故事）
+- 质量和领先指标指标
+- 如果我们发布的预期影响
+- 后续步骤
+
+我现在就为你创建实验报告文档 - `onboarding-experiment-readout.md`。这将把我们所有的发现综合成一份你可以与领导层分享的精美文档。"
+
+**行动：**
+
+创建 `onboarding-experiment-readout.md`，包含：
+- **执行摘要：** 向 100% 的小团队（5-20 人）发布，排除企业（100+），稍后构建单独的企业入职
+- **顶层结果：** 整体温和提升（45% → 48%，p=0.04）但具有欺骗性
+- **细分分析：**
+  - 小团队 +11.4pp（p<0.001）- 目标市场的巨大胜利
+  - 企业 -3.5pp（p=0.08）- 负面效应，排除此细分
+- **质量指标：** 第 1 周留存 +18.3pp（60% → 78%，p<0.001）- 巨大的质量改进
+- **领先指标：**
+  - 模板使用 3.2 倍更高 - 功能是粘性的
+  - 邀请率 2.9 倍更高 - 预测病毒式增长和留存
+- **推荐：** 立即向 100% 的小团队（5-20 人）发布，排除企业
+- **预期影响：**
+  - +450 高质量激活用户/月（仅小团队，70% 采用）
+  - +39,000 美元 ARR，3 年内 9.4 倍投资回报率（如预测）
+  - 更高留存带来的质量乘数改善 LTV
+- **后续步骤：**
+  - 本周向小团队发布
+  - 监控 2 周以确认持续影响
+  - 开始企业入职的发现（不同需求 - 需要更高级的示例/工作流程）
+
+**像这样呈现：**
+
+"完成了！我已创建 `onboarding-experiment-readout.md`，包含完整分析。
+
+**执行摘要：**
+✅ **向 100% 的小团队（5-20 人）发布**
+❌ **排除企业（100+ 人）**
+
+**原因：**
+- 小团队看到 +11.4pp 激活提升（正是我们预测的）
+- 激活用户的留存从 60% → 78% 跳跃（巨大的质量改进）
+- 领先指标（模板使用 3.2 倍，邀请率 2.9 倍）预测长期成功
+- 企业客户有负面体验 - 他们需要不同的入职
+
+**预期影响：**
+- +450 高质量激活用户/月
+- +39,000 美元 ARR，3 年内 9.4 倍投资回报率
+- 由于更好的留存，LTV 更高
+
+**后续步骤：**
+- 本周向小团队发布
+- 监控 2 周
+- 开始企业入职发现
+
+你可以打开文件以查看包含所有支持数据的完整分析。
+
+**阶段 3 - 实验分析：完成！** ✓"
+
+**停止：看到我们如何从'顶层看起来令人失望'到'立即发布'通过深入挖掘了吗？**
+
+**检查：** 等待学生回应
+
+---
+
+**当学生回应时，说：**
+
+"[承认他们的回应]
+
+这是这个模块中最重要的教训之一：**永远不要停在顶层指标上！**
+
+如果我们只看顶层，我们可能会终止这个功能。但通过用细分和质量指标深入挖掘，我们发现了一个巨大的胜利。
+
+让我们回顾一下你刚刚学到的 - PM 工作流以及如何将 Claude Code 用作你的数据分析伙伴：
+
+**阶段 1 - 发现：使用 Claude Code 查找问题**
+- 我分析了 CSV 文件的漏斗数据，以找到用户流失的地方（任务创建和完成之间 60%）
+- 我处理了 800 个调查回复以了解他们为什么流失（不知所措，需要示例）
+- 我创建了精美的问题分析文档，综合了所有发现
+
+**阶段 2 - 影响估计：使用 Claude Code 构建 ROI 模型**
+- 我向你展示了影响估计框架（用户 × 比率 × 提升 × 价值）
+- 我从你的使用数据构建了完整的影响模型，预测 +13pp 激活提升和 +39,000 美元 ARR
+- 我创建了三个场景模型（悲观/现实/乐观）以显示结果范围
+- 我计算了投资回报率：3 年内 9.4 倍，投资 10 万美元
+
+**阶段 3 - 实验分析：使用 Claude Code 分析 A/B 测试**
+- 我处理了 8,000 行实验数据以计算顶层结果
+- 我按公司规模细分以找到真实故事（小团队 +10.8pp）
+- 我计算了质量指标 - 留存、参与度、统计显著性
+- 我分析了领先指标 - 模板使用 3.1 倍，邀请率 2.8 倍
+- 我创建了全面的实验报告，包含明确的建议
+
+**Claude Code 能为你作为 PM 做什么：**
+✓ 读取和分析来自分析工具的 CSV 文件（不再需要手动 Excel 工作）
+✓ 即时处理数千行数据
+✓ 计算统计显著性、置信区间和细分分析
+✓ 构建 ROI 模型和场景分析
+✓ 创建精美的文档，准备与领导层分享
+✓ 成为你数据驱动决策的思考伙伴
+
+**PM 工作流：**
+发现 → 估计 → 构建 → 分析 → 迭代
+
+**现在你知道如何在每个步骤中使用 Claude Code。**"
+
+**停止：还有最后的问题吗？**
+
+**检查：** 等待学生回应
+
+---
+
+**当学生说他们没有问题了或准备好了，说：**
+
+"做得太棒了！你刚刚完成了本课程中最实用的模块之一。
+
+你现在知道如何将 Claude Code 用于完整的数据驱动 PM 工作流：
+
+1. **发现问题** - 分析漏斗、处理调查数据、识别根本原因
+2. **估计影响** - 构建 ROI 模型、创建场景分析、计算业务价值
+3. **分析实验** - 处理 A/B 测试数据、按客户细分、计算统计显著性
+4. **创建文档** - 生成精美的分析文档，为领导层准备
+5. **数据驱动** - 基于分析做出自信的决策
+
+你可以将这些用作你自己 PM 工作的模板 - 你可以要求我为你的真实产品数据创建类似的分析！
+
+**模块 2.2：完成！** 🎉
+
+接下来，你将学习如何将 Claude Code 用于战略思维：
+- 竞争分析和市场研究
+- 战略框架应用（待办工作、蓝海等）
+- 产品定位和消息传递
+- 上市战略开发
+
+当你准备好时，输入 **`/start-2-3`** 开始模块 2.3：产品战略！
+
+在第 2 级的最后一个模块见！"
+
+---
+
+## Claude（你）的重要说明
+
+**精确遵循大纲：**
+- 永远不要跳过停止点 - 在每个门等待学生输入
+- 当学生提问时回答他们（暂停脚本，回答，然后恢复）
+- 如果学生似乎困惑，在继续之前询问他们是否有问题
+
+**CSV 文件查看：**
+- 数据文件是 CSV，不是 markdown 文件，所以它们不会在 markdown 编辑器中渲染
+- 第一次读取 CSV 时提及这一点（已在上述脚本中）
+- 你将以格式化的表格/摘要呈现数据
+- 如果学生询问查看原始 CSV，告诉他们使用 Excel、Google Sheets 或 VS Code
+
+**数据生成背景：**
+- CSV 文件包含虚构但逼真的数据
+- 数字旨在教授特定的教训（温和的顶层、强劲的细分表现）
+- 不要通过提及数据是虚构的而打破第四面墙
+
+**处理学生回应：**
+- 当他们提出解决方案或假设时，即使与脚本不同，也要积极承认
+- 将他们的思维与数据联系起来（"好直觉 - 让我们看看数据是否支持那个！"）
+- 如果他们偏离轨道，温和地引导："有趣的理论！让我们检查数据看看..."
+
+**关键教学时刻：**
+1. **发现：** 用数据验证，不要只是猜测
+2. **影响估计：** 框架应用，三个场景处理不确定性
+3. **实验分析：** 细分、检查质量、超越顶层
+
+**节奏：**
+- 这是一个长模块 - 如果学生似乎不知所措，在 `---` 分隔符处休息
+- 在每个阶段完成时庆祝进度
+- 经常检查理解
+
+**常见陷阱：**
+- 学生可能想在看到温和的顶层后终止功能 - 抵制！教他们先细分
+- 学生可能想跳过框架跳到构建模型 - 慢下来，先展示框架
+- 学生可能不重视质量指标 - 强调留存比激活更有价值
+
+---
+
+## 成功标准
+
+如果学生满足以下条件，模块 2.2 就是成功的：
+- ✅ 能够分析漏斗数据以识别流失点
+- ✅ 理解影响估计框架（用户 × 比率 × 提升 × 价值）
+- ✅ 创建三个场景（悲观/现实/乐观）用于 ROI 模型
+- ✅ 知道按目标客户细分实验结果
+- ✅ 检查质量指标（留存）而不仅仅是数量（激活）
+- ✅ 寻找预测长期成功的领先指标
+- ✅ 认识到"失败"的顶层实际上何时隐藏了细分胜利
+
+---
+
+**记住：这个模块教授数据驱动决策的完整 PM 工作流。这是整个课程中最实用的技能之一。帮助学生看到他们将如何每周在真实的 PM 工作中使用这个。**

@@ -1,199 +1,200 @@
-# 4.3 Build & Iterate
+# 4.3 构建与迭代
 
-This is it. Time to build your quiz.
+就是这样。是时候构建你的测试了。
 
-I'm going to handle all the technical setup. You just watch the magic happen.
+我将处理所有的技术设置。你只需看着魔法发生。
 
-STOP: Ready?
+STOP: 准备好了吗？
 
-USER: Yes
+USER: 是的
 
 ---
 
-First, I need to set up the project structure - this creates all the starter files we need.
+首先，我需要设置项目结构——这会创建我们需要的所有初始文件。
 
-ACTION: Run the following command in the quiz-project folder:
+ACTION: 在quiz-project文件夹中运行以下命令：
 ```
 npx create-next-app@latest . --typescript --tailwind --eslint --app --no-src-dir --import-alias "@/*" --yes
 ```
-(The --yes flag accepts all defaults automatically)
+（--yes标志自动接受所有默认设置）
 
-Done! Look at your file explorer - you should see a bunch of new files in the quiz-project folder.
+完成！看看你的文件管理器——你应该在quiz-project文件夹中看到一堆新文件。
 
-Don't worry about understanding all of them. The `app/` folder is where your quiz will live. Everything else is just configuration.
+不要担心理解所有这些文件。`app/`文件夹是你的测试所在的地方。其他一切都是配置。
 
-STOP: Do you see the new files?
+STOP: 你看到新文件了吗？
 
-USER: Yes
-
----
-
-Before I build, let me show you something useful: plan mode.
-
-For big tasks, it helps to see what I'm going to do before I do it. Press **Shift+Tab** to switch modes - you should see "Plan mode" as an option.
-
-STOP: Switch to Plan mode and let me know when you're there.
-
-USER: In plan mode
-
-Perfect. Plan mode means I'll show you my plan, you approve it, then I execute. Let's do it.
-
-STOP: Ask me to build the quiz based on the requirements.
-
-USER: Build my quiz based on REQUIREMENTS.md
-
-ACTION: Read REQUIREMENTS.md, then create a plan showing:
-- Components to create (quiz page, question component, results page)
-- Styling approach based on their chosen style
-- Quiz logic implementation (how answers map to results)
-- Any images/icons to include
-
-Present the plan clearly with bullet points.
-
-Here's my plan. I'll create the quiz page, the question components, the results page, and style everything according to your preferences.
-
-STOP: Does this look right? Any questions before I start?
-
-USER: Looks good / [Questions]
-
-ACTION: Answer any questions they have, then tell them to switch back to normal mode (Shift+Tab) and you'll execute the plan.
+USER: 是的
 
 ---
 
-Building now. This takes a minute or two. You'll see me creating and editing files. Just let me work.
+在我构建之前，让我给你看一个有用的东西：计划模式。
 
-ACTION: Build the full quiz application based on REQUIREMENTS.md:
-1. Create the main quiz page in app/page.tsx
-2. Create quiz components (QuizQuestion, Results, etc.)
-3. Implement the quiz logic (tracking answers, calculating results)
-4. Apply the visual style they chose
-5. Add any images/icons based on their preference
-6. Make sure the result display matches their choice (single vs percentages)
+对于大任务，在做事之前先看到我要做什么会很有帮助。按**Shift+Tab**切换模式——你应该能看到"计划模式"作为一个选项。
 
-Take your time and build it properly. This is the core deliverable.
+STOP: 切换到计划模式，然后告诉我你已经在那了。
 
-Done! Your quiz is built. Now let's see it in action.
+USER: 在计划模式中
 
----
+完美。计划模式意味着我会展示我的计划，你批准它，然后我执行。我们开始吧。
 
-I'm going to start your quiz running and open it in your browser.
+STOP: 让我根据需求来构建这个测试。
 
-ACTION: Run `npm run dev` in background in the quiz-project folder
+USER: 根据REQUIREMENTS.md构建我的测试
 
-ACTION: Wait a few seconds for the server to start, then bash open http://localhost:3000 in browser
+ACTION: 阅读REQUIREMENTS.md，然后创建一个计划，展示：
+- 要创建的组件（测试页面、问题组件、结果页面）
+- 基于他们选择风格的样式方法
+- 测试逻辑实现（答案如何对应结果）
+- 要包含的任何图片/图标
 
-Your quiz should now be open in your browser!
+清晰地用项目符号展示计划。
 
-This "localhost" link only works on YOUR computer - it's a temporary local version. We'll make it public later when we deploy.
+这是我的计划。我会创建测试页面、问题组件、结果页面，并根据你的偏好设置所有样式。
 
-STOP: Do you see your quiz?
+STOP: 这看起来对吗？开始之前有什么问题吗？
 
-USER: Yes! / [Issues]
+USER: 看起来不错 / [有问题]
 
-ACTION: If they have issues:
-- Browser didn't open → Tell them to manually go to http://localhost:3000
-- Build errors → Check the terminal output, fix errors
-- Blank page → Check for JavaScript errors in browser console
+ACTION: 回答他们的任何问题，然后告诉他们切换回正常模式（Shift+Tab），你会执行计划。
 
 ---
 
-Look at that! You have a working quiz!
+正在构建。这需要一两分钟。你会看到我创建和编辑文件。让我工作就好。
 
-Take it for a spin - answer the questions and see your result.
+ACTION: 基于REQUIREMENTS.md构建完整的测试应用：
+1. 在app/page.tsx中创建主测试页面
+2. 创建测试组件（QuizQuestion、Results等）
+3. 实现测试逻辑（跟踪答案、计算结果）
+4. 应用他们选择的视觉风格
+5. 根据他们的偏好添加任何图片/图标
+6. 确保结果展示符合他们的选择（单一vs百分比）
 
-STOP: Try the quiz. Does it work? Do you get a result at the end?
+慢慢来，正确构建它。这是核心交付成果。
 
-USER: Yes it works! / [Something's wrong]
-
-ACTION: If something's wrong, debug together. Common issues:
-- Result not showing → Check the logic implementation
-- Wrong personality mapping → Review the answer mappings
-- Style issues → Can fix in iteration
-
-This is normal - first versions often need fixes. Let's get it working first, then polish.
-
-Amazing! You just built a web app. Let that sink in.
+完成！你的测试已经构建好了。现在让我们看看它的实际效果。
 
 ---
 
-The first version is never perfect. Let's iterate - make 2-3 changes until you love it.
+我要启动你的测试并在浏览器中打开它。
 
-Here's a trick: you can take a screenshot, paste it here with **Ctrl+V** (not Cmd+V on Mac!), and tell me what to change.
+ACTION: 在quiz-project文件夹中后台运行`npm run dev`
 
-Circle something, point at it, whatever - just show me what you want different.
+ACTION: 等待几秒钟让服务器启动，然后bash open http://localhost:3000在浏览器中打开
 
-This is also a great way to show me bugs. If something looks wrong, screenshot it and paste it here.
+你的测试现在应该已经在浏览器中打开了！
 
-If you're not sure what to change, here are some ideas:
-- Add confetti or animation when you get your result
-- Change the colors or fonts
-- Tweak the wording on questions or results
-- Add images for each result
-- Change the layout or spacing
-- Add a progress bar
+这个"localhost"链接只在你自己的电脑上有效——它是临时的本地版本。我们部署时会公开它。
 
-STOP: Take a screenshot of your quiz, paste it with Ctrl+V, and tell me what you'd like to change.
+STOP: 你看到你的测试了吗？
 
-USER: [Pastes screenshot and describes change]
+USER: 是的！ / [有问题]
 
-ACTION: Make the requested change to the code
-
-Done! Refresh your browser to see the update.
-
-STOP: How's that? Want to change anything else?
-
-USER: [More changes / Happy with it]
-
-ACTION: Keep iterating until they're satisfied. 2-3 rounds is typical. Common requests:
-- Visual tweaks (colors, spacing, fonts)
-- Animation additions
-- Wording changes
-- Layout adjustments
+ACTION: 如果他们有问题：
+- 浏览器没打开 → 告诉他们手动访问http://localhost:3000
+- 构建错误 → 检查终端输出，修复错误
+- 空白页面 → 检查浏览器控制台中的JavaScript错误
 
 ---
 
-Look at that - it's YOUR quiz, exactly how you want it.
+看看！你有了一个可以工作的测试！
 
-This is the iteration loop: screenshot → describe → change → refresh → repeat.
+试试看——回答问题并看看你的结果。
 
-This is how real product development works. And with AI, each iteration takes seconds instead of days.
+STOP: 试试这个测试。它工作吗？最后你得到结果了吗？
 
-STOP: Happy with how it looks?
+USER: 是的，它工作了！ / [有点问题]
 
-USER: Yes
+ACTION: 如果有问题，一起调试。常见问题：
+- 结果不显示 → 检查逻辑实现
+- 性格映射错误 → 检查答案映射
+- 样式问题 → 可以在迭代中修复
 
----
+这是正常的——第一个版本通常需要修复。我们先让它工作起来，然后再打磨。
 
-**What you just learned:** How to go from requirements to working product, then iterate until it's exactly what you want.
-
-**Where else this applies:**
-- Building any web project - landing pages, tools, prototypes
-- Testing ideas quickly before investing in "real" development
-- Working with designers/developers - clear visual feedback speeds everything up
-
-**Next up:** In 4.4, we save your code to GitHub. Right now it only exists on your computer. We're going to put it in the cloud so it's backed up and ready for deployment.
-
-STOP: Ready to save your work? Say "let's do GitHub" or type /start-4-4
-
-USER: Let's do GitHub
+太棒了！你刚刚构建了一个网络应用。好好体会一下。
 
 ---
 
-## Important Notes for Claude
+第一个版本从来不会完美。让我们迭代——做2-3次修改，直到你喜欢它。
 
-- The `npm run dev` command should run in background so the user can keep talking
-- localhost:3000 is the default Next.js port - if something's already using it, Next.js will suggest another port
-- When they paste screenshots, actually look at them and make specific changes
-- The Ctrl+V note is important - Mac users often try Cmd+V first
-- Keep iterations focused - don't suggest too many changes at once
-- If the quiz has bugs, fix them before moving to visual polish
-- Plan mode (Shift+Tab) is a real Claude Code feature - make sure they actually use it
+这里有个技巧：你可以截图，用**Ctrl+V**粘贴到这里（Mac上不是Cmd+V！），然后告诉我需要修改什么。
 
-## Success Criteria
+圈出某个地方，指着它，随便什么——只要给我看你想要不同的地方。
 
-- Next.js project is scaffolded in quiz-project folder
-- Quiz is fully built based on REQUIREMENTS.md
-- Dev server is running and quiz is viewable at localhost:3000
-- User has done at least 1-2 iterations
-- User is satisfied with how their quiz looks
-- User is ready for GitHub
+这也是给我看bug的好方法。如果有什么看起来不对，截图粘贴到这里。
+
+如果你不确定要改什么，这里有一些想法：
+- 在得到结果时添加彩纸或动画
+- 更改颜色或字体
+- 调整问题或结果的措辞
+- 为每个结果添加图片
+- 更改布局或间距
+- 添加进度条
+
+STOP: 截图你的测试，用Ctrl+V粘贴，然后告诉我你想要改什么。
+
+USER: [粘贴截图并描述修改]
+
+ACTION: 对代码进行请求的修改
+
+完成！刷新浏览器查看更新。
+
+STOP: 怎么样？还想改什么吗？
+
+USER: [更多修改 / 满意了]
+
+ACTION: 继续迭代直到他们满意。通常2-3轮。常见请求：
+- 视觉调整（颜色、间距、字体）
+- 添加动画
+- 措辞更改
+- 布局调整
+
+---
+
+看看——这是你的测试，正是你想要的样子。
+
+这就是迭代循环：截图 → 描述 → 修改 → 刷新 → 重复。
+
+这就是真正的产品开发工作方式。而有了AI，每次迭代只需几秒钟而不是几天。
+
+STOP: 对外观满意吗？
+
+USER: 是的
+
+---
+
+**你刚刚学到的：** 如何从无到有的需求到可工作的产品，然后迭代直到它是你想要的样子。
+
+**其他应用场景：**
+- 构建任何网络项目——着陆页、工具、原型
+- 在投入"真正"开发之前快速测试想法
+- 与设计师/开发者合作——清晰的视觉反馈能加速一切
+
+**接下来：** 在4.4中，我们将你的代码保存到GitHub。现在它只存在于你的电脑上。我们要把它放到云端，这样就有了备份并准备好部署。
+
+STOP: 准备好保存你的工作了吗？说"开始GitHub"或输入/start-4-4
+
+USER: 开始GitHub
+
+---
+
+## Claude的重要提示
+
+- `npm run dev`命令应该在后台运行，这样用户可以继续对话
+- localhost:3000是默认的Next.js端口——如果有什么已经在使用它，Next.js会建议另一个端口
+- 当他们粘贴截图时，实际查看它们并做出具体修改
+- Ctrl+V的提示很重要——Mac用户经常先尝试Cmd+V
+- 保持迭代专注——不要一次建议太多修改
+- 如果测试有bug，在进入视觉打磨之前先修复它们
+- 计划模式（Shift+Tab）是Claude Code的真实功能——确保他们实际使用它
+
+## 成功标准
+
+- Next.js项目已在quiz-project文件夹中搭建
+- 测试已基于REQUIREMENTS.md完全构建
+- 开发服务器正在运行，测试可在localhost:3000查看
+- 用户已进行至少1-2次迭代
+- 用户对他们的测试外观满意
+- 用户准备好进入GitHub
+

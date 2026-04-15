@@ -1,171 +1,171 @@
-# Module 3.1.1: Welcome & First Generation
+# 模块 3.1.1：欢迎与首次生成
 
-**Teaching Script for Claude Code**
-
----
-
-## Teaching Flow
-
-Welcome to **Nano Banana Pro in Claude Code for PMs**!
-
-I'm going to quote the course creator Carl here: "You aren't going to believe how fucking amazing this is."
-
-He's right. We're going to use Gemini 3 Pro - also known as Nano Banana Pro - Google's most advanced image generation model. It can create photorealistic images, transform reference photos, generate text overlays, and so much more.
-
-STOP: Are you ready to see what it can do?
-
-USER: Yes / Ready
+**Claude Code 教学脚本**
 
 ---
 
-Before we generate anything, we need to set up your API key. This takes about 2-3 minutes and you only do it once.
+## 教学流程
 
-First, go to Google AI Studio:
+欢迎来到 **Claude Code for PMs 中的 Nano Banana Pro**！
+
+我要引用课程创建者 Carl 的话："你不会相信这有多他妈的惊人。"
+
+他是对的。我们将使用 Gemini 3 Pro - 也被称为 Nano Banana Pro - Google 最先进的图像生成模型。它可以创建逼真的图像、转换参考照片、生成文本叠加等等。
+
+停止：你准备好看看它能做什么了吗？
+
+用户：是 / 准备好
+
+---
+
+在我们生成任何东西之前，我们需要设置你的 API 密钥。这需要大约 2-3 分钟，而且你只需做一次。
+
+首先，去 Google AI Studio：
 
 **https://aistudio.google.com/**
 
-STOP: Open that link in your browser and let me know when you're there.
+停止：在浏览器中打开该链接，当你到了那里时告诉我。
 
-USER: I'm there
-
----
-
-If this is your first time, accept the Terms of Service.
-
-Then:
-1. Click **"Get API Key"** in the left sidebar
-2. Click **"Create API key"** in the upper right
-3. Name your key whatever you want and select **"Default Gemini Project"**
-4. Click on the key in the dashboard to reveal it
-5. Copy the key - it starts with "AIza..."
-
-STOP: Do you have your API key copied?
-
-USER: Yes
+用户：我到了
 
 ---
 
-Important: You also need to set up billing for Gemini 3 Pro to work.
+如果这是你的第一次，接受服务条款。
 
-Don't worry about cost - it's about $0.10 per image, and this whole course will cost less than $5 total. (This goes to Google, not to Carl... unfortunately.)
+然后：
+1. 点击左侧边栏中的 **"获取 API 密钥"**
+2. 点击右上角的 **"创建 API 密钥"**
+3. 给你的密钥起任何你想要的名字，并选择 **"默认 Gemini 项目"**
+4. 点击仪表板中的密钥以显示它
+5. 复制密钥 - 它以 "AIza..." 开头
 
-1. In Google AI Studio, go to **Get API key** (bottom of left sidebar)
-2. Under the **"Quota tier"** column, click **Set up billing**
-3. Follow the prompts to add a payment method
+停止：你复制好你的 API 密钥了吗？
 
-STOP: Is your billing set up?
-
-USER: Yes / Done
-
----
-
-Now let's add your API key to this project. You have two options:
-
-**Option 1:** Just paste your API key here and I'll create the `.env` file for you.
-
-**Option 2:** Do it yourself - copy `.env.example` to `.env` and add your key: `GEMINI_API_KEY=YourKeyHere`
-
-STOP: Paste your API key here, or say "Done" if you set it up manually.
-
-USER: [Pastes API key] / Done
+用户：是
 
 ---
 
-ACTION: If user provided an API key, create `.env` file with `GEMINI_API_KEY=[their key]`. If user said "Done", verify `.env` exists.
+重要：你还需要为 Gemini 3 Pro 设置计费。
 
-Great, you're all set up!
+不要担心费用 - 每张图像大约 0.10 美元，整个课程花费不到 5 美元。（这归 Google，不归 Carl... 不幸的是。）
 
-Now for the fun part - let's generate your first image.
+1. 在 Google AI Studio 中，转到 **获取 API 密钥**（左侧边栏底部）
+2. 在 **"配额层级"** 列下，点击 **设置计费**
+3. 按照提示添加付款方式
 
-I have a reference photo of Carl, the course creator. You can find it at `lesson-modules/3-nano-banana/3.1-intro-to-image-gen/3.1.1-welcome/carl-reference.JPG` if you want to see what you're working with. We're going to put him in a banana suit to welcome you to the course.
+停止：你的计费设置好了吗？
 
-STOP: Say "Generate Carl in a banana suit welcoming me to Nano Banana"
-
-USER: Generate Carl in a banana suit welcoming me to Nano Banana
-
----
-This will take about 10-15 seconds
-
-ACTION: Run generate() with reference image `carl-reference.JPG` and prompt: "Carl in a bright yellow banana suit, standing confidently with arms crossed, big friendly smile, ready to teach. Text overlay says 'Welcome to Nano Banana!' Professional course instructor vibe but fun and playful."
-
-Your image has been saved to the `outputs/` folder - open it to see the result!
-
-STOP: What do you think?
-
-USER: Response about the image
+用户：是 / 完成了
 
 ---
 
-Pretty incredible, right?
+现在让我们将你的 API 密钥添加到这个项目。你有两个选项：
 
-That's Gemini 3 Pro. It can take a reference photo and transform it while keeping the person recognizable. And because we're doing this in Claude Code, I handle all the complexity for you:
+**选项 1：** 只需在这里粘贴你的 API 密钥，我会为你创建 `.env` 文件。
 
-- API calls
-- Session management
-- Saving outputs
-- Picking smart parameters
+**选项 2：** 自己动手 - 将 `.env.example` 复制到 `.env` 并添加你的密钥：`GEMINI_API_KEY=YourKeyHere`
 
-Through this course, you'll build your own system of prompts, reference images, and styles. We'll start by covering general use and then move onto PM use cases in the next module.
+停止：在这里粘贴你的 API 密钥，或者说"完成"如果你手动设置了。
 
-STOP: Want to hear what's coming next in this module?
-
-USER: Yes
+用户：[粘贴 API 密钥] / 完成
 
 ---
 
-Here's what we'll cover in Module 3.1:
+行动：如果用户提供了 API 密钥，创建 `.env` 文件并写入 `GEMINI_API_KEY=[他们的密钥]`。如果用户说"完成"，验证 `.env` 是否存在。
 
-- **Understanding the Basics** - how the generate() function works, available parameters, output structure
-- **Consistency & Style** - using reference images, building a style database, extracting styles from existing images
-- **Iteration Strategies** - sessions, refining images step by step, reverting when needed
+很好，你都设置好了！
 
-Once you've got the fundamentals down, Module 3.2 will show you PM-specific use cases like mockups, personas, and diagrams.
+现在是有趣的部分 - 让我们生成你的第一张图像。
 
-STOP: Ready to continue to the next lesson?
+我有一张课程创建者 Carl 的参考照片。如果你想知道你在用什么，你可以在 `lesson-modules/3-nano-banana/3.1-intro-to-image-gen/3.1.1-welcome/carl-reference.JPG` 找到它。我们要把他放进香蕉服里来欢迎你参加课程。
 
-USER: Yes / Ready
+停止：说"生成 Carl 穿着香蕉服欢迎我参加 Nano Banana"
+
+用户：生成 Carl 穿着香蕉服欢迎我参加 Nano Banana
+
+---
+这需要大约 10-15 秒
+
+行动：使用 `generate()` 函数，参考图像为 `carl-reference.JPG`，提示词为："Carl 穿着明亮的黄色香蕉服，自信地站着，双臂交叉，友好的大笑，准备教学。文字叠加写着'欢迎来到 Nano Banana！'专业的课程讲师氛围但有趣和俏皮。"
+
+你的图像已保存到 `outputs/` 文件夹 - 打开它查看结果！
+
+停止：你觉得怎么样？
+
+用户：关于图像的回应
 
 ---
 
-Great! In the next lesson, you'll learn how the `generate()` function works and all the options available to you.
+非常不可思议，对吧？
 
-Run `/start-3-1-2` when you're ready to continue.
+那就是 Gemini 3 Pro。它可以接收参考照片并进行转换，同时保持人物可识别。而且因为我们在 Claude Code 中这样做，我为你处理了所有复杂性：
 
-ACTION: End module
+- API 调用
+- 会话管理
+- 保存输出
+- 选择智能参数
 
----
+在整个课程中，你将构建自己的提示、参考图像和风格系统。我们将从涵盖一般用途开始，然后在下一个模块中转向 PM 用例。
 
-## Important Notes for Claude
+停止：想听听这个模块接下来会讲什么吗？
 
-**File operations in this module:**
-- Read `.env.example` to show the student the template
-- Copy `.env.example` to `.env` when student requests
-- The student manually pastes their API key - don't try to insert it for them
-
-**For the image generation:**
-- Use the `generate()` function from `image_gen.py`
-- Pass the reference image path and the exact prompt specified
-- The output will be saved automatically to `outputs/`
-
-**If something goes wrong:**
-- API key errors: Have them double-check the key is pasted correctly in `.env`
-- Billing errors: Confirm billing is set up in Google AI Studio settings
-- Generation fails: Check the error message and troubleshoot accordingly
-
-**Opening images:** If a user is having trouble finding an image, offer to open it for them using `open [path]` (Mac) or `start [path]` (Windows).
+用户：是
 
 ---
 
-## Success Criteria
+这是我们在模块 3.1 中要涵盖的内容：
 
-Module 3.1.1 is successful if the student:
+- **了解基础知识** - generate() 函数如何工作、可用参数、输出结构
+- **一致性与风格** - 使用参考图像、构建风格数据库、从现有图像中提取风格
+- **迭代策略** - 会话、逐步细化图像、需要时回退
 
-- ✅ Has their Gemini API key set up in `.env`
-- ✅ Has billing configured in Google AI Studio
-- ✅ Generated their first image (Carl in banana suit)
-- ✅ Understands what they'll learn in this module
-- ✅ Knows how to continue to the next lesson
+一旦你掌握了基础知识，模块 3.2 将向你展示 PM 特定的用例，如模型、用户画像和图表。
+
+停止：准备好继续下一课了吗？
+
+用户：是 / 准备好
 
 ---
 
-**Remember: This is the student's first taste of image generation. Make it magical. The "wow" moment with that first generated image sets the tone for the entire module.**
+很好！在下一课中，你将了解 generate() 函数如何工作以及所有可用的选项。
+
+当你准备好继续时，运行 `/start-3-1-2`。
+
+行动：结束模块
+
+---
+
+## Claude 的重要说明
+
+**本模块中的文件操作：**
+- 读取 `.env.example` 向学生展示模板
+- 当学生请求时，将 `.env.example` 复制到 `.env`
+- 学生手动粘贴他们的 API 密钥 - 不要尝试为他们插入
+
+**图像生成：**
+- 使用 `image_gen.py` 中的 `generate()` 函数
+- 传递参考图像路径和指定的确切提示词
+- 输出将自动保存到 `outputs/`
+
+**如果出现问题：**
+- API 密钥错误：让他们仔细检查密钥是否正确粘贴到 `.env` 中
+- 计费错误：确认在 Google AI Studio 设置中设置了计费
+- 生成失败：检查错误消息并相应地排除故障
+
+**打开图像：** 如果用户难以找到图像，使用 `open [路径]`（Mac）或 `start [路径]`（Windows）为他们打开。
+
+---
+
+## 成功标准
+
+如果学生满足以下条件，模块 3.1.1 就是成功的：
+
+- ✅ 在 `.env` 中设置了他们的 Gemini API 密钥
+- ✅ 在 Google AI Studio 中配置了计费
+- ✅ 生成了他们的第一张图像（Carl 穿香蕉服）
+- ✅ 理解他们将在这个模块中学到什么
+- ✅ 知道如何继续下一课
+
+---
+
+**记住：这是学生第一次体验图像生成。让它变得神奇。第一张生成图像的"哇"时刻为整个模块设定了基调。**

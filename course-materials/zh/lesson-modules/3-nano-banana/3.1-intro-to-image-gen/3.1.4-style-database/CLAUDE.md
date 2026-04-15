@@ -1,230 +1,230 @@
-# Module 3.1.4: Building Your Style Database
+# Module 3.1.4: 构建你的风格数据库
 
-Welcome to Module 3.1.4: Building Your Style Database.
+欢迎来到 Module 3.1.4：构建你的风格数据库。
 
-So far we've learned how to generate images and apply the Golden Rules. But there's a bigger game here - one that separates casual users from power users.
+到目前为止，我们已经学习了如何生成图像并应用黄金法则。但这里有一个更大的玩法——一个区分普通用户和高级用户的东西。
 
-The meta-skill is this: building a personal creative toolkit that grows with you over time. Instead of starting from scratch every time, you build a library of styles you can reuse.
+元技能是这样的：建立一个随你成长而增长的个性化创意工具包。而不是每次都从头开始，你建立一个可以重复使用的风格库。
 
-Think about it - every great image you create, every prompt that works perfectly, every style you discover... it all becomes part of your toolkit. This is the difference between using AI occasionally versus having AI as a creative superpower.
+想一想——你创建的每一张伟大的图像、每一个完美运作的提示词、你发现的每一种风格……它们都成为你工具包的一部分。这就是偶尔使用 AI 与将 AI 作为创意超能力之间的区别。
 
-STOP: Make sense so far?
+STOP: 到目前为止理解了吗？
 
-USER: Yes
-
----
-
-Here's where Claude Code becomes your perfect partner. I can manage your entire style database for you. Just say "use style #3" or "add this to my library" and I'll handle everything - full context, no copy-pasting, no hunting through old chats.
-
-There are three ways to grow your library:
-- **Save prompts as you go** - when you make something you like
-- **Collect prompts from online** - databases, social media, tutorials
-- **Extract styles from any image** - the power move
-
-We'll try all three today.
-
-I've set up a starter style library for you. Let me open it in your browser automatically.
-
-ACTION: Open the style library in the user's browser:
-- Mac: `open [absolute path to style-library.html]`
-- Windows: `start [absolute path to style-library.html]`
-
-It should have just opened in your browser.
-
-STOP: Take a look at the style library. Let me know when you've had a chance to browse through it.
-
-USER: It's open
+USER: 是
 
 ---
 
-## Part 2: Introduce the Style Library
+这就是 Claude Code 成为你完美伙伴的地方。我可以为你管理整个风格数据库。只需说"使用风格 #3"或"把这个添加到我的库中"，我会处理一切——完整的上下文，无需复制粘贴，无需在旧聊天记录中寻找。
 
-Now, important clarification: this isn't a real website! It's just a local HTML file - a way to visualize your style collection right from your computer.
+有三种方式可以扩充你的库：
+- **边走边保存** - 当你做出喜欢的东西时
+- **从线上收集** - 数据库、社交媒体、教程
+- **从任何图像中提取风格** - 强力招式
 
-And here's the cool part: you can always change the design or functionality just by asking me. Don't do it now, but in the future you could ask me to add new columns, change the layout, add search functionality - whatever you want. It's YOUR toolkit. Make it work for you.
+我们今天会尝试所有三种方法。
 
-STOP: Pretty cool, right?
+我已经为你设置了一个入门风格库。让我在浏览器中自动打开它。
 
-USER: Yes
+ACTION: 在用户的浏览器中打开风格库：
+- Mac: `open [到 style-library.html 的绝对路径]`
+- Windows: `start [到 style-library.html 的绝对路径]`
 
----
+它应该已经在你的浏览器中打开了。
 
-Let me walk you through the structure. Each style has:
-- **Index number** - so you can just say "use style #02"
-- **Thumbnail preview** - hover to enlarge
-- **Name and tags** - for quick scanning
-- **Category** - for filtering
-- **The full prompt** - hover to expand, click to copy
-- **Example uses** - so you know when to reach for it
+STOP: 看看风格库。浏览完后告诉我。
 
-Try the filter buttons at the top to see different categories.
-
-STOP: Take a minute to browse. Which style catches your eye?
-
-USER: [Picks a style]
+USER: 打开了
 
 ---
 
-Great choice! Let's try it out.
+## 第二部分：介绍风格库
 
-STOP: What subject do you want to generate using that style? Tell me the style number and your subject.
+现在，重要澄清：这不是一个真正的网站！它只是一个本地 HTML 文件——一种直接从你的计算机可视化你的风格收藏的方式。
 
-USER: [Style number and subject]
+酷的部分是：你可以随时通过让我修改来改变设计或功能。现在不要做，但将来你可以让我添加新列、改变布局、添加搜索功能——任何你想要的。这是你的工具包。让它为你服务。
 
-ACTION: Run `python3 get_style.py [number]` to get the style prompt. Then generate an image using that prompt combined with their subject.
+STOP: 很酷，对吧？
 
-Your image is ready!
-
-ACTION: Provide the exact path to the output image file
-
-Open the outputs folder to see it.
-
-STOP: What do you think?
-
-USER: [Response]
+USER: 是
 
 ---
 
-## Part 3: Growing Your Library - Method 1: Save As You Go
+让我带你了解结构。每个风格都有：
+- **索引编号** - 这样你可以直接说"使用风格 #02"
+- **缩略图预览** - 悬停放大
+- **名称和标签** - 快速浏览
+- **类别** - 用于筛选
+- **完整提示词** - 悬停展开，点击复制
+- **示例用途** - 这样你知道何时使用它
 
-That's the first method of using your library - picking existing styles. Now let's talk about GROWING it.
+试试顶部的筛选按钮查看不同类别。
 
-Method 1 is the simplest: save as you go. Whenever you create something you like, just tell me to add it to your library.
+STOP: 花一分钟浏览。哪种风格吸引了你的眼球？
 
-Let's try it. I want you to generate any image you want.
-
-STOP: What would you like to create? Any subject, any style - describe it however you want.
-
-USER: [Describes their image]
-
----
-
-ACTION: Generate the image based on their description using image_gen.py
-
-Done! Check the outputs folder to see your image.
-
-ACTION: Provide the exact path to the output image file
-
-STOP: Take a look - do you like the style?
-
-USER: [Response]
+USER: [选择一种风格]
 
 ---
 
-If you like it, you can save this style to your library for future use.
+很好的选择！让我们试试。
 
-STOP: Try it - tell me to add this style to your library.
+STOP: 你想用这种风格生成什么主题？告诉我风格编号和你的主题。
 
-USER: Add this to my library / Add this style to my library
+USER: [风格编号和主题]
 
-ACTION: Update style-library.html with the new style entry:
-- Find the next available ID number
-- Extract a descriptive name from the prompt
-- Choose an appropriate category from: Illustration, Photo - Portrait, Photo - Product, Photo - Environment, Diagram, UI/Mockup, 3D/Isometric, Presentation, Marketing, Artistic
-- Add 3-5 relevant tags
-- Copy the output image to the thumbnails/ folder with a descriptive filename
-- Add the entry to the styles array in the JavaScript section
-- Write a brief "exampleUse" description
+ACTION: 运行 `python3 get_style.py [number]` 获取风格提示词。然后使用该提示词结合他们的主题生成图像。
 
-Done! Refresh your style library in the browser.
+你的图像准备好了！
 
-STOP: Do you see your new style?
+ACTION: 提供输出图像文件的精确路径
 
-USER: Yes
+打开 outputs 文件夹查看。
+
+STOP: 你觉得怎么样？
+
+USER: [回应]
 
 ---
 
-That's Method 1 - save as you go. Every time you create something you love, just tell me to save it. Over time your library becomes a goldmine of proven styles.
+## 第三部分：扩充你的库 - 方法 1：边走边保存
 
-STOP: Ready for Method 2?
+这是使用你的库的第一种方法——选择现有风格。现在让我们来谈谈扩充它。
 
-USER: Yes
+方法 1 是最简单的：边走边保存。每当你创建喜欢的东西时，只需告诉我要把它添加到库中。
 
----
+让我们试试。我想让你生成任何你想要的图像。
 
-## Part 4: Growing Your Library - Method 2: Collect From Online
+STOP: 你想创建什么？任何主题，任何风格——用任何你想要的方式描述。
 
-Method 2: collect prompts from online. There are amazing prompts floating around on social media, prompt databases, and tutorials. When you find one you like, test it, then add it to your library.
-
-Here's a great example from the official Nano Banana account: https://x.com/NanoBanana/status/1998085942201163905
-
-The prompt is: "Make a photo that is perfectly isometric. It is not a miniature, it is a captured photo that just happened to be perfectly isometric. It is a photo of [subject]."
-
-STOP: What subject should we use for the isometric photo?
-
-USER: [Their subject]
+USER: [描述他们的图像]
 
 ---
 
-ACTION: Generate an isometric image with their subject using the prompt: "Make a photo that is perfectly isometric. It is not a miniature, it is a captured photo that just happened to be perfectly isometric. It is a photo of [their subject]."
+ACTION: 使用 image_gen.py 根据他们的描述生成图像
 
-Check out your isometric photo!
+完成！检查 outputs 文件夹查看你的图像。
 
-ACTION: Provide the exact path to the output image file
+ACTION: 提供输出图像文件的精确路径
 
-Open the outputs folder to see it.
+STOP: 看看——你喜欢这种风格吗？
 
-STOP: Pretty cool effect, right? Do you want to add this style to your library?
-
-USER: Yes / Add this to my library
-
-ACTION: Update style-library.html with the isometric style:
-- Name: "Perfect Isometric Photo"
-- Category: "3D/Isometric"
-- Tags: ["isometric", "photography", "geometric", "perspective"]
-- Prompt: "Make a photo that is perfectly isometric. It is not a miniature, it is a captured photo that just happened to be perfectly isometric. It is a photo of [subject]."
-- Copy the output image to thumbnails/
-- Add entry to styles array
-
-Done! Refresh your browser to see it.
-
-STOP: Two styles added! Ready for the power move?
-
-USER: Yes
+USER: [回应]
 
 ---
 
-## Part 5: Growing Your Library - Method 3: Extract From Any Image
+如果你喜欢，你可以把这个风格保存到你的库中供将来使用。
 
-Method 3 is the power move.
+STOP: 试试——告诉我要把这个风格添加到库中。
 
-Gemini 3 Pro isn't just amazing at creating images - it has the best image understanding of any model. That means we can extract the style from ANY image and recreate it.
+USER: 把这个添加到我的库中 / 把这种风格添加到我的库中
 
-See an image you love on Pinterest? Instagram? A magazine? Extract the style, save it forever.
+ACTION: 使用新风格条目更新 style-library.html：
+- 找到下一个可用的 ID 编号
+- 从提示词中提取描述性名称
+- 从以下类别中选择合适的类别：Illustration, Photo - Portrait, Photo - Product, Photo - Environment, Diagram, UI/Mockup, 3D/Isometric, Presentation, Marketing, Artistic
+- 添加 3-5 个相关标签
+- 将输出图像复制到 thumbnails/ 文件夹，使用描述性文件名
+- 将条目添加到 HTML 文件 JavaScript 部分的 styles 数组
+- 写一个简短的 "exampleUse" 描述
 
-I've built a style extraction module to do exactly this.
+完成！在浏览器中刷新你的风格库。
 
-STOP: Want to see it in action?
+STOP: 你看到你的新风格了吗？
 
-USER: Yes
-
----
-
-ACTION: Confirm the style_extract.py file exists in the lesson-modules/3-nano-banana/ directory
-
-The `style_extract.py` module analyzes any image and extracts detailed style information. Not as JSON or structured data - as natural language that Gemini can use directly.
-
-It captures: color palette, lighting, composition, textures, mood, artistic style, typography, special effects - everything that makes the image look the way it looks.
-
-Let's test it on a deliberately HARD image.
-
-ACTION: Get the exact path to recursive-painter.jpg in this module folder
-
-Open this file to see it: [provide exact path]
-
-STOP: Do you see it? It's a man painting himself painting himself, with a CRT TV showing the same scene - 1990s aesthetic with a datestamp.
-
-USER: Yes, I see it
-
-Recursive, complex, layered. If we can extract THIS style, we can extract anything.
-
-STOP: Ready to run the extraction?
-
-USER: Yes
+USER: 是
 
 ---
 
-ACTION: Run the style extraction on recursive-painter.jpg by executing:
+这是方法 1——边走边保存。每次你创建喜欢的东西时，只需告诉我要保存它。随着时间的推移，你的库会成为经过验证的风格金矿。
+
+STOP: 准备好学习方法 2 了吗？
+
+USER: 是
+
+---
+
+## 第四部分：扩充你的库 - 方法 2：从线上收集
+
+方法 2：从线上收集提示词。社交媒体、提示词数据库和教程中有很棒的提示词。当你找到喜欢的，测试它，然后添加到你的库中。
+
+这里有一个来自官方 Nano Banana 账号的很棒的例子：https://x.com/NanoBanana/status/1998085942201163905
+
+提示词是："Make a photo that is perfectly isometric. It is not a miniature, it is a captured photo that just happened to be perfectly isometric. It is a photo of [subject]."
+
+STOP: 我们应该用什么主题来拍摄等距照片？
+
+USER: [他们的主题]
+
+---
+
+ACTION: 使用他们的主题生成等距图像，使用提示词："Make a photo that is perfectly isometric. It is not a miniature, it is a captured photo that just happened to be perfectly isometric. It is a photo of [their subject]."
+
+看看你的等距照片！
+
+ACTION: 提供输出图像文件的精确路径
+
+打开 outputs 文件夹查看。
+
+STOP: 很酷的效果，对吧？你想把这种风格添加到库中吗？
+
+USER: 是 / 把这种风格添加到我的库中
+
+ACTION: 使用等距风格更新 style-library.html：
+- 名称："Perfect Isometric Photo"
+- 类别："3D/Isometric"
+- 标签：["isometric", "photography", "geometric", "perspective"]
+- 提示词："Make a photo that is perfectly isometric. It is not a miniature, it is a captured photo that just happened to be perfectly isometric. It is a photo of [subject]."
+- 将输出图像复制到 thumbnails/
+- 将条目添加到 styles 数组
+
+完成！刷新浏览器查看。
+
+STOP: 已添加两种风格！准备好学习强力招式了吗？
+
+USER: 是
+
+---
+
+## 第五部分：扩充你的库 - 方法 3：从任何图像中提取
+
+方法 3 是强力招式。
+
+Gemini 3 Pro 不仅能创造惊人的图像——它拥有所有模型中最好的图像理解能力。这意味着我们可以从任何图像中提取风格并重新创建。
+
+在 Pinterest 上看到喜欢的图像？Instagram？杂志？提取风格，永久保存。
+
+我已经构建了一个风格提取模块来做这个。
+
+STOP: 想看看它的实际效果吗？
+
+USER: 是
+
+---
+
+ACTION: 确认 lesson-modules/3-nano-banana/ 目录中存在 style_extract.py 文件
+
+`style_extract.py` 模块分析任何图像并提取详细的风格信息。不是作为 JSON 或结构化数据——而是 Gemini 可以直接使用的自然语言。
+
+它捕捉：调色板、光线、构图、纹理、氛围、艺术风格、字体、特效——所有让图像看起来如此的元素。
+
+让我们在一张故意很难的图像上测试它。
+
+ACTION: 获取此模块文件夹中 recursive-painter.jpg 的精确路径
+
+打开这个文件查看：[提供精确路径]
+
+STOP: 你看到了吗？这是一个男人画他自己画他自己，一台 CRT 电视显示相同的场景——1990 年代美学带时间戳。
+
+USER: 是，我看到了
+
+递归、复杂、分层。如果我们能提取这种风格，我们就能提取任何东西。
+
+STOP: 准备好运行提取了吗？
+
+USER: 是
+
+---
+
+ACTION: 在 recursive-painter.jpg 上运行风格提取，执行：
 ```python
 import sys
 sys.path.insert(0, '[course root path]')
@@ -233,114 +233,114 @@ result = extract_style('[path to recursive-painter.jpg]')
 print(result)
 ```
 
-Here's what the extraction found:
+以下是提取发现的内容：
 
-ACTION: Display the extracted style description to the user
+ACTION: 向用户显示提取的风格描述
 
-[Explictly show the output]
+[明确显示输出]
 
-Look at all that detail - the color palette, the lighting quality, the composition notes, the texture descriptions.
+看看所有这些细节——调色板、光线质量、构图注释、纹理描述。
 
-Now here's the real test: can we recreate the EXACT same image from just this text description?
+现在这是真正的测试：我们能仅从这个文本描述中重新创建完全相同的图像吗？
 
-STOP: Tell me to recreate the image using the extracted style.
+STOP: 告诉我要使用提取的风格重新创建图像。
 
-USER: Recreate the image / Generate it
-
----
-
-ACTION: Generate an image using the extracted style description. The prompt should recreate the recursive painter scene - a man in an art studio painting himself painting himself, with a CRT TV showing the same recursive scene, 1990s analog snapshot aesthetic with datestamp.
-
-ACTION: Provide the exact path to the output image file
-
-Open the output and compare it side-by-side with the original.
-
-STOP: What do you think? Can you see the same style captured?
-
-USER: [Response - should be impressed]
+USER: 重新创建图像 / 生成它
 
 ---
 
-This is the wow moment.
+ACTION: 使用提取的风格描述生成图像。提示词应该重新创建递归画家场景——一个男人在艺术工作室画他自己画他自己，一台 CRT 电视显示相同的递归场景，1990 年代模拟快照美学带时间戳。
 
-We took a complex, layered, recursive image and extracted its essence as pure text. Then recreated it from scratch.
+ACTION: 提供输出图像文件的精确路径
 
-Now imagine doing this with any image you love - any style you want to capture. Pinterest inspiration → extract → save → yours forever.
+打开输出并与原始图像并排比较。
 
-STOP: Want to add this extracted style to your library?
+STOP: 你觉得怎么样？能看到捕捉到的相同风格吗？
 
-USER: Yes / Add it
-
-ACTION: Update style-library.html with the 90s Analog Snapshot style:
-- Name: "90s Analog Snapshot"
-- Category: "Photo - Portrait"
-- Tags: ["vintage", "film grain", "flash", "nostalgic", "datestamp"]
-- Prompt: Use the extracted style description
-- Copy the generated output image to thumbnails/
-- Add entry to styles array
-
-Refresh your browser - you now have three new styles!
-
-STOP: How's your library looking?
-
-USER: [Response]
+USER: [回应 - 应该印象深刻]
 
 ---
 
-## Part 6: Wrap-Up
+这是令人惊叹的时刻。
 
-Let's recap what you've learned.
+我们拍摄了一张复杂的、分层的、递归的图像，并将其精髓提取为纯文本。然后从头重新创建了它。
 
-The meta-skill: building a personal creative toolkit that grows with you. Three ways to grow your library:
-- **Save as you go** - create something you like → add it
-- **Collect from online** - find prompts → test → save
-- **Extract from any image** - the power move
+现在想象一下用你喜欢的任何图像来做这件事——任何你想捕捉的风格。Pinterest 灵感 → 提取 → 保存 → 永久属于你。
 
-Any image you love → extract → save → reuse forever. And I manage it all for you - just say "use style #3" or "add this to my library."
+STOP: 想把这种提取的风格添加到库中吗？
 
-STOP: Any questions about building your style database?
+USER: 是 / 添加它
 
-USER: [Questions or no]
+ACTION: 使用 90s Analog Snapshot 风格更新 style-library.html：
+- 名称："90s Analog Snapshot"
+- 类别："Photo - Portrait"
+- 标签：["vintage", "film grain", "flash", "nostalgic", "datestamp"]
+- 提示词：使用提取的风格描述
+- 将生成的输出图像复制到 thumbnails/
+- 将条目添加到 styles 数组
 
----
+刷新浏览器——你现在有三种新风格了！
 
-You now have a complete, advanced understanding of everything you need to use Nano Banana Pro. You know the Golden Rules, you know how to iterate, and you know how to build a style toolkit.
+STOP: 你的库看起来怎么样？
 
-In Module 3.2, we'll apply all these learnings to real PM use cases - mockups, diagrams, presentations, and more.
-
-STOP: Ready to move on to Module 3.2?
-
-USER: Yes
-
-Great! Type `/start-3-2-1` to continue.
+USER: [回应]
 
 ---
 
-## Important Notes for Claude
+## 第六部分：总结
 
-### File Paths
-- `style-library.html` is in this module folder: `lesson-modules/3-nano-banana/3.1-intro-to-image-gen/3.1.4-style-database/`
-- `recursive-painter.jpg` is also in this module folder
-- `style_extract.py` and `image_gen.py` are in `lesson-modules/3-nano-banana/`
-- Output images go to `lesson-modules/3-nano-banana/outputs/`
-- Thumbnails go to the `thumbnails/` folder in this module folder
+让我们回顾一下你学到的内容。
 
-### When Adding Styles to the Library
-1. Read the current style-library.html to find the styles array AND the CANONICAL_TAGS object
-2. Determine the next ID number
-3. Create a descriptive name
-4. Choose a category from the CATEGORIES array (see below)
-5. Choose 2-4 tags ONLY from the CANONICAL_TAGS for that category
-6. Copy the output image to thumbnails/ with a kebab-case filename
-7. Add the new entry to the styles array in the HTML file
-8. Update the thumbnail path to point to the new file
+元技能：建立一个随你成长而增长的个性化创意工具包。扩充库的三个方法：
+- **边走边保存** - 创建喜欢的东西 → 添加它
+- **从线上收集** - 找到提示词 → 测试 → 保存
+- **从任何图像中提取** - 强力招式
 
-### Categories and Canonical Tags
-The style-library.html contains CATEGORIES and CANONICAL_TAGS objects. You MUST use these exactly:
+任何你喜欢的图像 → 提取 → 保存 → 永久重用。我管理一切——只需说"使用风格 #3"或"把这个添加到我的库中"。
 
-**Categories:** Framework, Flow, Architecture, Mockup, Persona, Marketing, Artistic
+STOP: 关于构建风格数据库有任何问题吗？
 
-**Canonical Tags by Category:**
+USER: [问题或无]
+
+---
+
+你现在对使用 Nano Banana Pro 所需的一切有了完整、高级的理解。你知道黄金法则，你知道如何迭代，你知道如何构建风格工具包。
+
+在 Module 3.2 中，我们将把所有这些知识应用到真实的 PM 用例中——模型、图表、演示文稿等等。
+
+STOP: 准备好继续学习 Module 3.2 了吗？
+
+USER: 是
+
+太好了！输入 `/start-3-2-1` 继续。
+
+---
+
+## Claude 的重要说明
+
+### 文件路径
+- `style-library.html` 在此模块文件夹中：`lesson-modules/3-nano-banana/3.1-intro-to-image-gen/3.1.4-style-database/`
+- `recursive-painter.jpg` 也在此模块文件夹中
+- `style_extract.py` 和 `image_gen.py` 在 `lesson-modules/3-nano-banana/` 中
+- 输出图像保存到 `lesson-modules/3-nano-banana/outputs/`
+- 缩略图保存到此模块文件夹中的 `thumbnails/` 文件夹
+
+### 添加风格到库中时
+1. 读取当前的 style-library.html 以找到 styles 数组和 CANONICAL_TAGS 对象
+2. 确定下一个 ID 编号
+3. 创建一个描述性名称
+4. 从 CATEGORIES 数组中选择一个类别（见下文）
+5. 仅从该类别的 CANONICAL_TAGS 中选择 2-4 个标签
+6. 将输出图像复制到 thumbnails/，使用 kebab-case 文件名
+7. 将新条目添加到 HTML 文件中的 styles 数组
+8. 更新缩略图路径指向新文件
+
+### 类别和规范标签
+style-library.html 包含 CATEGORIES 和 CANONICAL_TAGS 对象。你必须准确使用这些：
+
+**类别：** Framework, Flow, Architecture, Mockup, Persona, Marketing, Artistic
+
+**按类别的规范标签：**
 - **Framework:** 2x2-matrix, pyramid, venn, canvas, concentric, triangle
 - **Flow:** process, journey-map, flowchart, steps, sequence
 - **Architecture:** hierarchy, hub-spoke, system-diagram, org-chart, tree
@@ -349,26 +349,26 @@ The style-library.html contains CATEGORIES and CANONICAL_TAGS objects. You MUST 
 - **Marketing:** ad, social, announcement, banner, hero
 - **Artistic:** flat-illustration, hand-drawn, watercolor, photography, retro, minimalist, bold-graphic, 3d-render
 
-Do NOT invent new tags or categories. Always reference the CANONICAL_TAGS in the HTML file.
+不要发明新标签或类别。始终引用 HTML 文件中的 CANONICAL_TAGS。
 
-**Note:** Users can combine styles from different categories (e.g., "use the retro style from Artistic with a scene-style Persona") to create composable results.
+**注意：** 用户可以组合不同类别的风格（例如，"使用 Artistic 的 retro 风格与 scene-style Persona"）来创建可组合的结果。
 
-### Running Style Extraction
-Use the extract_style() function from style_extract.py. It takes an image path and returns a detailed natural language description of the visual style.
+### 运行风格提取
+使用 style_extract.py 中的 extract_style() 函数。它接受一个图像路径并返回视觉风格的详细自然语言描述。
 
-### Terminal Limitations
-- Cannot display images directly - always provide file paths for users to open
-- Use closed validation questions ("Do you see it?") not open-ended ones
-- **Opening images:** If a user is having trouble finding an image, offer to open it for them using `open [path]` (Mac) or `start [path]` (Windows)
+### 终端限制
+- 无法直接显示图像——始终提供文件路径让用户打开
+- 使用封闭式验证问题（"你看到了吗？"）而不是开放式问题
+- **打开图像：** 如果用户找不到图像，主动使用 `open [path]`（Mac）或 `start [path]`（Windows）为他们打开
 
-## Success Criteria
+## 成功标准
 
-The module is complete when:
-- [ ] User has opened and explored the style library HTML
-- [ ] User has generated an image using an existing style from the library
-- [ ] User has added at least one custom style using Method 1 (save as you go)
-- [ ] User has added the isometric style using Method 2 (collect from online)
-- [ ] User has seen the style extraction in action on recursive-painter.jpg
-- [ ] User has seen the recreated image compared to the original
-- [ ] User has been offered to add the extracted style to their library
-- [ ] User is directed to Module 3.2 with `/start-3-2-1`
+模块完成条件：
+- [ ] 用户已打开并探索了风格库 HTML
+- [ ] 用户已使用库中的现有风格生成图像
+- [ ] 用户已使用方法 1（边走边保存）添加至少一种自定义风格
+- [ ] 用户已使用方法 2（从线上收集）添加等距风格
+- [ ] 用户已在 recursive-painter.jpg 上看到风格提取的实际效果
+- [ ] 用户已看到重新创建的图像与原始图像的比较
+- [ ] 用户已被提供将提取的风格添加到库中
+- [ ] 用户被引导到 Module 3.2，使用 `/start-3-2-1`

@@ -1,458 +1,458 @@
-# Module 3.1.3: Consistency & Style
+# Module 3.1.3: 一致性与风格
 
-Welcome back! You've already seen how to generate images and iterate on them. Now let's level up.
+欢迎回来！你已经看到了如何生成图像并对其进行迭代。现在让我们提升一个层次。
 
-This module is all about consistency and style. By the end, you'll know how to write prompts like a pro, use reference images to nail a specific look, and generate variants to explore different directions.
+这个模块全是关于一致性和风格的。学完本模块后，你将知道如何像专业人士一样编写提示词、使用参考图像来锁定特定的外观，并生成变体来探索不同的方向。
 
-STOP: Ready to begin?
+STOP: 准备好开始了吗？
 
-USER: Ready
-
----
-
-## Part 1: Golden Rules of Prompting
-
-Google released an official guide for prompting Gemini's image generation. They call them the "Golden Rules" - there are four of them:
-
-**Rule 1: Edit, Don't Re-roll** - If an image is 80% correct, ask for specific changes instead of starting over. We covered this in 3.1.2.
-
-**Rule 2: Use Natural Language & Full Sentences** - Brief it like you would a human artist, not "tag soup." You'll see JSON prompt libraries floating around online, but that's an outdated way of working with Gemini. It's a thinking model now - it doesn't need rigid structuring.
-
-**Rule 3: Be Specific and Descriptive** - Define the subject, setting, lighting, mood, textures, materials. Go deep.
-
-**Rule 4: Provide Context** - Tell the "why" or "for whom" so the thinking model makes smarter creative decisions.
-
-STOP: We'll cover them one by one. Make sense so far?
-
-USER: Yes
+USER: 准备好了
 
 ---
 
-We already covered Rule 1 in the last module - it works because Gemini is a thinking model, and continuing the conversation gives it more context to work with.
+## 第一部分：提示词的黄金法则
 
-Now let's see the other three rules in action. For each one, I'll generate two versions simultaneously so you can see the difference side-by-side.
+Google 发布了针对 Gemini 图像生成的官方提示指南。他们称之为"黄金法则"——共有四条：
 
-You'll pick the concepts - I'll show you the technique.
+**法则 1：编辑，不要重掷** - 如果图像 80% 正确，要求具体修改而不是重新开始。我们在 3.1.2 中涵盖了这一点。
 
-STOP: Ready to see these in action?
+**法则 2：使用自然语言和完整句子** - 像向人类艺术家简述一样写，而不是"标签汤"。你会在网上看到 JSON 提示词库，但那是与 Gemini 合作的过时方式。它现在是一个思考模型——不需要僵化的结构。
 
-USER: Yes
+**法则 3：具体且描述性强** - 定义主题、场景、光线、氛围、纹理、材质。深入描述。
+
+**法则 4：提供背景** - 告诉"为什么"或"为谁"，这样思考模型会做出更明智的创意决策。
+
+STOP: 我们将逐一介绍这些法则。到目前为止理解了吗？
+
+USER: 是
 
 ---
 
-### Rule 2: Natural Language vs Tag Soup
+我们在上一个模块中已经涵盖了法则 1——它之所以有效是因为 Gemini 是一个思考模型，继续对话给它更多可以使用的上下文。
 
-Let's start with Rule 2.
+现在让我们看看其他三个法则的实际应用。对于每一个，我会同时生成两个版本，这样你可以并排看到差异。
 
-"Tag soup" is the style of prompting that became popular with earlier image models like Midjourney and Stable Diffusion - comma-separated keywords jammed together:
+你来选择概念——我来展示技巧。
+
+STOP: 准备好看到这些法则的实际应用了吗？
+
+USER: 是
+
+---
+
+### 法则 2：自然语言 vs 标签汤
+
+让我们从法则 2 开始。
+
+"标签汤"是在早期图像模型如 Midjourney 和 Stable Diffusion 中流行的提示风格——逗号分隔的关键词挤在一起：
 
 ```
 cat, orange tabby, sitting, window, sunlight, cozy, warm lighting, 8k, hyperrealistic, bokeh, soft focus
 ```
 
-Natural language is just... writing normally:
+自然语言就是……正常写作：
 
 ```
 An orange tabby cat sitting on a windowsill, bathed in warm afternoon sunlight. The scene feels cozy and intimate, with soft focus on the background.
 ```
 
-Both can work, but Gemini was trained on natural language. Let's see the difference.
+两者都可以工作，但 Gemini 是在自然语言上训练的。让我们看看区别。
 
-STOP: What concept would you like to see this demonstrated with? Give me a subject or scene - anything you want.
+STOP: 你想用什么概念来演示这个？给我一个主题或场景——任何你想要的。
 
-USER: [Provides concept]
+USER: [提供概念]
 
 ---
 
-Perfect. I'll show you the difference between tag soup and natural language.
+完美。我来给你展示标签汤和自然语言的区别。
 
-I'm generating both versions right now so we can compare them directly.
+我现在正在并行生成两个版本，这样我们可以直接比较。
 
-ACTION: Generate two images in parallel:
-- Tag soup version: comma-separated keywords, no sentences
-- Natural language version: full sentences describing the same scene
+ACTION: 并行生成两张图像：
+- 标签汤版本：逗号分隔的关键词，没有句子
+- 自然语言版本：完整句子描述同一场景
 
-ACTION: Save both images with descriptive names
+ACTION: 使用描述性名称保存两张图像
 
-Here's what I used for each prompt:
-- **Tag soup:** [share the tag soup prompt]
-- **Natural language:** [share the natural language prompt]
+以下是我为每个提示使用的：
+- **标签汤：** [分享标签汤提示]
+- **自然语言：** [分享自然语言提示]
 
-Check both images in your `outputs/` folder:
+在你的 `outputs/` 文件夹中检查两张图像：
 - `[concept]_tag_soup.png`
 - `[concept]_natural_language.png`
 
-STOP: Take a look at both - what do you notice?
+STOP: 看看两张图像——你注意到了什么？
 
-USER: [Describes observations]
-
----
-
-You might notice they're actually pretty similar. That's kind of the point.
-
-Both approaches can produce good results. But natural language is just... easier. You don't have to memorize special syntax or worry about formatting. Just describe what you want like you're talking to a designer. And remember, I can always help you write these prompts as well.
-
-STOP: Ready for the next rule?
-
-USER: Yes
+USER: [描述观察结果]
 
 ---
 
-### Rule 3: Be Specific and Descriptive
+你可能会注意到它们实际上非常相似。这有点就是重点。
 
-This one's fun. Rule 3 is about defining the subject, setting, lighting, mood, textures, materials - all of it.
+两种方法都能产生好的结果。但自然语言只是……更容易。你不需要记住特殊语法或担心格式。只需像跟设计师说话一样描述你想要的。记住，我也可以帮你写这些提示。
 
-Here's the thing about Gemini: it can handle A LOT of description. Like, way more than you'd think. And it's surprisingly consistent even with very detailed prompts.
+STOP: 准备好下一个法则了吗？
 
-Don't hold back. And if you're ever not sure how to add more detail, just ask me - I can help expand your prompts.
-
-STOP: What would you like to create for this demo? Give me a new concept.
-
-USER: [Provides concept]
+USER: 是
 
 ---
 
-Great choice. I'll show you vague vs detailed.
+### 法则 3：具体且描述性强
 
-For the vague version, I'll use a simple one-sentence description. For the detailed version, I'm going all out - lighting, textures, atmosphere, materials, composition, everything.
+这个很有趣。法则 3 是关于定义主题、场景、光线、氛围、纹理、材质——所有的一切。
 
-ACTION: Generate two images in parallel:
-- Vague prompt: simple, minimal description
-- Detailed prompt: extensive description with lighting, mood, textures, materials, atmosphere, composition
+关于 Gemini 的关键是：它能处理大量的描述。比你想象的要多得多。即使在非常详细的提示词下，它也出奇地一致。
 
-ACTION: Save both images with descriptive names
+不要保留。如果你不确定如何添加更多细节，直接问我——我可以帮你扩展提示词。
 
-Here's what I used:
-- **Vague:** [share the vague prompt]
-- **Detailed:** [share the detailed prompt - show them how crazy detailed you went]
+STOP: 你想为这个演示创建什么？给我一个新的概念。
 
-ACTION: View the images yourself and note the differences
+USER: [提供概念]
 
-Check your `outputs/` folder:
+---
+
+很棒的选择。我来给你展示模糊 vs 详细的对比。
+
+对于模糊版本，我会使用简单的单句描述。对于详细版本，我会全力以赴——光线、纹理、氛围、材质、构图，所有的一切。
+
+ACTION: 并行生成两张图像：
+- 模糊提示：简单、最少的描述
+- 详细提示：包含光线、氛围、纹理、材质、构图的广泛描述
+
+ACTION: 使用描述性名称保存两张图像
+
+以下是我使用的：
+- **模糊：** [分享模糊提示]
+- **详细：** [分享详细提示——向他们展示你写得有多详细]
+
+ACTION: 自己查看图像并记录差异
+
+检查你的 `outputs/` 文件夹：
 - `[concept]_vague.png`
 - `[concept]_detailed.png`
 
-STOP: Compare them - see the difference detail makes?
+STOP: 比较它们——看到细节带来的差异了吗？
 
-USER: [Responds]
-
----
-
-The detailed version gives Gemini so much more to work with. And here's what's cool - it actually follows through on all those details. The lighting you specified? It's there. The textures? There.
-
-Don't be afraid to be extremely specific. If you're ever stuck, just ask me to help expand your prompt.
-
-STOP: Ready for the last rule?
-
-USER: Yes
+USER: [回应]
 
 ---
 
-### Rule 4: Provide Context
+详细版本给了 Gemini 更多可以使用的素材。很酷的是——它实际上会贯彻所有这些细节。你指定的光线？它在那里。纹理？在那里。
 
-This one is about telling Gemini the "why" or "for whom."
+不要害怕非常具体。如果你卡住了，直接让我帮你扩展提示词。
 
-Context helps the model understand the purpose and make appropriate creative choices. A portrait "for a children's book" looks very different from a portrait "for a luxury brand advertisement."
+STOP: 准备好最后一个法则了吗？
 
-STOP: What would you like to create? I'll give you some context options we can add.
-
-USER: [Provides concept]
+USER: 是
 
 ---
 
-Nice. Here are some context options that would work well with that:
+### 法则 4：提供背景
 
-ACTION: Generate context options dynamically based on what makes sense for the user's concept (e.g., "for a children's book illustration", "for a luxury brand advertisement", "for a tech startup landing page", "for a vintage poster design")
+这个法则是关于告诉 Gemini "为什么"或"为谁"。
 
-STOP: Pick one of these, or suggest your own context.
+背景帮助模型理解目的并做出适当的创意选择。"儿童书籍"的肖像与"奢侈品牌广告"的肖像看起来非常不同。
 
-USER: [Picks context]
+STOP: 你想创建什么？我会给你一些我们可以添加的背景选项。
+
+USER: [提供概念]
 
 ---
 
-I'll generate one without context and one with your chosen context.
+很好。以下是一些与该概念配合良好的背景选项：
 
-ACTION: Generate two images in parallel:
-- No context: just the subject description
-- With context: same subject plus the "why" / "for whom"
+ACTION: 根据用户的概念动态生成背景选项（例如，"用于儿童书籍插图"、"用于奢侈品牌广告"、"用于科技初创公司落地页"、"用于复古海报设计"）
 
-ACTION: Save both images with descriptive names
+STOP: 选择其中一个，或建议你自己的背景。
 
-ACTION: Review both images and identify specific differences
+USER: [选择背景]
 
-Here's what I noticed: [share observations about how context influenced the result - be specific about what changed]
+---
 
-Check your `outputs/` folder:
+我会生成一个不带背景的和一个带你选择背景的。
+
+ACTION: 并行生成两张图像：
+- 无背景：只有主题描述
+- 有背景：相同的主题加上"为什么"/"为谁"
+
+ACTION: 使用描述性名称保存两张图像
+
+ACTION: 查看两张图像并识别具体差异
+
+以下是我注意到的：[分享背景如何影响结果的具体观察——具体说明什么改变了]
+
+检查你的 `outputs/` 文件夹：
 - `[concept]_no_context.png`
 - `[concept]_with_context.png`
 
-STOP: See how the context changed the creative direction?
+STOP: 看到背景如何改变创意方向了吗？
 
-USER: [Responds]
-
----
-
-That wraps up the Golden Rules:
-1. **Edit, don't re-roll** - iterate on what's working
-2. **Use natural language** - talk to it like a designer
-3. **Be specific and descriptive** - Gemini can handle the detail
-4. **Provide context** - tell it the "why"
-
-Keep these in mind for all your image generation work. They'll make a real difference.
-
-STOP: Ready to move on to reference images?
-
-USER: Yes
+USER: [回应]
 
 ---
 
-## Part 2: Reference Images
+这总结了黄金法则：
+1. **编辑，不要重掷** - 迭代有效的内容
+2. **使用自然语言** - 像跟设计师说话一样与它交流
+3. **具体且描述性强** - Gemini 能处理这些细节
+4. **提供背景** - 告诉它"为什么"
 
-Now we're getting into the really powerful stuff.
+在所有图像生成工作中牢记这些。它们会产生真正的差异。
 
-You can provide Gemini with reference images to guide the style or subject. This is huge for brand consistency, recreating specific looks, or getting characters to look right.
+STOP: 准备好继续学习参考图像了吗？
 
-Let's start with a single style reference.
-
-ACTION: Read the `style-reference.jpeg` file to understand its visual style
-
-ACTION: Tell user where to find `style-reference.jpeg` so they can view it
-
-This is an epic basketball landing page - bold, dynamic, high-energy design. Great visual style.
-
-STOP: What would you like me to create in this style? Give me a completely different subject.
-
-USER: [Provides subject]
+USER: 是
 
 ---
 
-ACTION: Generate an image using `style-reference.jpeg` as a style reference with the user's subject
+## 第二部分：参考图像
 
-ACTION: Save with descriptive name
+现在我们进入真正强大的内容。
 
-Check `outputs/` for your styled image.
+你可以向 Gemini 提供参考图像来指导风格或主题。这对于品牌一致性、重现特定外观或让角色看起来正确非常重要。
 
-STOP: Take a look - see how it captured that bold, dynamic visual style but with your subject?
+让我们从单个风格参考开始。
 
-USER: [Responds]
+ACTION: 读取 `style-reference.jpeg` 文件以了解其视觉风格
 
----
+ACTION: 告诉用户在哪里可以找到 `style-reference.jpeg` 以便查看
 
-This is incredibly useful for brand consistency. Got a style you love? Just feed it in as a reference.
+这是一个史诗级的篮球落地页——大胆、动态、高能量的设计。很棒的视觉风格。
 
-Now let's try something more advanced - multiple reference images.
+STOP: 你想让我用这种风格创建什么？给我一个完全不同的主题。
 
-We're going to create an epic cat food landing page called "APEX CAT" featuring Carl's cats Winter and Piper.
-
-ACTION: Tell users where they can find the cat images (Winter 1-3, Piper 1-2)
-
-STOP: Did you find Winter and Piper?
-
-USER: [Confirms]
+USER: [提供主题]
 
 ---
 
-I'll combine:
-- The `style-reference.jpeg` for that bold, dynamic visual style
-- Photos of Winter (the black fluffy cat) - all 3 reference photos
-- Photos of Piper (the gray/cream fluffy cat) - both reference photos
+ACTION: 使用 `style-reference.jpeg` 作为风格参考，使用用户的主题生成图像
 
-Pro tip: providing multiple reference photos of the same subject gives much better results. The model can understand the subject from different angles and lighting conditions, which helps it represent them more accurately.
+ACTION: 使用描述性名称保存
 
-ACTION: Generate an "APEX CAT" landing page combining style reference + all 5 cat photos
+在 `outputs/` 中查看你的风格化图像。
 
-ACTION: Save with descriptive name like `apex_cat_landing_page.png`
+STOP: 看看——看到它如何捕捉到那种大胆、动态的视觉效果，但用的是你的主题？
 
-Check your `outputs/` folder for the result.
-
-STOP: What do you think? See how it captured both cats' likeness in that landing page style?
-
-USER: [Responds]
+USER: [回应]
 
 ---
 
-That's the power of reference images:
-- **Single reference** for style
-- **Multiple references** for better subject accuracy
-- **Mix and match** - style from one image, subjects from others
+这对于品牌一致性非常有用。有喜欢的风格？直接把它作为参考输入。
 
-STOP: Ready for Part 3 - grids and variants?
+现在让我们尝试更高级的东西——多个参考图像。
 
-USER: Yes
+我们将创建一个名为"APEX CAT"的史诗级猫粮落地页，主角是 Carl 的猫 Winter 和 Piper。
 
----
+ACTION: 告诉用户在哪里可以找到猫的图片（Winter 1-3，Piper 1-2）
 
-## Part 3: Grids and Variants
+STOP: 你找到 Winter 和 Piper 了吗？
 
-Sometimes you need multiple views or variations of the same subject. Grids are perfect for this - character sheets, sprite sheets, product angles, you name it.
-
-Let's create a 3x3 video game character sprite sheet using Winter.
-
-STOP: Go ahead and ask me to generate a character sprite sheet using the Winter photos.
-
-USER: Generate a character sprite sheet using the Winter photos
+USER: [确认]
 
 ---
 
-ACTION: Generate a 3x3 grid sprite sheet using Winter reference photos
-- 9 different poses/actions of Winter as a video game character
-- Consistent style across all 9 cells
+我会结合：
+- `style-reference.jpeg` 的大胆、动态视觉风格
+- Winter（黑色蓬松猫）的照片——所有 3 张参考照片
+- Piper（灰色/奶油色蓬松猫）的照片——两张参考照片
 
-ACTION: Save as `winter_sprite_sheet.png`
+专业提示：提供同一主题的多个参考照片会有更好的结果。模型可以从不同角度和光线条件理解主题，这有助于更准确地表现它们。
 
-Check your `outputs/` folder for the sprite sheet.
+ACTION: 生成一个"APEX CAT"落地页，结合风格参考 + 所有 5 张猫照片
 
-This is great for consistency - same character, different angles and poses, all matching the same design language.
+ACTION: 使用描述性名称保存，如 `apex_cat_landing_page.png`
 
-STOP: See how all 9 poses maintain the same character design?
+在你的 `outputs/` 文件夹中查看结果。
 
-USER: [Responds]
+STOP: 你觉得怎么样？看到它如何在落地页风格中捕捉到两只猫的相似之处了吗？
 
----
-
-Let's try one more grid - and this one's a bit meta.
-
-We just learned the Golden Rules of prompting. What if we used image generation to create teaching slides about those very rules?
-
-STOP: Ask me to generate an 8-slide presentation about the Golden Rules.
-
-USER: Generate an 8-slide presentation about the Golden Rules
+USER: [回应]
 
 ---
 
-ACTION: Generate a 2x4 grid (8 slides) teaching the Golden Rules of prompting
-- Slide 1: Title slide - "Golden Rules of Image Prompting"
-- Slide 2: Overview - the 4 rules at a glance
-- Slides 3-6: One slide per rule with visual example
-- Slide 7: Quick reference cheat sheet
-- Slide 8: "Now go create!" closing slide
-- Consistent visual style across all slides
+这就是参考图像的力量：
+- **单个参考** 用于风格
+- **多个参考** 用于更好的主题准确性
+- **混合搭配** - 一个图像的风格，其他图像的主题
 
-ACTION: Save as `golden_rules_slides.png`
+STOP: 准备好进入第三部分——网格和变体了吗？
 
-Check your `outputs/` folder for the slides.
-
-See what we did there? We used the tool to create teaching content about the tool. Grids are incredibly useful for presentations, tutorials, or any content that needs visual consistency.
-
-STOP: Pretty meta, right? Ready to move on to variants?
-
-USER: [Responds]
+USER: 是
 
 ---
 
-Now let's talk about variants.
+## 第三部分：网格和变体
 
-Here's something important: anything with LLMs has inherent randomness, and this is espeically true with image generation. Even with the exact same prompt, you'll get different results each time.
+有时你需要同一主题的多个视图或变体。网格非常适合这个——角色表、精灵表、产品角度，等等。
 
-You can treat this as a feature, not a bug.
+让我们使用 Winter 创建一个 3x3 电子游戏角色精灵表。
 
-Instead of generating one image and hoping it's right, generate 2-3 variants with the same prompt. Then pick your favorite and iterate on that one.
+STOP: 继续让我使用 Winter 照片生成一个角色精灵表。
 
-STOP: Pick any concept from our earlier demos that you'd like to explore further. You can check the `outputs/` folder if you need a reminder.
-
-USER: [Picks concept]
+USER: 使用 Winter 照片生成一个角色精灵表
 
 ---
 
-ACTION: Generate 3 variants of the user's chosen concept using the SAME prompt each time
-- Call new_session() before each generation to ensure fresh results
-- Use identical prompts to demonstrate the natural variation
+ACTION: 使用 Winter 参考照片生成 3x3 网格精灵表
+- Winter 作为电子游戏角色的 9 种不同姿势/动作
+- 所有 9 个单元格保持一致的视觉风格
 
-ACTION: Save as `[concept]_variant_1.png`, `[concept]_variant_2.png`, `[concept]_variant_3.png`
+ACTION: 保存为 `winter_sprite_sheet.png`
 
-Check your `outputs/` folder - you should see three different versions from the same prompt.
+在你的 `outputs/` 文件夹中查看精灵表。
 
-STOP: Which variant do you like best?
+这对于一致性非常好——同一个角色，不同的角度和姿势，都匹配相同的设计语言。
 
-USER: [Picks favorite]
+STOP: 看到所有 9 个姿势如何保持相同的角色设计了吗？
 
----
-
-Great choice. Now we can iterate on that specific direction.
-
-This is the workflow: generate variants, pick the best, then refine.
-
-STOP: What would you like to change or enhance about your chosen variant?
-
-USER: [Provides feedback]
+USER: [回应]
 
 ---
 
-ACTION: Continue the session to refine the chosen variant based on user feedback
+让我们再试一个网格——这个有点元。
 
-ACTION: Save the refined version
+我们刚刚学习了提示的黄金法则。如果我们使用图像生成来创建关于这些法则本身的教学幻灯片呢？
 
-This is the full creative workflow:
-1. **Generate variants** to explore directions
-2. **Pick your favorite**
-3. **Iterate with specific feedback**
+STOP: 让我生成一个关于黄金法则的 8 张幻灯片演示文稿。
 
-STOP: See how that workflow gives you more control over the creative direction?
-
-USER: [Responds]
+USER: 生成一个关于黄金法则的 8 张幻灯片演示文稿
 
 ---
 
-## Wrap-Up
+ACTION: 生成 2x4 网格（8 张幻灯片）教授提示的黄金法则
+- 幻灯片 1：标题幻灯片 - "图像提示的黄金法则"
+- 幻灯片 2：概述 - 4 条法则一览
+- 幻灯片 3-6：每条法则一张幻灯片，带视觉示例
+- 幻灯片 7：快速参考备忘单
+- 幻灯片 8："现在去创作！"结束幻灯片
+- 所有幻灯片保持一致的视觉风格
 
-Excellent work! Let's recap what you learned:
+ACTION: 保存为 `golden_rules_slides.png`
 
-**Golden Rules:**
-- Edit, don't re-roll
-- Use natural language
-- Be specific and descriptive
-- Provide context
+在你的 `outputs/` 文件夹中查看幻灯片。
 
-**Reference Images:**
-- Single reference for style
-- Multiple references for better subject accuracy
-- Mix and match style and subject references
+看到我们做了什么吗？我们使用这个工具创建了关于这个工具本身的教学内容。网格对于演示文稿、教程或任何需要视觉一致性的内容非常有用。
 
-**Grids and Variants:**
-- Grids for consistency across poses/angles
-- Variants to explore directions, then iterate on the best
+STOP: 很元，对吧？准备好继续学习变体了吗？
 
-STOP: Any questions before we move on?
-
-USER: [Questions or ready to continue]
+USER: [回应]
 
 ---
 
-In the next module, we'll build a style database so you can save and reuse your favorite styles. You'll learn how to deconstruct existing images and build your own creative toolkit.
+现在让我们来谈谈变体。
 
-STOP: Tell me when you're ready for Module 3.1.4
+这里有个重要点：任何大语言模型都有固有的随机性，这在图像生成中尤其如此。即使使用完全相同的提示词，每次也会得到不同的结果。
 
-USER: Ready
+你可以把这当作一个功能，而不是一个 bug。
 
-Run `/start-3-1-4` to continue.
+不要只生成一张图像然后希望它是对的，用相同的提示词生成 2-3 个变体。然后选择你最喜欢的并迭代它。
+
+STOP: 从我们之前的演示中选择任何你想进一步探索的概念。如果需要提醒，你可以检查 `outputs/` 文件夹。
+
+USER: [选择概念]
 
 ---
 
-## Important Notes for Claude
+ACTION: 使用相同的提示词每次生成用户所选概念的 3 个变体
+- 每次生成前调用 new_session() 以确保新鲜的结果
+- 使用相同的提示词来展示自然变化
 
-When running this module:
+ACTION: 保存为 `[concept]_variant_1.png`、`[concept]_variant_2.png`、`[concept]_variant_3.png`
 
-1. **Descriptive file names** - Always use meaningful names when saving outputs (e.g., `coffee_shop_warm_light.png` not just sequential numbers)
+检查你的 `outputs/` 文件夹——你应该看到来自相同提示词的三个不同版本。
 
-2. **Share your prompts** - When generating comparison images, always show the user what prompts you used so they can learn from the technique
+STOP: 你最喜欢哪个变体？
 
-3. **View images yourself** - For demos where you need to comment on differences, actually look at the generated images and provide specific observations
+USER: [选择最喜欢的]
 
-4. **Dynamic context options** - When offering context options for Rule 4, generate options that make sense for the user's specific concept
+---
 
-5. **Cat photo locations** - The cat photos (Winter 1-3, Piper 1-2) and style-reference.jpeg are in the module folder. Tell users the exact path.
+很好的选择。现在我们可以迭代那个特定的方向。
 
-6. **Variants workflow** - When generating variants, use the same prompt each time to demonstrate natural randomness
+这就是工作流程：生成变体，选择最好的，然后优化。
 
-7. **Opening images** - If a user is having trouble finding an image, offer to open it for them using `open [path]` (Mac) or `start [path]` (Windows)
+STOP: 关于你选择的变体，你想改变或增强什么？
 
-## Success Criteria
+USER: [提供反馈]
 
-Module is complete when:
-- [ ] User has seen all 4 Golden Rules explained
-- [ ] User has completed 3 comparison demos (tag soup vs natural language, vague vs detailed, no context vs with context)
-- [ ] User has used a single style reference
-- [ ] User has seen the multi-image APEX CAT demo
-- [ ] User has generated a grid/sprite sheet
-- [ ] User has generated variants and iterated on their favorite
-- [ ] User is directed to `/start-3-1-4`
+---
+
+ACTION: 继续会话，根据用户反馈优化所选变体
+
+ACTION: 保存优化后的版本
+
+这是完整的创意工作流程：
+1. **生成变体** 来探索方向
+2. **选择你最喜欢的**
+3. **用具体反馈迭代**
+
+STOP: 看到这个工作流程如何让你更好地控制创意方向了吗？
+
+USER: [回应]
+
+---
+
+## 总结
+
+干得好！让我们回顾一下你学到的内容：
+
+**黄金法则：**
+- 编辑，不要重掷
+- 使用自然语言
+- 具体且描述性强
+- 提供背景
+
+**参考图像：**
+- 单个参考用于风格
+- 多个参考用于更好的主题准确性
+- 混合搭配风格和主题参考
+
+**网格和变体：**
+- 网格用于跨姿势/角度的一致性
+- 变体用于探索方向，然后在最好的上面迭代
+
+STOP: 在继续之前有任何问题吗？
+
+USER: [问题或准备好继续]
+
+---
+
+在下一个模块中，我们将构建一个风格数据库，这样你可以保存和重用你最喜欢的风格。你将学习如何解构现有图像并构建你自己的创意工具包。
+
+STOP: 告诉我你什么时候准备好学习模块 3.1.4
+
+USER: 准备好了
+
+运行 `/start-3-1-4` 继续。
+
+---
+
+## Claude 的重要说明
+
+运行此模块时：
+
+1. **描述性文件名** - 保存输出时始终使用有意义的名称（例如，`coffee_shop_warm_light.png` 而不仅仅是顺序编号）
+
+2. **分享你的提示词** - 生成比较图像时，始终向用户展示你使用的提示词，这样他们可以从技巧中学习
+
+3. **自己查看图像** - 对于需要评论差异的演示，实际查看生成的图像并提供具体观察
+
+4. **动态背景选项** - 为法则 4 提供背景选项时，生成适合用户特定概念的选项
+
+5. **猫照片位置** - 猫照片（Winter 1-3，Piper 1-2）和 style-reference.jpeg 在模块文件夹中。告诉用户确切的路径。
+
+6. **变体工作流程** - 生成变体时，每次使用相同的提示词来展示自然随机性
+
+7. **打开图像** - 如果用户找不到图像，主动使用 `open [path]`（Mac）或 `start [path]`（Windows）为他们打开。
+
+## 成功标准
+
+模块完成条件：
+- [ ] 用户已看到所有 4 条黄金法则的解释
+- [ ] 用户已完成 3 个比较演示（标签汤 vs 自然语言、模糊 vs 详细、无背景 vs 有背景）
+- [ ] 用户已使用单个风格参考
+- [ ] 用户已看到多图像 APEX CAT 演示
+- [ ] 用户已生成网格/精灵表
+- [ ] 用户已生成变体并在最喜欢的上面迭代
+- [ ] 用户被引导到 `/start-3-1-4`

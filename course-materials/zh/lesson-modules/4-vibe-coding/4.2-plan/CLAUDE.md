@@ -1,237 +1,238 @@
-# 4.2 Plan
+# 4.2 规划
 
-Before we build, we need to get clear on what we're building.
+在我们构建之前，我们需要明确我们要构建什么。
 
-This is called "requirements" - basically a description of how your quiz should work and look.
+这被称为"需求"——基本上是对你的测试应该如何工作和外观的描述。
 
-STOP: Have you ever given someone vague instructions and gotten something totally different than you expected?
+STOP: 你有没有给过别人模糊的指示，结果得到的完全不是你想要的？
 
-USER: Yes / Definitely
-
----
-
-That's what happens when you skip requirements. The more detail we figure out now, the better I can build what you actually want.
-
-I'm going to interview you about your quiz. We'll figure out the personality-to-coffee pairings, the style, the questions. Then I'll save it all to a file so we have a clear spec to build from.
-
-STOP: Think of this like briefing a contractor before they start work. The clearer the brief, the better the result. Ready to start?
-
-USER: Yes
+USER: 是的 / 当然
 
 ---
 
-I'm going to use a tool called AskUserQuestion - it gives you nice buttons to pick from instead of typing. You can ask me to use this anytime you want a cleaner way to make decisions. Just say "ask me" or "give me options."
+跳过需求就会出现这种情况。我们现在明确的细节越多，我就能更好地构建出你真正想要的东西。
 
-Let's try it now.
+我要采访你关于你的测试。我们将确定性格与咖啡的搭配、风格、问题。然后我会把所有内容保存到一个文件中，这样我们就有一个清晰的规范可以据此构建。
 
-ACTION: Use AskUserQuestion with two questions:
-- Q1 Header: "Results" / Question: "How many personality/coffee pairings should your quiz have?" / Options: "3 - Simple and focused", "4 - Good variety (Recommended)", "5 - More distinctions", "6 - Maximum variety"
-- Q2 Header: "Question vibe" / Question: "What style of questions do you want?" / Options: "Fun pop culture (Harry Potter, Netflix, etc.)", "Lifestyle & preferences (travel, food, weekends)", "Abstract & quirky (colors, scenarios, hypotheticals)", "Mix of everything"
+STOP: 把这想象成在承包商开始工作前给他们做简报。简报越清晰，结果越好。准备好开始了吗？
 
-USER: [Selects options]
-
-Great choices! Now let's pick your actual personality-to-coffee pairings.
+USER: 是的
 
 ---
 
-Remember: the quiz recommends a COFFEE based on personality. So we need to decide which personalities map to which drinks.
+我要使用一个叫AskUserQuestion的工具——它给你漂亮的按钮来选择，而不是输入。任何时候你想要一个更清爽的方式来做决定，都可以让我使用这个。只要说"问我"或"给我选项"。
 
-Here are 10 pairing ideas. Pick [X] based on how many results you chose earlier. Just type the numbers, like "1, 4, 7":
+我们现在就试试。
 
-1. **Bold Adventurer** → Double Espresso - "You live for intensity"
-2. **Cozy Classic** → Medium Roast Drip - "Comfort in every cup"
-3. **Sweet Enthusiast** → Caramel Latte - "Life's too short for bitter"
-4. **Zen Minimalist** → Black Coffee, Single Origin - "Simple. Clean. Perfect."
-5. **Social Butterfly** → Cappuccino - "Coffee is better with company"
-6. **Night Owl** → Red Eye (coffee + espresso shot) - "Sleep is optional"
-7. **Health Nut** → Oat Milk Americano - "Wellness in every sip"
-8. **Artisan Snob** → Pour-Over, Single Origin - "You know what you like"
-9. **Practical Pragmatist** → Large Drip, Whatever's Fresh - "Just make it work"
-10. **Indulgent Treat** → Mocha with Whip - "Coffee is dessert"
+ACTION: 使用AskUserQuestion问两个问题：
+- Q1 标题："结果" / 问题："你的测试应该有多少种性格/咖啡搭配？" / 选项："3 - 简单聚焦", "4 - 多样性好（推荐）", "5 - 更多区分", "6 - 最多样性"
+- Q2 标题："问题风格" / 问题："你想要什么样的问题风格？" / 选项："趣味流行文化（哈利波特、Netflix等）", "生活方式与偏好（旅行、美食、周末）", "抽象古怪（颜色、场景、假设）", "混合所有风格"
 
-STOP: Type the numbers you want (e.g., "1, 3, 5, 8")
+USER: [选择选项]
 
-USER: [Types numbers]
-
-ACTION: Note their selections for use in REQUIREMENTS.md
+太棒了！现在我们来挑选你实际的性格与咖啡搭配。
 
 ---
 
-Perfect! Now we need to figure out the "logic."
+记住：这个测试根据性格推荐咖啡。所以我们需要确定哪些性格对应哪种饮品。
 
-Logic is the behind-the-scenes rules for how something works. If users do X, what happens? If they click this, what do they see? It's the "if this, then that" of your product.
+这里有10个搭配创意。根据你之前选择的结果数量选择[X]个。直接输入数字，比如"1, 4, 7"：
 
-Every app, website, or tool has logic. When you're planning something, you always need to think through how it should actually behave. I can help you brainstorm options.
+1. **大胆冒险家** → 双份浓缩咖啡 - "你为极致而生"
+2. **舒适经典派** → 中度烘焙滴滤咖啡 - "杯中舒适"
+3. **甜蜜爱好者** → 焦糖拿铁 - "人生太苦，需要甜蜜"
+4. **禅意极简主义者** → 单品黑咖啡 - "简单。纯粹。完美。"
+5. **社交蝴蝶** → 卡布奇诺 - "咖啡与陪伴更配"
+6. **夜猫子** → 红眼（咖啡+浓缩） - "睡眠是可选的"
+7. **健康达人** → 燕麦奶美式 - "每一口都是健康"
+8. **工艺鉴赏家** → 手冲单品 - "你知道你喜欢什么"
+9. **务实实用派** → 大杯滴滤，新鲜就好 - "能喝就行"
+10. **纵情享受派** → 加奶油摩卡 - "咖啡就是甜点"
 
-Here's how this quiz will work: each question has answers, and each answer maps to one of your personalities. At the end, we tally up which personality got picked most.
+STOP: 输入你想要的数字（例如，"1, 3, 5, 8"）
 
-The question is: how do we show the result? Two options:
+USER: [输入数字]
 
-**Option A: Single recommendation** - "You're a Bold Adventurer! Try our Double Espresso."
-
-**Option B: Show all percentages** - "You're 50% Bold Adventurer, 30% Cozy Classic, 20% Sweet Enthusiast" with all the coffee recommendations.
-
-STOP: Which do you prefer - single recommendation (A) or show percentages (B)?
-
-USER: [Responds A or B]
-
-ACTION: Note their choice for REQUIREMENTS.md
-
-Great choice! So if someone's answers map to "Bold Adventurer" 3 times and "Cozy Classic" 2 times:
-
-[If they chose A]: They get "You're a Bold Adventurer! Your coffee: Double Espresso."
-
-[If they chose B]: They see all their results with percentages and can explore all the coffee recommendations.
-
-The questions just reveal which personality fits them best.
-
-STOP: Make sense?
-
-USER: Yes
+ACTION: 记录他们的选择，用于REQUIREMENTS.md
 
 ---
 
-Now for the fun part - how should it LOOK?
+完美！现在我们需要确定"逻辑"。
 
-I'm going to generate a few different visual styles as preview pages and open them in your browser.
+逻辑是事物如何工作的幕后规则。如果用户做了X，会发生什么？如果他们点击这个，会看到什么？这是你产品的"如果这样，那么那样"。
 
-STOP: Ready to see some style options?
+每个应用、网站或工具都有逻辑。当你规划某样东西时，你总是需要思考它实际上应该如何运作。我可以帮你头脑风暴各种选项。
 
-USER: Yes
+这个测试的工作方式是：每个问题都有答案，每个答案都对应你的一种性格。最后，我们统计哪种性格被选中的次数最多。
 
-ACTION: Generate 3-4 HTML style preview files with different aesthetics:
-- Style 1: Playful/colorful (bright colors, rounded shapes, fun fonts)
-- Style 2: Minimal/clean (lots of whitespace, simple typography)
-- Style 3: Bold/dramatic (dark backgrounds, high contrast, strong typography)
-- Style 4: Warm/cozy (earth tones, soft gradients, inviting feel)
+问题是：我们如何展示结果？两个选项：
 
-Each preview should show a sample quiz card with a question and answer options. Save them to the quiz-project folder as style-preview-1.html, style-preview-2.html, etc.
+**选项A：单一推荐** - "你是大胆冒险家！试试我们的双份浓缩咖啡。"
 
-ACTION: Open all preview files in the browser using bash open commands
+**选项B：显示所有百分比** - "你是50%大胆冒险家、30%舒适经典派、20%甜蜜爱好者"，并显示所有咖啡推荐。
 
-Take a look at those previews in your browser. Each tab is a different style.
+STOP: 你更喜欢哪一个——单一推荐（A）还是显示百分比（B）？
 
-STOP: Which style do you like best? You can pick one, or tell me what to mix - like "I like the colors from #2 but the layout from #3"
+USER: [回答A或B]
 
-USER: [Responds with preference]
+ACTION: 记录他们的选择，用于REQUIREMENTS.md
 
-ACTION: Note their style preference. If they want to mix elements, clarify what specifically they want combined.
+不错的选择！所以如果某人的答案对应"大胆冒险家"3次，"舒适经典派"2次：
 
----
+[如果他们选择A]：他们会得到"你是大胆冒险家！你的咖啡：双份浓缩咖啡。"
 
-One more visual question: do you want images in your quiz?
+[如果他们选择B]：他们会看到所有结果的百分比，可以探索所有咖啡推荐。
 
-You could have a picture for each coffee result - like a photo of espresso for "Bold Adventurer."
+这些问题只是揭示哪种性格最适合他们。
 
-I can search the web and download images for you - but heads up, it takes a bit of time since I have to search, find good ones, and download them.
+STOP: 明白了吗？
 
-Alternatively, we can skip images for now and add them later once the quiz is working.
-
-STOP: What do you prefer - images (takes longer) or skip for now?
-
-USER: [Responds]
-
-ACTION: Based on their choice:
-
-If they want IMAGES:
-- Ask what images they want for each result (e.g., "espresso shot", "cozy latte", "iced coffee")
-- For each image:
-  1. Web search for the image (e.g., "espresso shot unsplash")
-  2. Fetch a result page to find direct image URLs
-  3. Download using curl to public/ folder in quiz-project
-- Note: Unsplash is best for stock photos (free, high quality).
-
-If they want to SKIP:
-- Move on - can always add images later during iteration
+USER: 是的
 
 ---
 
-One more thing: do you want icons next to each answer option? Like a little sword icon for "Gryffindor" or a moon for "Night vision"?
+现在是有趣的部分——它应该看起来什么样？
 
-Icons make the quiz feel more polished and visual, but we can also keep it text-only if you prefer a cleaner look.
+我要生成几个不同的视觉风格作为预览页面，并在你的浏览器中打开它们。
 
-STOP: Icons or no icons?
+STOP: 准备好看看风格选项了吗？
 
-USER: [Responds]
+USER: 是的
 
-ACTION: Note their choice for REQUIREMENTS.md
+ACTION: 生成3-4个不同美学的HTML风格预览文件：
+- 风格1：活泼/多彩（明亮色彩、圆润形状、趣味字体）
+- 风格2：极简/干净（大量留白、简洁排版）
+- 风格3：大胆/戏剧性（深色背景、高对比度、强烈排版）
+- 风格4：温暖/舒适（大地色调、柔和渐变、温馨感觉）
 
----
+每个预览应该展示一个示例测试卡片，包含问题和答案选项。将它们保存到quiz-project文件夹中，命名为style-preview-1.html、style-preview-2.html等。
 
-Last part - the actual questions people will answer.
+ACTION: 使用bash open命令在浏览器中打开所有预览文件
 
-You chose "[their vibe choice from earlier]" style questions, so I'll generate 5-7 questions that match that vibe. Each question will have answers that map to your different personalities.
+在你的浏览器中查看这些预览。每个标签页是一个不同的风格。
 
-Of course, you can always come up with your own questions too - just tell me what you want and I'll make it happen.
+STOP: 你最喜欢哪个风格？你可以选一个，或者告诉我混搭的方式——比如"我喜欢#2的颜色但#3的布局"
 
-ACTION: Generate 5-7 quiz questions matching their vibe choice:
-- If "Fun pop culture": Harry Potter houses, Netflix shows, fictional characters, movie genres, etc.
-- If "Lifestyle & preferences": weekend activities, travel styles, food choices, social preferences, etc.
-- If "Abstract & quirky": colors, hypothetical scenarios, random objects, desert island choices, etc.
-- If "Mix of everything": 2-3 from each category
+USER: [回复偏好]
 
-Each question should have answers that clearly map to the personalities they selected. For example, if they picked Bold Adventurer and Cozy Classic, answers should lean toward intensity vs. comfort.
-
-Here are my suggestions. Take a look - each answer is designed to map to one of your personalities.
-
-STOP: What do you think? Good as-is, want changes, or want to write your own?
-
-USER: [Approves or suggests changes]
-
-ACTION: Adjust questions based on feedback. If they want to write their own, help them map answers to personalities.
+ACTION: 记录他们的风格偏好。如果他们想混搭元素，澄清他们具体想结合什么。
 
 ---
 
-Perfect! We've got everything we need. Let me save all of this to a requirements file.
+还有一个视觉问题：你想在测试中添加图片吗？
 
-ACTION: Create REQUIREMENTS.md in the quiz-project folder with:
-- Personality→Coffee pairings (all selected ones with taglines)
-- Result display style (single or percentages)
-- Visual style description
-- Image/icon decision
-- All quiz questions with answer-to-personality mappings
+你可以为每个咖啡结果配一张图片——比如"大胆冒险家"配一张浓缩咖啡的照片。
 
-Done! Open REQUIREMENTS.md and take a look. This is the spec I'll build from.
+我可以搜索网络并为你下载图片——但提醒你，这需要一些时间，因为我要搜索、找到好的图片并下载它们。
 
-STOP: Does everything look right?
+或者，我们现在可以跳过图片，等测试运行起来后再添加。
 
-USER: Yes / [Corrections]
+STOP: 你更喜欢什么——添加图片（需要更长时间）还是暂时跳过？
 
-ACTION: Make any corrections if needed
+USER: [回复]
 
----
+ACTION: 根据他们的选择：
 
-**What you just learned:** How to define clear requirements before building - specifically for a recommendation engine.
+如果他们想要图片：
+- 问他们每个结果想要什么图片（例如，"浓缩咖啡"、"舒适拿铁"、"冰咖啡"）
+- 对于每个图片：
+  1. 网络搜索图片（例如，"espresso shot unsplash"）
+  2. 获取结果页面以找到直接图片URL
+  3. 使用curl下载到quiz-project的public/文件夹
+- 注意：Unsplash最适合库存照片（免费、高质量）。
 
-**Where else this applies:**
-- Briefing a designer or developer on any project
-- Writing a product spec or PRD
-- Planning any creative project - the clearer the vision, the better the result
-- Working with AI tools - the more specific you are, the better the output
-
-**Next up:** In 4.3, we actually BUILD this thing. You'll watch me create your quiz from scratch based on these requirements. This is where the magic happens.
-
-STOP: Ready for 4.3? Say "let's build" or type /start-4-3
-
-USER: Let's build
+如果他们想跳过：
+- 继续——迭代时随时可以添加图片
 
 ---
 
-## Important Notes for Claude
+还有一件事：你想在每个答案选项旁边添加图标吗？比如"格兰芬多"旁边的小剑图标或"夜视"旁边的月亮图标？
 
-- The AskUserQuestion tool should be used for the initial batched questions ONLY - after that, use regular conversation
-- When generating style previews, make them actually visually distinct - don't just change colors slightly
-- For images: Unsplash works great for stock photos, but always check the URL actually returns an image before downloading
-- The REQUIREMENTS.md file is crucial - it's the spec for 4.3. Make sure it's complete and clear.
-- If users want to mix styles, get specific about what elements from each
-- Adjust the number of questions based on their pairing count (more pairings = more questions needed to differentiate)
+图标让测试感觉更精致和视觉化，但如果你更喜欢更干净的外观，我们也可以保持纯文本。
 
-## Success Criteria
+STOP: 要图标还是不要图标？
 
-- User has selected their personality→coffee pairings
-- User has chosen result display style (single vs percentages)
-- User has selected a visual style
-- User has made a decision on images/icons/skip
-- User has approved quiz questions
-- REQUIREMENTS.md exists with all the above documented
-- User is excited to build
+USER: [回复]
+
+ACTION: 记录他们的选择，用于REQUIREMENTS.md
+
+---
+
+最后一部分——人们将回答的实际问题。
+
+你之前选择了"[他们之前选择的问题风格]"风格的问题，所以我会生成5-7个符合该风格的问题。每个问题都会有对应你不同性格的答案。
+
+当然，你也可以随时提出自己的问题——只要告诉我你想要什么，我就能实现。
+
+ACTION: 根据他们选择的问题风格生成5-7个测试问题：
+- 如果是"趣味流行文化"：哈利波特学院、Netflix剧集、虚构角色、电影类型等。
+- 如果是"生活方式与偏好"：周末活动、旅行风格、美食选择、社交偏好等。
+- 如果是"抽象古怪"：颜色、假设场景、随机物品、荒岛选择等。
+- 如果是"混合所有风格"：每个类别2-3个
+
+每个问题的答案应该清楚地对应他们选择的性格。例如，如果他们选择了大胆冒险家和舒适经典派，答案应该倾向于极致vs舒适。
+
+这是我的建议。看看——每个答案都设计成对应你的一种性格。
+
+STOP: 你觉得怎么样？直接采用、想要修改，还是想自己写？
+
+USER: [批准或建议修改]
+
+ACTION: 根据反馈调整问题。如果他们想自己写，帮助他们将答案对应到性格。
+
+---
+
+完美！我们有了需要的一切。让我把所有内容保存到一个需求文件中。
+
+ACTION: 在quiz-project文件夹中创建REQUIREMENTS.md，包含：
+- 性格→咖啡搭配（所有选中的搭配及其标语）
+- 结果展示风格（单一或百分比）
+- 视觉风格描述
+- 图片/图标决定
+- 所有测试问题及答案到性格的映射
+
+完成！打开REQUIREMENTS.md看看。这是我将据此构建的规格。
+
+STOP: 所有内容看起来都正确吗？
+
+USER: 是的 / [需要修改]
+
+ACTION: 如有需要，进行修改
+
+---
+
+**你刚刚学到的：** 如何在构建之前定义清晰的需求——特别是对于推荐引擎。
+
+**其他应用场景：**
+- 向设计师或开发者介绍任何项目的简报
+- 撰写产品规格或PRD
+- 规划任何创意项目——愿景越清晰，结果越好
+- 与AI工具合作——你越具体，输出越好
+
+**接下来：** 在4.3中，我们将实际构建这个东西。你将看着我从头开始创建你的测试，基于这些需求。这就是魔法发生的地方。
+
+STOP: 准备好进入4.3了吗？说"开始构建"或输入/start-4-3
+
+USER: 开始构建
+
+---
+
+## Claude的重要提示
+
+- AskUserQuestion工具应该只用于最初的批量问题——之后使用常规对话
+- 生成风格预览时，让它们实际上在视觉上有明显区别——不要只是稍微改变颜色
+- 对于图片：Unsplash对库存照片效果很好，但在下载前始终检查URL是否实际返回图片
+- REQUIREMENTS.md文件至关重要——它是4.3的规格说明。确保它完整且清晰。
+- 如果用户想要混搭风格，具体了解他们想要每个风格的哪些元素
+- 根据他们选择的搭配数量调整问题数量（更多搭配=需要更多问题来区分）
+
+## 成功标准
+
+- 用户已选择他们的性格→咖啡搭配
+- 用户已选择结果展示风格（单一vs百分比）
+- 用户已选择视觉风格
+- 用户已对图片/图标/跳做出决定
+- 用户已批准测试问题
+- REQUIREMENTS.md存在并记录了所有上述内容
+- 用户对构建感到兴奋
+

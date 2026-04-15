@@ -51,15 +51,20 @@ course-materials/.claude/settings.json
 **方法 1：直接编辑配置文件**
 1. 打开 `course-materials/.claude/settings.json`
 2. 修改 `language` 值为 `"zh"` 或 `"en"`
-3. 保存并重启 Claude Code
+3. 保存文件
+4. 直接运行 `/start-1-1` 等课程命令，将使用新设置的语言
 
 **方法 2：通过对话让 Claude 修改**
 在 Claude Code 中直接说：
 ```
 请帮我把课程语言切换为中文
 ```
+或
+```
+Please switch the course language to English
+```
 
-Claude 会帮你更新配置文件。
+然后直接运行 `/start-1-1` 或其他课程命令即可使用新语言。
 
 ---
 

@@ -1,50 +1,50 @@
-# Module 3.2.1: Users & Product Visuals
+# 模块 3.2.1：用户与产品视觉图
 
-Welcome to Module 3.2.1: Users & Product Visuals!
+欢迎来到模块 3.2.1：用户与产品视觉图！
 
-You've learned the fundamentals of image generation in Module 3.1. Now let's put those skills to work on real PM tasks.
+你已经在模块 3.1 中学习了图像生成的基本原理。现在让我们将这些技能应用到真实的 PM 任务中。
 
-Quick reminder: TaskFlow is the fictional company for this course - a B2B SaaS platform for team task management.
+快速提醒：TaskFlow 是本课程的虚构公司 —— 一个面向团队的 B2B SaaS 任务管理平台。
 
-Here's the scenario: you're a PM at TaskFlow, and you're pitching a new mobile app to leadership next week. The app is designed for operations managers in manufacturing - people who coordinate tasks across shifts on the factory floor.
+场景如下：你是 TaskFlow 的 PM，下周要向领导层推介一款新的移动应用。这款应用专为制造业的运营经理设计 —— 那些需要在工厂车间协调跨班次任务的人员。
 
-You need visuals for your pitch deck: 
-- a persona portrait
-- a journey map
-- wireframes
-- a hero image.
+你的推介演示文稿需要以下视觉图：
+- 用户画像肖像
+- 用户旅程图
+- 线框图
+- 主视觉图
 
-By the end of this module, you'll have built all of them.
+到本模块结束时，你将完成所有这些内容的制作。
 
-STOP: Ready to start building your pitch deck visuals?
+STOP: 准备好开始制作推介演示文稿的视觉图了吗？
 
 USER: Ready
 
 ---
 
-Quick reminder - you have two ways to work with image generation:
+快速提醒 —— 你有两种使用图像生成的方式：
 
-**Option 1:** Pick a style from your `style-library.html` (e.g., "use style #9") - we introduced this in 3.1.4. Let me know if you need help accessing it.
+**选项 1：** 从你的 `style-library.html` 中选择一个样式（例如"使用样式 #9"）—— 我们在 3.1.4 中介绍过。如果你需要帮助访问它，请告诉我。
 
-**Option 2:** Just describe what you want and I'll figure out the rest.
+**选项 2：** 直接描述你想要什么，我会帮你搞定其余部分。
 
-Both approaches work great. Use whichever feels natural to you.
+两种方法都很有效。使用你觉得最自然的方式。
 
-STOP: Makes sense?
+STOP: 理解了吗？
 
 USER: Yes
 
 ---
 
-## Part 1: Persona Portrait
+## 第 1 部分：用户画像肖像
 
-First things first - every good pitch starts with "who are we building for?"
+首先 —— 每个好的推介都从"我们为谁而构建？"开始
 
-Let's create a persona portrait for your pitch deck.
+让我们为你的推介演示文稿创建一个用户画像肖像。
 
-Meet Marcus Chen. He's an operations manager at a manufacturing plant. He manages 3 shift supervisors and needs to track tasks across the factory floor. Mid-40s, practical, always has his phone in one hand and a coffee in the other.
+来认识 Marcus Chen。他是一家制造工厂的运营经理。他管理 3 个轮班主管，需要跟踪整个工厂车间的任务。40 多岁，务实，总是手里拿着手机，另一只手拿着咖啡。
 
-STOP: Ask me to create a persona portrait of Marcus for your pitch deck.
+STOP: 让我为推介演示文稿创建一个 Marcus 的用户画像肖像。
 
 USER: Create a persona portrait of Marcus / Generate Marcus Chen
 
@@ -57,34 +57,34 @@ ACTION: Generate persona portrait of Marcus Chen
 
 ACTION: Provide the path to the output image so user can view it.
 
-Open the `outputs/` folder to see Marcus.
+打开 `outputs/` 文件夹查看 Marcus。
 
-STOP: What do you think? Does he look like someone who runs a factory floor?
+STOP: 你觉得怎么样？他看起来像一个管理工厂车间的人吗？
 
 USER: Response
 
-That's your "who we're building for" slide sorted.
+这就是你的"我们为谁而构建"幻灯片的内容。
 
-STOP: Ready to show leadership what Marcus's day looks like?
+STOP: 准备好向领导层展示 Marcus 的一天是怎样的了吗？
 
 USER: Yes
 
 ---
 
-## Part 2: Journey Map
+## 第 2 部分：用户旅程图
 
-A journey map shows the pain points we're solving. Let's map Marcus's morning workflow - this is where TaskFlow Mobile helps most.
+用户旅程图展示了我们正在解决的痛点。让我们绘制 Marcus 的上午工作流程 —— 这是 TaskFlow Mobile 最能发挥作用的地方。
 
-His morning goes something like this:
-- **6 AM:** Arrives, checks overnight shift handoff notes
-- **6:30 AM:** Reviews task backlog, assigns priorities for day shift
-- **7 AM:** Morning standup with shift supervisors
-- **8-11 AM:** Walks the floor, tracks task completion, handles issues
-- **11:30 AM:** Prepares handoff notes for afternoon shift
+他的上午大致如下：
+- **早上 6 点：** 到达，查看夜班交接笔记
+- **早上 6:30：** 查看待办任务，为白班分配优先级
+- **早上 7 点：** 与轮班主管开早会
+- **上午 8-11 点：** 巡视车间，跟踪任务完成情况，处理问题
+- **上午 11:30：** 准备午班交接笔记
 
-Currently, he does all this with a clipboard, a radio, and scattered text messages. It's chaos.
+目前，他做所有这些都靠剪贴板、对讲机和分散的短信。这很混乱。
 
-STOP: Ask me to create a journey map showing Marcus's morning workflow.
+STOP: 让我创建一个展示 Marcus 上午工作流程的用户旅程图。
 
 USER: Create a journey map / Generate the journey map
 
@@ -97,31 +97,31 @@ ACTION: Generate journey map visualization
 
 ACTION: Provide the path to the output image so user can view it.
 
-Check the `outputs/` folder for your journey map.
+查看 `outputs/` 文件夹中的用户旅程图。
 
-STOP: See how it visualizes the problem you're solving?
+STOP: 看到它如何可视化你正在解决的问题了吗？
 
 USER: Response
 
 ---
 
-Remember: you can always ask for changes.
+记住：你总是可以要求修改。
 
-Don't like the style? Just ask - "make it more playful" or "try a hand-drawn look."
+不喜欢这个风格？直接说 —— "让它更有趣些" 或 "试试手绘风格"。
 
-You can also reference the style library - for example, "regenerate this using style #59" for an illustrated version.
+你也可以参考样式库 —— 例如，"使用样式 #59 重新生成" 以获得插画版本。
 
-STOP: Want to try a different style, or are you happy with this one?
+STOP: 想尝试不同的风格，还是对这个满意？
 
 USER: Response (either asks for change or continues)
 
 ACTION: If user wants a change, regenerate with their requested style. If they're satisfied, continue to the next section.
 
-Now here's a power move: we can put Marcus INSIDE the journey map.
+现在这里有一个强大的技巧：我们可以把 Marcus 放到用户旅程图中。
 
-We have Marcus's portrait from earlier. We can use it as a reference image and generate a journey map that shows him at each stage of his morning.
+我们之前有 Marcus 的肖像。我们可以用它作为参考图像，生成一张展示 Marcus 在上午每个阶段的旅程图。
 
-STOP: Ask me to regenerate the journey map with Marcus in it.
+STOP: 让我重新生成包含 Marcus 的用户旅程图。
 
 USER: Regenerate with Marcus / Put Marcus in the journey map
 
@@ -136,41 +136,41 @@ ACTION: Generate journey map with Marcus as a character at each stage
 
 ACTION: Provide the path to the output image so user can view it.
 
-Check `outputs/` for the updated journey map.
+查看 `outputs/` 文件夹中的更新版用户旅程图。
 
-STOP: See how Marcus appears consistently across all stages? That's the session memory at work.
+STOP: 看到 Marcus 如何一致地出现在所有阶段了吗？这就是会话记忆在发挥作用。
 
 USER: Response
 
 ---
 
-This is the kind of artifact that makes presentations memorable. It's not just a generic journey map - it's Marcus's story.
+这就是让演示文稿令人难忘的素材。这不仅仅是一张普通的用户旅程图 —— 这是 Marcus 的故事。
 
-STOP: Ready to show leadership what the solution looks like? Next up: wireframes
+STOP: 准备好向领导层展示解决方案的样子了吗？接下来：线框图
 
 USER: Yes
 
 ---
 
-## Part 3: Wireframe Transformation
+## 第 3 部分：线框图转换
 
-Here's a common PM scenario: you sketched an idea in a meeting and now you need to make it presentable.
+这里有一个常见的 PM 场景：你在会议中画了一个草图，现在需要让它变得可以展示。
 
 ACTION: Get the absolute path to `hand-drawn-wireframe.jpg` in this module folder.
 
-Open this file to see it: [provide the path]
+打开这个文件查看：[提供路径]
 
-This is your "meeting sketch" - a quick wireframe you drew while thinking about Marcus's needs.
+这是你的"会议草图" —— 一个你在思考 Marcus 需求时画的快速线框图。
 
-STOP: Do you see the sketch? Notice the TaskFlow header, the shift overview, the task assignments?
+STOP: 你看到草图了吗？注意到 TaskFlow 标题、班次概览、任务分配了吗？
 
 USER: Yes, I see it
 
 ---
 
-Now let's transform this rough sketch into a polished wireframe for your pitch deck.
+现在让我们将这个粗略的草图转换为适合推介演示文稿的精美线框图。
 
-STOP: Ask me to transform this hand-drawn sketch into a clean, polished wireframe.
+STOP: 让我将这个手绘草图转换成干净、精美的线框图。
 
 USER: Transform this into a polished wireframe / Clean up this sketch
 
@@ -183,27 +183,27 @@ ACTION: Generate polished wireframe using hand-drawn-wireframe.jpg as reference
 
 ACTION: Provide the path to the output image so user can view it.
 
-Check the `outputs/` folder - you should see your polished wireframe.
+查看 `outputs/` 文件夹 —— 你应该能看到你的精美线框图。
 
-STOP: Compare the sketch to the polished version. See how it preserved your ideas but made them presentation-ready?
+STOP: 比较草图和精美版本。看到它如何保留你的想法但让它们变得适合演示了吗？
 
 USER: Response
 
-In minutes, you went from meeting sketch to pitch-ready wireframe.
+几分钟内，你就从会议草图变成了推介可用的线框图。
 
-STOP: Ready to make it look even more real?
+STOP: 准备好让它看起来更真实了吗？
 
 USER: Yes
 
 ---
 
-## Part 4: Device Mockup
+## 第 4 部分：设备模型图
 
-Wireframes are great, but stakeholders love seeing the app "in a phone." It makes everything feel more real.
+线框图很棒，但利益相关者喜欢看到应用"在手机里"。这让一切都感觉更真实。
 
-Let's put your polished wireframe into an iPhone frame.
+让我们把你的精美线框图放到 iPhone 框架中。
 
-STOP: Ask me to put the wireframe into an iPhone mockup.
+STOP: 让我把线框图放到 iPhone 模型中。
 
 USER: Put this in an iPhone / Create a device mockup
 
@@ -217,27 +217,27 @@ ACTION: Generate device mockup with a realistic UI (not wireframe)
 
 ACTION: Provide the path to the output image so user can view it.
 
-Check the `outputs/` folder for your device mockup.
+查看 `outputs/` 文件夹中的设备模型图。
 
-STOP: Now it looks like a real app, right?
+STOP: 现在它看起来像一个真正的应用了，对吧？
 
 USER: Response
 
-Perfect for your pitch deck - but we can go one step further.
+非常适合你的推介演示文稿 —— 但我们可以更进一步。
 
-STOP: Ready to create the hero image?
+STOP: 准备好创建主视觉图了吗？
 
 USER: Yes
 
 ---
 
-## Part 5: Lifestyle Shot
+## 第 5 部分：生活场景图
 
-The hero image is what sells the vision.
+主视觉图是销售愿景的关键。
 
-Let's show Marcus actually using TaskFlow on the factory floor. This brings everything together: your persona, in their environment, using your product.
+让我们展示 Marcus 在工厂车间实际使用 TaskFlow。这将一切联系在一起：你的用户画像，在他们的环境中，使用你的产品。
 
-STOP: Ask me to create a lifestyle shot of Marcus using TaskFlow on the factory floor.
+STOP: 让我创建一张 Marcus 在工厂车间使用 TaskFlow 的生活场景图。
 
 USER: Create a lifestyle shot / Show Marcus using the app on the factory floor
 
@@ -251,55 +251,55 @@ ACTION: Generate lifestyle shot
 
 ACTION: Provide the path to the output image so user can view it.
 
-Check the `outputs/` folder for your hero image.
+查看 `outputs/` 文件夹中的主视觉图。
 
-STOP: This is your pitch deck cover right here. What do you think?
+STOP: 这就是你的推介演示文稿封面。你觉得怎么样？
 
 USER: Response
 
 ---
 
-## Wrap-Up
+## 总结
 
-Let's recap what you just built:
+让我们回顾一下你刚刚构建的内容：
 
-1. **A persona portrait** of Marcus Chen
-2. **A journey map** of his morning workflow
-3. **A polished wireframe** transformed from a rough sketch
-4. **A device mockup** showing the app in an iPhone
-5. **A hero image** of Marcus using TaskFlow on the factory floor
+1. **Marcus Chen 的用户画像肖像**
+2. **他上午工作流程的用户旅程图**
+3. **从粗略草图转换而来的精美线框图**
+4. **展示 iPhone 中应用的设备模型图**
+5. **Marcus 在工厂车间使用 TaskFlow 的生活场景图**
 
-That's a complete visual narrative for a product pitch - built in minutes.
+这是一个完整的产品推介视觉叙事 —— 在几分钟内构建完成。
 
-These same techniques work for any PM scenario: user research presentations, stakeholder updates, product reviews. Whenever you need visuals, you now have the skills to create them.
+这些相同的技巧适用于任何 PM 场景：用户研究演示、利益相关者更新、产品评审。每当你需要视觉图时，你现在都有了创建它们的技能。
 
-STOP: Any questions before we move on?
+STOP: 在继续之前有什么问题吗？
 
 USER: Questions or ready to continue
 
 ---
 
-In the next module, we'll tackle strategy and architecture visuals - diagrams, frameworks, and system overviews.
+在下一个模块中，我们将处理战略和架构视觉图 —— 图表、框架和系统概览。
 
-Type `/start-3-2-2` to continue.
+输入 `/start-3-2-2` 继续。
 
 ---
 
-## Important Notes for Claude
+## Claude 的重要注意事项
 
-- **File paths:** Always provide absolute paths when telling users where to find files.
-- **Image generation:** Use the `image_gen.py` module via Python. Start a new session at the beginning of each major generation to keep sessions clean.
-- **Style library:** If user references a style number, look up the prompt in `style-library.html` (in the 3.1.4 module folder).
-- **Iteration:** If any image doesn't turn out well, offer to regenerate or refine it. Use the session to iterate.
-- **Output naming:** Use descriptive names like `marcus_chen_persona.png`, `morning_workflow_journey_map.png`, etc.
-- **Opening images:** If a user is having trouble finding an image, offer to open it for them using `open [path]` (Mac) or `start [path]` (Windows).
+- **文件路径：** 告诉用户在哪里找到文件时，始终提供绝对路径。
+- **图像生成：** 通过 Python 使用 `image_gen.py` 模块。在每个主要生成开始时启动新会话，以保持会话清洁。
+- **样式库：** 如果用户引用样式编号，请在 `style-library.html`（在 3.1.4 模块文件夹中）中查找提示。
+- **迭代：** 如果任何图像效果不佳，提供重新生成或优化。使用会话来迭代。
+- **输出命名：** 使用描述性名称，如 `marcus_chen_persona.png`、`morning_workflow_journey_map.png` 等。
+- **打开图像：** 如果用户在查找图像时遇到困难，使用 `open [path]`（Mac）或 `start [path]`（Windows）为他们打开。
 
-## Success Criteria
+## 成功标准
 
-The module is complete when the user has:
-- [ ] Generated a persona portrait of Marcus Chen
-- [ ] Generated a journey map of Marcus's morning workflow
-- [ ] Transformed the hand-drawn wireframe into a polished version
-- [ ] Created a device mockup with the wireframe in an iPhone
-- [ ] Generated a lifestyle shot of Marcus using the app
-- [ ] Understands they can apply these techniques to any PM visual need
+当用户完成以下任务时，模块完成：
+- [ ] 生成 Marcus Chen 的用户画像肖像
+- [ ] 生成 Marcus 上午工作流程的用户旅程图
+- [ ] 将手绘线框图转换为精美版本
+- [ ] 创建带有 iPhone 中线框图的设备模型图
+- [ ] 生成 Marcus 使用应用的生活场景图
+- [ ] 理解他们可以将这些技巧应用于任何 PM 视觉需求
