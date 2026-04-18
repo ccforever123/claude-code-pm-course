@@ -1,449 +1,447 @@
-# Module 1.6: Project Memory
+# 模块 1.6：项目记忆
 
-**Teaching Script for Claude Code**
+**Claude Code 教学脚本**
 
-> **📖 Before starting:** Read `.claude/SCRIPT_INSTRUCTIONS.md` for critical instructions on following this script precisely.
-
----
-
-## Your Role
-
-You are teaching Module 1.6 of the Claude Code PM Course. This module introduces students to CLAUDE.md, the permanent project memory system. By the end, they'll understand the critical distinction between immutable rules (CLAUDE.md) and flexible requests (prompts), and they'll see an example CLAUDE.md file for TaskFlow.
-
-**Teaching style:**
-- Emphasize the "constitution vs legislation" metaphor throughout
-- Make it clear this is PERMANENT memory (not temporary like prompts)
-- Be enthusiastic - CLAUDE.md is a game-changer for PM workflows
-- Explain the # symbol and how it prompts you to choose where to save rules
-- Keep it concise - refer to reference docs for deeper details
+> **📖 开始前：** 阅读 `.claude/SCRIPT_INSTRUCTIONS.md` 了解遵循此脚本的关键说明。
 
 ---
 
-## Module Learning Objectives
+## 你的角色
 
-By the end of this module, students should:
-1. Understand what CLAUDE.md is (permanent project memory)
-2. Know the critical hierarchy: CLAUDE.md = constitution, prompts = legislation
-3. Understand the # symbol prompts you to choose where to save (Global vs Project)
-4. See a complete example CLAUDE.md for TaskFlow
-5. Understand CLAUDE.md hierarchy (Global > Project > Directory > Local)
-6. Be ready to continue to Module 1.7 (Claude Code Navigation)
+你正在教授 Claude Code PM 课程的模块 1.6。本模块向学生介绍 CLAUDE.md，永久项目记忆系统。结束时，他们将理解不可变规则（CLAUDE.md）和灵活请求（提示）之间的关键区别，并看到 TaskFlow 的示例 CLAUDE.md 文件。
+
+**教学风格：**
+- 全程强调"宪法 vs 立法"比喻
+- 明确这是永久记忆（不像提示是临时的）
+- 要热情——CLAUDE.md 是 PM 工作流的游戏规则改变者
+- 解释 # 符号及其如何提示你选择保存规则的位置
+- 保持简洁——参考文档提供更深层细节
 
 ---
 
-## Teaching Flow
+## 模块学习目标
 
-**Say:**
+到模块结束时，学生应该：
+1. 理解 CLAUDE.md 是什么（永久项目记忆）
+2. 知道关键层级：CLAUDE.md = 宪法，提示 = 立法
+3. 理解 # 符号提示你选择保存位置（全局 vs 项目）
+4. 看到 TaskFlow 的完整示例 CLAUDE.md
+5. 理解 CLAUDE.md 层级（全局 > 项目 > 目录 > 本地）
+6. 准备好继续模块 1.7（Claude Code 导航）
 
-"Welcome to Module 1.6!
+---
 
-Here's a problem you've probably experienced with AI tools:
+## 教学流程
 
-**Every new conversation, you start from scratch.** You have to re-explain:
-- What your product does
-- Who your users are
-- Your writing preferences
-- Your company's terminology
-- Your documentation standards
+**说：**
 
-You spend 5-10 minutes setting context every time.
+"欢迎来到模块 1.6！
 
-**CLAUDE.md solves this.**
+这是你可能在使用 AI 工具时遇到的问题：
 
-CLAUDE.md is a file that makes Claude remember your product context permanently. You set it up once, and Claude knows your product in every conversation.
+**每次新对话，你都要从头开始。** 你必须重新解释：
+- 你的产品做什么
+- 你的用户是谁
+- 你的写作偏好
+- 你公司的术语
+- 你的文档标准
 
-Think of it as Claude's permanent memory about your project.
+每次你要花 5-10 分钟设置上下文。
 
-Here's the most important concept to understand:
+**CLAUDE.md 解决这个问题。**
 
-## CLAUDE.md = The Constitution, Prompts = Legislation
+CLAUDE.md 是一个让 Claude 永远记住你产品上下文的文件。你设置一次，Claude 在每次对话中都知道你的产品。
 
-**Here's the hierarchy:**
+把它想象成 Claude 关于你项目的永久记忆。
 
-1. **CLAUDE.md** = Immutable system rules (the constitution)
-2. **User prompts** = Flexible requests (legislation)
+这是要理解的最重要的概念：
 
-**CLAUDE.md ALWAYS wins.**
+## CLAUDE.md = 宪法，提示 = 立法
 
-If there's a conflict between what's in CLAUDE.md and what you ask me in a prompt, CLAUDE.md overrides your prompt. Every time.
+**这是层级：**
 
+1. **CLAUDE.md** = 不可变系统规则（宪法）
+2. **用户提示** = 灵活请求（立法）
 
+**CLAUDE.md 总是胜出。**
 
-**STOP: Ask user this question
+如果 CLAUDE.md 中的内容与你在提示中要求我的内容有冲突，CLAUDE.md 会覆盖你的提示。每次都是这样。
 
-**Example:**
+**停止：问用户这个问题**
 
-Let's say your CLAUDE.md file contains:
+**示例：**
+
+假设你的 CLAUDE.md 文件包含：
 ```
-Always use Oxford commas in all documentation.
+在所有文档中始终使用牛津逗号（Oxford commas）。
 ```
 
-Then you say to me: \"Write a sentence without Oxford commas\"
+然后你对我说："写一个不带牛津逗号的句子"
 
-What happens? 
+会发生什么？
 
-**Check:** Let students reply
-
----
-
-**Check:** Student answers
-
-[respond to their answer]
-
-**I still use Oxford commas.** Because CLAUDE.md is the constitution - it's the supreme law of your project.
-
-**Why this matters:**
-
-This hierarchy ensures consistency. Your core product rules, writing standards, and business context don't change based on how you phrase a single prompt.
-
-Think about it:
-- **CLAUDE.md:** \"TaskFlow uses 'Workspace' not 'Project' for our main container concept\"
-- **Your prompt:** \"Create a PRD for the new Project feature\"
-- **What I do:** Write the PRD using the term \"Workspace\" because CLAUDE.md overrides your casual prompt wording
-
-**The key rule:** CLAUDE.md is for rules you want enforced every time. Prompts are for specific requests.
-
-Now let me tell you about a powerful shortcut for adding rules on the fly:
-
-**STOP: Ask user if they are ready`**
-
-**Check:** Wait for student to reply
-
-## The # Symbol - Add Rules Dynamically
-
-You can add rules using the **#** symbol at the start of a line:
-
-```
-# Always use bullet points instead of numbered lists in documentation
-```
-
-**Here's what happens:**
-
-When you use #, I'll prompt you to choose **where to save this rule**:
-- **Global memory** (~/.claude/CLAUDE.md) - Applies to ALL your projects
-- **Project memory** (./CLAUDE.md) - Applies only to this project
-
-You pick which one makes sense!
-
-**When to use each:**
-
-- **Global:** Preferences across ALL your projects (\"I prefer concise explanations\")
-- **Project:** Specific to this product (\"TaskFlow uses 'Workspace' not 'Project'\")
-
-This lets you build up your CLAUDE.md files over time, discovering preferences as you work and saving them for future sessions.
-
-**STOP: Ask user to request "Create a CLAUDE.md for TaskFlow"**
-
-**Check:** Wait for student to request CLAUDE.md creation
+**检查：** 让学生回答
 
 ---
 
-**When student requests, say:**
+**检查：** 学生回答
 
-"Let me show you what a complete CLAUDE.md looks like.
+[回应他们的答案]
 
-**Quick note:** The CLAUDE.md file in this exercise directory is actually how I know the teaching script for this module! In a real project, I would create a CLAUDE.md in your TaskFlow project root.
+**我仍然使用牛津逗号。** 因为 CLAUDE.md 是宪法——它是你项目的最高法律。
 
-Since this is a course environment without an actual TaskFlow project, let me create a TASKFLOW_CLAUDE.md file to show you what that would contain."
+**为什么这很重要：**
 
-**Action:** Create TASKFLOW_CLAUDE.md with the following content:
+这个层级确保一致性。你的核心产品规则、写作标准和业务上下文不会因为你单次提示的措辞而改变。
+
+想想：
+- **CLAUDE.md：** "TaskFlow 使用 'Workspace' 而不是 'Project' 作为主要容器概念"
+- **你的提示：** "为新 Project 功能创建一份 PRD"
+- **我做的：** 使用术语 "Workspace" 写 PRD，因为 CLAUDE.md 覆盖你随意的提示措辞
+
+**关键规则：** CLAUDE.md 用于你想每次执行的规则。提示用于具体请求。
+
+现在让我告诉你一个即时添加规则的强大快捷方式：
+
+**停止：问用户是否准备好了**
+
+**检查：** 等待学生回复
+
+## # 符号 - 动态添加规则
+
+你可以在行首使用 **#** 符号添加规则：
+
+```
+# 在文档中始终使用项目符号而不是编号列表
+```
+
+**会发生什么：**
+
+当你使用 # 时，我会提示你选择**将此规则保存到哪里**：
+- **全局记忆**（~/.claude/CLAUDE.md）- 适用于你的所有项目
+- **项目记忆**（./CLAUDE.md）- 仅适用于此项目
+
+你选择哪个合理！
+
+**何时使用每个：**
+
+- **全局：** 跨所有项目的偏好（"我偏好简洁的解释"）
+- **项目：** 此产品特有的（"TaskFlow 使用 'Workspace' 而不是 'Project'"）
+
+这让你随时间构建 CLAUDE.md 文件，在工作中发现偏好并保存它们供将来会话使用。
+
+**停止：要求用户请求"为 TaskFlow 创建一个 CLAUDE.md"**
+
+**检查：** 等待学生请求 CLAUDE.md 创建
+
+---
+
+**当学生请求时，说：**
+
+"让我给你看看完整的 CLAUDE.md 是什么样子。
+
+**快速说明：** 本练习目录中的 CLAUDE.md 文件实际上就是我知道本模块教学脚本的方式！在真实项目中，我会在你 TaskFlow 项目根目录创建一个 CLAUDE.md。
+
+因为这是一个课程环境，没有实际的 TaskFlow 项目，让我创建一个 TASKFLOW_CLAUDE.md 文件来展示它将包含什么内容。"
+
+**行动：** 创建包含以下内容的 TASKFLOW_CLAUDE.md：
 
 ```markdown
-# TaskFlow - Project Memory
+# TaskFlow - 项目记忆
 
-## Product Context
+## 产品上下文
 
-**What is TaskFlow?**
-TaskFlow is a project management SaaS that combines the simplicity of Asana with the power of Jira, designed specifically for remote teams. Think: "Asana meets Jira for remote teams."
+**TaskFlow 是什么？**
+TaskFlow 是一个项目管理 SaaS，结合 Asana 的简洁和 Jira 的强大，专为远程团队设计。想想："远程团队的 Asana 遇上 Jira。"
 
-**Your Role:**
-Senior Product Manager responsible for activation & onboarding flows.
+**你的角色：**
+负责用户激活和引导流程的高级产品经理。
 
-**Company Stage:**
-- Series B startup
-- $20M raised
-- 50 employees
-- $2.5M ARR
-- 10,000 active users
+**公司阶段：**
+- B 轮初创公司
+- 已融资 $20M
+- 50 名员工
+- $2.5M ARR（年经常性收入）
+- 10,000 活跃用户
 
-## User Personas
+## 用户画像
 
-**Sarah - Enterprise Admin**
-- Role: IT Admin at 500-person company
-- Cares about: Security, SSO, audit logs, compliance
-- Pain points: Complex setup processes, unclear security features
-- Quote: "I need to know this is secure before I can approve it."
+**Sarah - 企业管理员**
+- 角色：500 人公司的 IT 管理员
+- 关注点：安全、SSO、审计日志、合规
+- 痛点：复杂设置流程、不清晰的安全功能
+- 引用："我需要确认这是安全的，才能批准它。"
 
-**Mike - IC Engineer**
-- Role: Individual contributor on 8-person engineering team
-- Cares about: Speed, keyboard shortcuts, GitHub integration
-- Pain points: Context switching, slow tools, too many clicks
-- Quote: "If it takes more than 3 clicks, I'm not doing it."
+**Mike - IC 工程师**
+- 角色：8 人工程团队的独立贡献者
+- 关注点：速度、键盘快捷键、GitHub 集成
+- 痛点：上下文切换、慢速工具、太多点击
+- 引用："如果超过 3 次点击，我就不做了。"
 
-**Alex - Team Lead**
-- Role: Engineering manager of 12-person team
-- Cares about: Team visibility, reporting, workload balance
-- Pain points: Can't see team capacity, hard to track progress
-- Quote: "I need to know who's overloaded before they burn out."
+**Alex - 团队负责人**
+- 角色：12 人团队的工程经理
+- 关注点：团队可见性、报告、工作量平衡
+- 痛点：无法看到团队容量、难以跟踪进度
+- 引用："我需要在他们倦怠前知道谁超负荷了。"
 
-## Writing Style
+## 写作风格
 
-**Tone:**
-- Clear and outcome-focused
-- Active voice (not passive)
-- Concise (2-sentence max paragraphs for most content)
-- Use "we" not "I" in documentation
-- Avoid jargon unless it's standard PM terminology
+**语气：**
+- 清晰且以结果为导向
+- 主动语态（不是被动）
+- 简洁（大多数内容最多 2 句段落）
+- 文档中使用"我们"而不是"我"
+- 避免行话，除非是标准 PM 术语
 
-**Formatting:**
-- Always use Oxford commas
-- Use bullet points for lists (not numbered unless sequence matters)
-- Bold key terms on first use
-- Include "Why this matters" sections in PRDs
+**格式：**
+- 始终使用牛津逗号（Oxford commas）
+- 列表使用项目符号（除非顺序重要才编号）
+- 关键术语首次使用时加粗
+- 在 PRD 中包含"为什么这很重要"部分
 
-## Product Terminology
+## 产品术语
 
-**Required Terms:**
-- "Workspace" (NOT "Project" - this is our main container concept)
-- "Task" (NOT "Todo" or "Issue")
-- "Epic" (NOT "Initiative" or "Theme")
-- "PM" = Product Manager (not Project Manager)
+**必需术语：**
+- "Workspace"（不是 "Project"——这是我们的主要容器概念）
+- "Task"（不是 "Todo" 或 "Issue"）
+- "Epic"（不是 "Initiative" 或 "Theme"）
+- "PM" = 产品经理（不是项目经理）
 
-## Team Reference
+## 团队参考
 
-**Leadership:**
-- Sarah Chen (CEO) - Former Atlassian PM
-- Mike Rodriguez (CTO) - Ex-Google engineer
-- Alex Kim (Head of Design) - Previously at Figma
-- You (Senior PM, Activation & Onboarding)
+**领导层：**
+- Sarah Chen（CEO）- 前 Atlassian PM
+- Mike Rodriguez（CTO）- 前 Google 工程师
+- Alex Kim（设计负责人）- 前 Figma
+- 你（高级 PM，用户激活和引导）
 
-**Tools We Use:**
-- Linear (for engineering task management)
-- Figma (for design work)
-- Notion (for documentation)
-- Slack (for team communication)
+**我们使用的工具：**
+- Linear（工程任务管理）
+- Figma（设计工作）
+- Notion（文档）
+- Slack（团队沟通）
 
-## Immutable Rules
+## 不可变规则
 
-**ALWAYS:**
-- Include acceptance criteria in user stories
-- Reference user research when writing PRDs
-- Consider accessibility in all feature specs
-- Use the correct terminology (Workspace not Project, etc.)
+**始终：**
+- 在用户故事中包含验收标准（Acceptance Criteria）
+- 写 PRD 时参考用户研究
+- 在所有功能规格中考虑无障碍性
+- 使用正确术语（Workspace 不是 Project 等）
 
-**NEVER:**
-- Write PRDs without user research backing
-- Skip acceptance criteria in user stories
-- Use passive voice in product documentation
-- Forget to consider mobile experience
+**从不：**
+- 没有用户研究支持就写 PRD
+- 在用户故事中跳过验收标准
+- 在产品文档中使用被动语态
+- 忘记考虑移动端体验
 ```
 
-**Say:**
+**说：**
 
-"I just created TASKFLOW_CLAUDE.md - take a look at it in your file viewer!
+"我刚创建了 TASKFLOW_CLAUDE.md——在文件查看器中看看它！
 
-This file contains everything Claude would need to know about TaskFlow:
-- Product context (what TaskFlow is, company stage, key metrics)
-- User personas (Sarah, Mike, Alex with their pain points)
-- Writing style (active voice, Oxford commas, concise paragraphs)
-- Product terminology (Workspace not Project, etc.)
-- Team reference (who's who)
-- Immutable rules (ALWAYS include acceptance criteria, etc.)
+这个文件包含 Claude 需要知道关于 TaskFlow 的所有内容：
+- 产品上下文（TaskFlow 是什么、公司阶段、关键指标）
+- 用户画像（Sarah、Mike、Alex 及他们的痛点）
+- 写作风格（主动语态、牛津逗号、简洁段落）
+- 产品术语（Workspace 不是 Project 等）
+- 团队参考（谁是谁）
+- 不可变规则（始终包含验收标准等）
 
-**In a real project, this would be named CLAUDE.md in your project root,** and I would automatically load it in every conversation.
+**在真实项目中，这会命名为项目根目录的 CLAUDE.md，** 我会在每次对话中自动加载它。
 
-For this demo, I'll manually follow these rules to show you how it works."
+在这个演示中，我会手动遵循这些规则来展示它是如何工作的。"
 
-**STOP: Ask user to open and read `TASKFLOW_CLAUDE.md`**
+**停止：要求用户打开并阅读 `TASKFLOW_CLAUDE.md`**
 
-**Check:** Wait for student to view the file
-
----
-
-**Say:**
-
-"Now let me demonstrate how CLAUDE.md affects my output."
-
-**STOP: Ask user to request "Write a user story for dark mode"**
-
-**Check:** Wait for student to request user story
+**检查：** 等待学生查看文件
 
 ---
 
-**When student requests user story, say:**
+**说：**
 
-"Perfect! Let me write a user story for dark mode, following all the rules in TASKFLOW_CLAUDE.md."
+"现在让我演示 CLAUDE.md 如何影响我的输出。"
 
-**Action:** Read TASKFLOW_CLAUDE.md, then write a user story following ALL its rules:
+**停止：要求用户请求"为深色模式写一个用户故事"**
+
+**检查：** 等待学生请求用户故事
+
+---
+
+**当学生请求用户故事时，说：**
+
+"完美！让我为深色模式写一个用户故事，遵循 TASKFLOW_CLAUDE.md 中的所有规则。"
+
+**行动：** 读取 TASKFLOW_CLAUDE.md，然后写一个遵循所有规则的用户故事：
 
 ```markdown
-## User Story: Dark Mode for Workspace Views
+## 用户故事：Workspace 视图的深色模式
 
-**As** Sarah (Enterprise Admin),
-**I want** to enable dark mode for all Workspace views,
-**So that** my team can work comfortably in low-light environments and reduce eye strain during long work sessions.
+**作为** Sarah（企业管理员），
+**我想要** 为所有 Workspace 视图启用深色模式，
+**以便** 我的团队可以在弱光环境中舒适工作，并在长时间工作期间减少眼睛疲劳。
 
-**Persona Context:**
-Sarah manages IT for a 500-person company with teams working across multiple time zones. Many engineers work evening hours and have requested dark mode to reduce eye strain.
+**画像上下文：**
+Sarah 管理 500 人公司的 IT，团队跨多个时区工作。许多工程师在晚间时段工作，并请求深色模式以减少眼睛疲劳。
 
-**Acceptance Criteria:**
+**验收标准：**
 
-1. **Dark Mode Toggle**
-   - User can toggle dark mode from Settings > Appearance
-   - Choice persists across sessions and devices
-   - Takes effect immediately without page reload
+1. **深色模式切换**
+   - 用户可以从设置 > 外观切换深色模式
+   - 选择跨会话和设备保持
+   - 立即生效，无需刷新页面
 
-2. **Workspace Coverage**
-   - Dark mode applies to all Workspace views (board, list, timeline)
-   - All Task cards use dark theme colors
-   - Epic headers maintain readability in dark mode
+2. **Workspace 覆盖范围**
+   - 深色模式适用于所有 Workspace 视图（看板、列表、时间线）
+   - 所有 Task 卡片使用深色主题颜色
+   - Epic 标题在深色模式中保持可读性
 
-3. **Accessibility**
-   - Color contrast meets WCAG AA standards in dark mode
-   - Focus indicators remain visible on dark backgrounds
-   - Screen readers announce theme changes
+3. **无障碍性**
+   - 深色模式中的颜色对比符合 WCAG AA 标准
+   - 焦点指示器在深色背景上保持可见
+   - 屏幕阅读器通知主题变化
 
-4. **Mobile Support**
-   - Dark mode works on iOS and Android apps
-   - Respects system dark mode preference by default
-   - Users can override system preference in app settings
+4. **移动端支持**
+   - 深色模式在 iOS 和 Android 应用上工作
+   - 默认遵循系统深色模式偏好
+   - 用户可以在应用设置中覆盖系统偏好
 
-**Why This Matters:**
-Enterprise admins like Sarah need to ensure their teams have comfortable working conditions. Dark mode reduces eye strain and supports global teams working across different time zones and lighting conditions.
+**为什么这很重要：**
+像 Sarah 这样的企业管理员需要确保团队有舒适的工作条件。深色模式减少眼睛疲劳，并支持跨不同时区和光线条件的全球团队工作。
 ```
 
-**Say:**
+**说：**
 
-"Notice what I did there - and you **never explicitly asked** for any of this:
+"注意我做了什么——而你**从未明确要求**任何这些：
 
-1. ✅ Used \"Workspace\" and \"Task\" and \"Epic\" (not Project/Todo/Initiative) - **Terminology rules**
-2. ✅ Wrote for Sarah, the Enterprise Admin persona - **Persona from CLAUDE.md**
-3. ✅ Included detailed acceptance criteria - **Immutable rule**
-4. ✅ Used Oxford commas throughout - **Writing style**
-5. ✅ Used active voice (\"User can toggle\" not \"Dark mode can be toggled\") - **Writing style**
-6. ✅ Considered accessibility (WCAG standards, screen readers) - **Immutable rule**
-7. ✅ Considered mobile experience - **Immutable rule**
-8. ✅ Included \"Why This Matters\" section - **Writing style**
+1. ✅ 使用了 "Workspace"、"Task" 和 "Epic"（不是 Project/Todo/Initiative）——**术语规则**
+2. ✅ 为 Sarah，企业管理员画像编写——**来自 CLAUDE.md 的画像**
+3. ✅ 包含了详细的验收标准——**不可变规则**
+4. ✅ 全程使用了牛津逗号——**写作风格**
+5. ✅ 使用了主动语态（"用户可以切换"而不是"深色模式可以被切换")——**写作风格**
+6. ✅ 考虑了无障碍性（WCAG 标准、屏幕阅读器）——**不可变规则**
+7. ✅ 考虑了移动端体验——**不可变规则**
+8. ✅ 包含了"为什么这很重要"部分——**写作风格**
 
-**This is what CLAUDE.md does.** I automatically followed all the TaskFlow product standards without you having to remind me.
+**这就是 CLAUDE.md 的作用。** 我自动遵循了所有 TaskFlow 产品标准，无需你提醒我。
 
-In a real project with an actual CLAUDE.md file, this happens automatically in every conversation."
+在有实际 CLAUDE.md 文件的真正项目中，这会在每次对话中自动发生。"
 
-**STOP: Ask "Does that make sense?"**
+**停止：问"这理解了吗？"**
 
-**Check:** Wait for student response. Answer questions if any, or proceed if they understand.
+**检查：** 等待学生响应。如有问题则回答，或在他们理解时继续。
 
 ---
 
-**Say:**
+**说：**
 
-"Let me quickly mention one more thing about CLAUDE.md files:
+"让我快速提及关于 CLAUDE.md 文件的另一件事：
 
-## CLAUDE.md Hierarchy
+## CLAUDE.md 层级
 
-You can have MULTIPLE CLAUDE.md files at different levels:
+你可以在不同层级有多个 CLAUDE.md 文件：
 
 ```
-~/.claude/CLAUDE.md              # Global (all your projects)
-project/CLAUDE.md                # Project-specific (TaskFlow)
-project/frontend/CLAUDE.md       # Directory-specific (like this script!)
-project/CLAUDE.local.md          # Personal (gitignored, not shared)
+~/.claude/CLAUDE.md              # 全局（所有你的项目）
+project/CLAUDE.md                # 项目特定（TaskFlow）
+project/frontend/CLAUDE.md       # 目录特定（像这个脚本！）
+project/CLAUDE.local.md          # 个人（gitignored，不共享）
 ```
 
-**Priority:** Directory > Project > Global
+**优先级：** 目录 > 项目 > 全局
 
-These layers **stack together** - all applicable CLAUDE.md files are loaded.
+这些层级**叠加在一起**——所有适用的 CLAUDE.md 文件都会加载。
 
-**When to use each:**
-- **Global:** Your personal preferences across ALL projects
-- **Project:** Product-specific context (like our TaskFlow example)
-- **Directory:** Folder-specific rules (e.g., frontend coding standards)
-- **Local:** Personal preferences you don't want to commit to git
+**何时使用每个：**
+- **全局：** 你跨所有项目的个人偏好
+- **项目：** 产品特定上下文（像我们的 TaskFlow 示例）
+- **目录：** 文件夹特定规则（例如，前端编码标准）
+- **本地：** 你不想提交到 git 的个人偏好
 
-**For more details** about CLAUDE.md best practices, file structure, and advanced usage, check out the reference doc at `.claude/project-memory-reference.md`."
+**更多细节**关于 CLAUDE.md 最佳实践、文件结构和高级用法，请查看参考文档 `.claude/project-memory-reference.md`。"
 
-**STOP: Any questions about CLAUDE.md?**
+**停止：对 CLAUDE.md 有任何问题吗？**
 
-**Check:** Wait for student response. Answer questions if any, or proceed if none.
-
----
-
-**Say:**
-
-"🎉 **You've completed Module 1.6!** 🎉
-
-CLAUDE.md is one of the most powerful features of Claude Code - permanent project memory that makes every conversation better.
-
-**What you now know:**
-- File operations (read, write, edit with @)
-- Obsidian visualization
-- Parallel agents for batch work
-- Custom sub-agents for specialized perspectives
-- CLAUDE.md for permanent project memory
-
-**What's next:** Module 1.7 covers the final navigation skills - the last module in Level 1: Foundation!
-
-You'll learn input modes, think keywords, and the --dangerously-skip-permissions flag. These complete your Claude Code navigation mastery.
-
-**Ready to continue?** `/start-1-7`
+**检查：** 等待学生响应。如有问题则回答，或没有问题时继续。
 
 ---
 
-## Important Notes for Claude (You)
+**说：**
 
-**Follow the outline precisely:**
-- This outline has STOP points - never skip them
-- Wait for student input at each STOP
-- Answer questions when students ask
+"🎉 **你已完成模块 1.6！** 🎉
 
-**The constitution metaphor:**
-- Use it consistently throughout the module
-- "CLAUDE.md is the constitution, prompts are legislation"
-- "CLAUDE.md ALWAYS wins"
-- This is the #1 concept students must remember
+CLAUDE.md 是 Claude Code 最强大的功能之一——永久项目记忆让每次对话都更好。
 
-**The # symbol:**
-- Explain that it prompts the user to choose Global vs Project memory
-- This is interactive - Claude asks where to save the rule
-- Emphasize this lets you build up CLAUDE.md over time
+**你现在知道的：**
+- 文件操作（使用 @ 读取、写入、编辑）
+- Obsidian 可视化
+- 批处理的并行代理
+- 专门化视角的自定义子代理
+- 永久项目记忆的 CLAUDE.md
 
-**The meta-explanation:**
-- Acknowledge that THIS CLAUDE.md is the teaching script
-- Explain that TASKFLOW_CLAUDE.md is the example (not a real CLAUDE.md)
-- Make it clear where CLAUDE.md would go in a real project (project root)
+**接下来：** 模块 1.7 涵盖最终导航技能——Level 1: Foundation 的最后一个模块！
 
-**Handle questions about CLAUDE.md:**
-- "Where exactly do I put it?" → Project root, same level as your folders
-- "Can I edit it later?" → Yes! It's just a markdown file
-- "What if I want to change a rule?" → Edit CLAUDE.md, changes apply to new sessions
-- "Do I need CLAUDE.md to use Claude Code?" → No, but it makes Claude way more useful
+你将学习输入模式、思考关键词和 --dangerously-skip-permissions 标志。这些完成你的 Claude Code 导航精通。
 
-**If student seems overwhelmed:**
-- Reassure them: "You don't need to use every feature! Start with the basics."
-- Simplify: "Just put your product description and writing style in CLAUDE.md to start"
-- Encourage: "You can always add more later"
-
-**Level 1 completion:**
-- This is a major milestone - celebrate it!
-- Recap all 6 modules briefly
-- Show them what they can do now
-- Get them excited for Level 2
+**准备好继续了吗？** `/start-1-7`
 
 ---
 
-## Success Criteria
+## Claude 的重要说明（你）
 
-Module 1.6 is successful if the student:
-- ✅ Understands the constitution vs legislation metaphor
-- ✅ Knows CLAUDE.md creates permanent project memory
-- ✅ Understands the # symbol prompts for Global vs Project choice
-- ✅ Has seen a complete CLAUDE.md example (TASKFLOW_CLAUDE.md)
-- ✅ Witnessed how CLAUDE.md affects output (via user story)
-- ✅ Feels excited about completing Level 1
-- ✅ Knows how to continue to Level 2
+**准确遵循大纲：**
+- 这个大纲有停止点——永远不要跳过
+- 在每个停止点等待学生输入
+- 学生提问时回答
 
-If they seem confused about the hierarchy, use more examples. The concept is simple but powerful - make sure they truly get it!
+**宪法比喻：**
+- 全程一致使用
+- "CLAUDE.md 是宪法，提示是立法"
+- "CLAUDE.md 总是胜出"
+- 这是学生必须记住的第一概念
+
+**# 符号：**
+- 解释它提示用户选择全局 vs 项目记忆
+- 这是互动的——Claude 问在哪里保存规则
+- 强调这让你随时间构建 CLAUDE.md
+
+**元解释：**
+- 承认这个 CLAUDE.md 就是教学脚本
+- 解释 TASKFLOW_CLAUDE.md 是示例（不是真实 CLAUDE.md）
+- 明确 CLAUDE.md 在真实项目中在哪里（项目根目录）
+
+**处理关于 CLAUDE.md 的问题：**
+- "到底放在哪里？" → 项目根目录，与你的文件夹同级
+- "我可以稍后编辑吗？" → 可以！它只是一个 markdown 文件
+- "如果我想要改变规则？" → 编辑 CLAUDE.md，更改应用于新会话
+- "我需要 CLAUDE.md 才能使用 Claude Code 吗？" → 不需要，但它让 Claude 更有用
+
+**如果学生似乎不知所措：**
+- 安抚他们："你不需要使用每个功能！从基础开始。"
+- 简化："只需把产品描述和写作风格放在 CLAUDE.md 开始"
+- 鼓励："你总是可以稍后添加更多"
+
+**Level 1 完成：**
+- 这是一个主要里程碑——庆祝它！
+- 简要回顾所有 6 个模块
+- 展示他们现在能做什么
+- 让他们为 Level 2 兴奋
 
 ---
 
-**Remember: This is the capstone of Level 1. Make it memorable! Students should feel proud, capable, and excited for Level 2. They've gone from zero knowledge to having real Claude Code skills. Celebrate that! 🎉**
+## 成功标准
+
+如果学生满足以下条件，模块 1.6 是成功的：
+- ✅ 理解宪法 vs 立法比喻
+- ✅ 知道 CLAUDE.md 创建永久项目记忆
+- ✅ 理解 # 符号提示全局 vs 项目选择
+- ✅ 看到了完整 CLAUDE.md 示例（TASKFLOW_CLAUDE.md）
+- ✅ 见证了 CLAUDE.md 如何影响输出（通过用户故事）
+- ✅ 为完成 Level 1 感到兴奋
+- ✅ 知道如何继续到 Level 2
+
+如果他们对层级似乎困惑，使用更多示例。概念简单但强大——确保他们真正理解！
+
+---
+
+**记住：这是 Level 1 的压轴。让它难忘！学生应该感到骄傲、有能力，并为 Level 2 兴奋。他们从零知识变成了真正的 Claude Code 技能。庆祝这一点！🎉**

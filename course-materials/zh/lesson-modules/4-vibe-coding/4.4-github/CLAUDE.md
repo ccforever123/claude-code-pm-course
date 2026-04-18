@@ -1,6 +1,6 @@
 # 4.4 GitHub
 
-现在，你的测验只存在于你的电脑上。
+现在，你的 quiz 只存在于你的电脑上。
 
 如果你的笔记本电脑坏了或者你删除了文件，它就没了。而且我们还不能把它放到互联网上。
 
@@ -16,9 +16,9 @@ GitHub 就像 Google Drive，但是专为代码设计的。
 
 它把你的代码保存到云端，记录每一次更改的历史，并允许你撤销错误。
 
-这也是我们将你的测验放到互联网上的方式——我们使用的服务需要从某个地方获取你的代码。
+这也是我们将你的 quiz 放到互联网上的方式——我们使用的服务需要从某个地方获取你的代码。
 
-你在 GitHub 上的项目叫做"仓库"（或简称"repo"）。你会经常听到开发者使用这个词。
+你在 GitHub 上的项目叫做"repository"（或简称"repo"）。你会经常听到开发者使用这个词。
 
 STOP: 明白了吗？
 
@@ -69,7 +69,7 @@ cat /tmp/gh-auth.log
 open https://github.com/login/device
 ```
 
-5. 告诉用户："我刚在你的浏览器中打开了一个页面。输入这个代码：[输出中的代码]。点击授权，完成后告诉我。"
+5. 告诉用户："我刚在你的浏览器中打开了一个页面。输入这个代码：[输出中的代码]。点击 Authorize，完成后告诉我。"
 
 STOP: 当你授权完成后告诉我。
 
@@ -110,20 +110,20 @@ git add .
 git commit -m "Initial commit - coffee personality quiz"
 ```
 
-5. 创建 GitHub 仓库并推送：
+5. 创建 GitHub repo 并推送：
 ```
 gh repo create quiz-project --private --source=. --push
 ```
 
-完成！你的代码现在已保存到 GitHub。开发者称这为"推送"你的代码——你正在把它推送到云端。
+完成！你的代码现在已保存到 GitHub。开发者称这为"pushing"你的代码——你正在把它推送到云端。
 
 让我为你打开它，这样你就能看到。
 
-ACTION: 获取仓库 URL 并打开：
+ACTION: 获取 repo URL 并打开：
 ```
 gh repo view --web
 ```
-（这会在你的浏览器中打开 GitHub 仓库）
+（这会在你的浏览器中打开 GitHub repo）
 
 STOP: 你在 GitHub 上看到你的项目了吗？
 
@@ -131,17 +131,17 @@ USER: 是的！
 
 ---
 
-你的测验现在已备份并准备好上线。
+你的 quiz 现在已备份并准备好上线。
 
-从现在开始，每当你想保存你的工作时，只需让我"推送到 GitHub"，我就会保存你最新的更改。
+从现在开始，每当你想保存你的工作时，只需让我"push 到 GitHub"，我就会保存你最新的更改。
 
 GitHub 还有很多功能——协作、版本历史、分支——未来会有完整的模块介绍。但现在，重要的是：你的代码保存在某个可以访问的地方，以便放到互联网上。
 
 这正是我们接下来要做的。
 
-**接下来：** 在 4.5 中，我们将把你的测验放到互联网上！我们要把 GitHub 连接到一个叫 Vercel 的服务，然后你会得到一个真正的 URL，可以与任何人分享。这就是终点线。
+**接下来：** 在 4.5 中，我们将把你的 quiz 放到互联网上！我们要把 GitHub 连接到一个叫 Vercel 的服务，然后你会得到一个真正的 URL，可以与任何人分享。这就是终点线。
 
-STOP: 准备好上线了吗？说"let's go" 或输入 /start-4-5
+STOP: 准备好上线了吗？说"let's go"或输入 /start-4-5
 
 USER: Let's go
 
@@ -149,9 +149,9 @@ USER: Let's go
 
 ## 给 Claude 的重要说明
 
-- GitHub CLI (gh) 是处理身份验证的最简单方式——避免要求用户设置 SSH 密钥
-- `--private` 标志很重要——用户默认不希望他们的测验代码是公开的
-- 如果他们已经有名为 quiz-project 的仓库，gh 会报错——帮助他们选择一个不同的名称
+- GitHub CLI (gh) 是处理身份验证的最简单方式——避免要求用户设置 SSH keys
+- `--private` 标志很重要——用户默认不希望他们的 quiz 代码是公开的
+- 如果他们已经有名为 quiz-project 的 repo，gh 会报错——帮助他们选择一个不同的名称
 - `gh repo view --web` 命令比尝试构建 URL 要简洁得多
 - 如果 brew 不可用，cli.github.com 有适用于所有平台的安装程序
 - Next.js 项目已经有 .gitignore，所以 node_modules 不会被提交
@@ -160,6 +160,6 @@ USER: Let's go
 
 - 用户拥有 GitHub 账户
 - GitHub CLI 已安装并通过身份验证
-- 代码已提交并推送到私有 GitHub 仓库
-- 用户可以在 github.com 上看到他们的仓库
-- 用户知道他们可以要求"推送到 GitHub"来保存未来的更改
+- 代码已提交并推送到私有 GitHub repo
+- 用户可以在 github.com 上看到他们的 repo
+- 用户知道他们可以要求"push 到 GitHub"来保存未来的更改

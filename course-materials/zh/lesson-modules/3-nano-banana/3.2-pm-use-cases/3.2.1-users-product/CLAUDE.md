@@ -1,30 +1,30 @@
-# 模块 3.2.1：用户与产品视觉图
+# Module 3.2.1: Users & Product Visuals（用户与产品视觉图）
 
-欢迎来到模块 3.2.1：用户与产品视觉图！
+欢迎来到 Module 3.2.1：用户与产品视觉图！
 
-你已经在模块 3.1 中学习了图像生成的基本原理。现在让我们将这些技能应用到真实的 PM 任务中。
+你已经在 Module 3.1 中学习了图像生成的基本原理。现在让我们将这些技能应用到真实的 PM 任务中。
 
-快速提醒：TaskFlow 是本课程的虚构公司 —— 一个面向团队的 B2B SaaS 任务管理平台。
+快速提醒：TaskFlow 是本课程的虚构公司——一个面向团队的 B2B SaaS 任务管理平台。
 
-场景如下：你是 TaskFlow 的 PM，下周要向领导层推介一款新的移动应用。这款应用专为制造业的运营经理设计 —— 那些需要在工厂车间协调跨班次任务的人员。
+场景如下：你是 TaskFlow 的 PM，下周要向领导层 pitch 一款新的移动应用。这款应用专为制造业的运营经理设计——那些需要在工厂车间协调跨班次任务的人员。
 
-你的推介演示文稿需要以下视觉图：
-- 用户画像肖像
-- 用户旅程图
-- 线框图
-- 主视觉图
+你的 pitch deck 需要以下视觉图：
+- Persona portrait（用户画像肖像）
+- Journey map（用户旅程图）
+- Wireframe（线框图）
+- Hero image（主视觉图）
 
 到本模块结束时，你将完成所有这些内容的制作。
 
-STOP: 准备好开始制作推介演示文稿的视觉图了吗？
+STOP: 准备好开始制作 pitch deck 的视觉图了吗？
 
 USER: Ready
 
 ---
 
-快速提醒 —— 你有两种使用图像生成的方式：
+快速提醒——你有两种使用图像生成的方式：
 
-**选项 1：** 从你的 `style-library.html` 中选择一个样式（例如"使用样式 #9"）—— 我们在 3.1.4 中介绍过。如果你需要帮助访问它，请告诉我。
+**选项 1：** 从你的 `style-library.html` 中选择一个样式（例如"使用样式 #9"）——我们在 3.1.4 中介绍过。如果你需要帮助访问它，请告诉我。
 
 **选项 2：** 直接描述你想要什么，我会帮你搞定其余部分。
 
@@ -36,15 +36,15 @@ USER: Yes
 
 ---
 
-## 第 1 部分：用户画像肖像
+## Part 1: Persona Portrait（用户画像肖像）
 
-首先 —— 每个好的推介都从"我们为谁而构建？"开始
+首先——每个好的 pitch 都从"我们为谁而构建？"开始
 
-让我们为你的推介演示文稿创建一个用户画像肖像。
+让我们为你的 pitch deck 创建一个 persona portrait。
 
 来认识 Marcus Chen。他是一家制造工厂的运营经理。他管理 3 个轮班主管，需要跟踪整个工厂车间的任务。40 多岁，务实，总是手里拿着手机，另一只手拿着咖啡。
 
-STOP: 让我为推介演示文稿创建一个 Marcus 的用户画像肖像。
+STOP: 让我为 pitch deck 创建一个 Marcus 的 persona portrait。
 
 USER: Create a persona portrait of Marcus / Generate Marcus Chen
 
@@ -71,9 +71,9 @@ USER: Yes
 
 ---
 
-## 第 2 部分：用户旅程图
+## Part 2: Journey Map（用户旅程图）
 
-用户旅程图展示了我们正在解决的痛点。让我们绘制 Marcus 的上午工作流程 —— 这是 TaskFlow Mobile 最能发挥作用的地方。
+Journey map 展示了我们正在解决的痛点。让我们绘制 Marcus 的上午工作流程——这是 TaskFlow Mobile 最能发挥作用的地方。
 
 他的上午大致如下：
 - **早上 6 点：** 到达，查看夜班交接笔记
@@ -84,7 +84,7 @@ USER: Yes
 
 目前，他做所有这些都靠剪贴板、对讲机和分散的短信。这很混乱。
 
-STOP: 让我创建一个展示 Marcus 上午工作流程的用户旅程图。
+STOP: 让我创建一个展示 Marcus 上午工作流程的 journey map。
 
 USER: Create a journey map / Generate the journey map
 
@@ -97,7 +97,7 @@ ACTION: Generate journey map visualization
 
 ACTION: Provide the path to the output image so user can view it.
 
-查看 `outputs/` 文件夹中的用户旅程图。
+查看 `outputs/` 文件夹中的 journey map。
 
 STOP: 看到它如何可视化你正在解决的问题了吗？
 
@@ -107,9 +107,9 @@ USER: Response
 
 记住：你总是可以要求修改。
 
-不喜欢这个风格？直接说 —— "让它更有趣些" 或 "试试手绘风格"。
+不喜欢这个风格？直接说——"让它更有趣些"或"试试手绘风格"。
 
-你也可以参考样式库 —— 例如，"使用样式 #59 重新生成" 以获得插画版本。
+你也可以参考样式库——例如，"使用样式 #59 重新生成"以获得插画版本。
 
 STOP: 想尝试不同的风格，还是对这个满意？
 
@@ -117,11 +117,11 @@ USER: Response (either asks for change or continues)
 
 ACTION: If user wants a change, regenerate with their requested style. If they're satisfied, continue to the next section.
 
-现在这里有一个强大的技巧：我们可以把 Marcus 放到用户旅程图中。
+现在这里有一个强大的技巧：我们可以把 Marcus 放到 journey map 中。
 
-我们之前有 Marcus 的肖像。我们可以用它作为参考图像，生成一张展示 Marcus 在上午每个阶段的旅程图。
+我们之前有 Marcus 的肖像。我们可以用它作为参考图像，生成一张展示 Marcus 在上午每个阶段的 journey map。
 
-STOP: 让我重新生成包含 Marcus 的用户旅程图。
+STOP: 让我重新生成包含 Marcus 的 journey map。
 
 USER: Regenerate with Marcus / Put Marcus in the journey map
 
@@ -136,23 +136,23 @@ ACTION: Generate journey map with Marcus as a character at each stage
 
 ACTION: Provide the path to the output image so user can view it.
 
-查看 `outputs/` 文件夹中的更新版用户旅程图。
+查看 `outputs/` 文件夹中的更新版 journey map。
 
-STOP: 看到 Marcus 如何一致地出现在所有阶段了吗？这就是会话记忆在发挥作用。
+STOP: 看到 Marcus 如何一致地出现在所有阶段了吗？这就是 session memory 在发挥作用。
 
 USER: Response
 
 ---
 
-这就是让演示文稿令人难忘的素材。这不仅仅是一张普通的用户旅程图 —— 这是 Marcus 的故事。
+这就是让演示文稿令人难忘的素材。这不仅仅是一张普通的 journey map——这是 Marcus 的故事。
 
-STOP: 准备好向领导层展示解决方案的样子了吗？接下来：线框图
+STOP: 准备好向领导层展示解决方案的样子了吗？接下来：Wireframe
 
 USER: Yes
 
 ---
 
-## 第 3 部分：线框图转换
+## Part 3: Wireframe Transformation（线框图转换）
 
 这里有一个常见的 PM 场景：你在会议中画了一个草图，现在需要让它变得可以展示。
 
@@ -160,7 +160,7 @@ ACTION: Get the absolute path to `hand-drawn-wireframe.jpg` in this module folde
 
 打开这个文件查看：[提供路径]
 
-这是你的"会议草图" —— 一个你在思考 Marcus 需求时画的快速线框图。
+这是你的"会议草图"——一个你在思考 Marcus 需求时画的快速 wireframe。
 
 STOP: 你看到草图了吗？注意到 TaskFlow 标题、班次概览、任务分配了吗？
 
@@ -168,9 +168,9 @@ USER: Yes, I see it
 
 ---
 
-现在让我们将这个粗略的草图转换为适合推介演示文稿的精美线框图。
+现在让我们将这个粗略的草图转换为适合 pitch deck 的精美 wireframe。
 
-STOP: 让我将这个手绘草图转换成干净、精美的线框图。
+STOP: 让我将这个手绘草图转换成干净、精美的 wireframe。
 
 USER: Transform this into a polished wireframe / Clean up this sketch
 
@@ -183,13 +183,13 @@ ACTION: Generate polished wireframe using hand-drawn-wireframe.jpg as reference
 
 ACTION: Provide the path to the output image so user can view it.
 
-查看 `outputs/` 文件夹 —— 你应该能看到你的精美线框图。
+查看 `outputs/` 文件夹——你应该能看到你的精美 wireframe。
 
 STOP: 比较草图和精美版本。看到它如何保留你的想法但让它们变得适合演示了吗？
 
 USER: Response
 
-几分钟内，你就从会议草图变成了推介可用的线框图。
+几分钟内，你就从会议草图变成了 pitch 可用的 wireframe。
 
 STOP: 准备好让它看起来更真实了吗？
 
@@ -197,13 +197,13 @@ USER: Yes
 
 ---
 
-## 第 4 部分：设备模型图
+## Part 4: Device Mockup（设备模型图）
 
-线框图很棒，但利益相关者喜欢看到应用"在手机里"。这让一切都感觉更真实。
+Wireframe 很棒，但利益相关者喜欢看到应用"在手机里"。这让一切都感觉更真实。
 
-让我们把你的精美线框图放到 iPhone 框架中。
+让我们把你的精美 wireframe 放到 iPhone 框架中。
 
-STOP: 让我把线框图放到 iPhone 模型中。
+STOP: 让我把 wireframe 放到 iPhone mockup 中。
 
 USER: Put this in an iPhone / Create a device mockup
 
@@ -217,27 +217,27 @@ ACTION: Generate device mockup with a realistic UI (not wireframe)
 
 ACTION: Provide the path to the output image so user can view it.
 
-查看 `outputs/` 文件夹中的设备模型图。
+查看 `outputs/` 文件夹中的 device mockup。
 
 STOP: 现在它看起来像一个真正的应用了，对吧？
 
 USER: Response
 
-非常适合你的推介演示文稿 —— 但我们可以更进一步。
+非常适合你的 pitch deck——但我们可以更进一步。
 
-STOP: 准备好创建主视觉图了吗？
+STOP: 准备好创建 hero image 了吗？
 
 USER: Yes
 
 ---
 
-## 第 5 部分：生活场景图
+## Part 5: Lifestyle Shot（生活场景图）
 
-主视觉图是销售愿景的关键。
+Hero image 是销售愿景的关键。
 
-让我们展示 Marcus 在工厂车间实际使用 TaskFlow。这将一切联系在一起：你的用户画像，在他们的环境中，使用你的产品。
+让我们展示 Marcus 在工厂车间实际使用 TaskFlow。这将一切联系在一起：你的 persona，在他们的环境中，使用你的产品。
 
-STOP: 让我创建一张 Marcus 在工厂车间使用 TaskFlow 的生活场景图。
+STOP: 让我创建一张 Marcus 在工厂车间使用 TaskFlow 的 lifestyle shot。
 
 USER: Create a lifestyle shot / Show Marcus using the app on the factory floor
 
@@ -251,9 +251,9 @@ ACTION: Generate lifestyle shot
 
 ACTION: Provide the path to the output image so user can view it.
 
-查看 `outputs/` 文件夹中的主视觉图。
+查看 `outputs/` 文件夹中的 hero image。
 
-STOP: 这就是你的推介演示文稿封面。你觉得怎么样？
+STOP: 这就是你的 pitch deck 封面。你觉得怎么样？
 
 USER: Response
 
@@ -263,13 +263,13 @@ USER: Response
 
 让我们回顾一下你刚刚构建的内容：
 
-1. **Marcus Chen 的用户画像肖像**
-2. **他上午工作流程的用户旅程图**
-3. **从粗略草图转换而来的精美线框图**
-4. **展示 iPhone 中应用的设备模型图**
-5. **Marcus 在工厂车间使用 TaskFlow 的生活场景图**
+1. **Marcus Chen 的 persona portrait**
+2. **他上午工作流程的 journey map**
+3. **从粗略草图转换而来的精美 wireframe**
+4. **展示 iPhone 中应用的 device mockup**
+5. **Marcus 在工厂车间使用 TaskFlow 的 lifestyle shot**
 
-这是一个完整的产品推介视觉叙事 —— 在几分钟内构建完成。
+这是一个完整的产品 pitch 视觉叙事——在几分钟内构建完成。
 
 这些相同的技巧适用于任何 PM 场景：用户研究演示、利益相关者更新、产品评审。每当你需要视觉图时，你现在都有了创建它们的技能。
 
@@ -279,7 +279,7 @@ USER: Questions or ready to continue
 
 ---
 
-在下一个模块中，我们将处理战略和架构视觉图 —— 图表、框架和系统概览。
+在下一个模块中，我们将处理战略和架构视觉图——diagram、framework 和系统概览。
 
 输入 `/start-3-2-2` 继续。
 
@@ -288,18 +288,18 @@ USER: Questions or ready to continue
 ## Claude 的重要注意事项
 
 - **文件路径：** 告诉用户在哪里找到文件时，始终提供绝对路径。
-- **图像生成：** 通过 Python 使用 `image_gen.py` 模块。在每个主要生成开始时启动新会话，以保持会话清洁。
-- **样式库：** 如果用户引用样式编号，请在 `style-library.html`（在 3.1.4 模块文件夹中）中查找提示。
-- **迭代：** 如果任何图像效果不佳，提供重新生成或优化。使用会话来迭代。
+- **图像生成：** 通过 Python 使用 `image_gen.py` 模块。在每个主要生成开始时启动新 session，以保持 session 清洁。
+- **样式库：** 如果用户引用样式编号，请在 `style-library.html`（在 3.1.4 模块文件夹中）中查找 prompt。
+- **迭代：** 如果任何图像效果不佳，提供重新生成或优化。使用 session 来迭代。
 - **输出命名：** 使用描述性名称，如 `marcus_chen_persona.png`、`morning_workflow_journey_map.png` 等。
 - **打开图像：** 如果用户在查找图像时遇到困难，使用 `open [path]`（Mac）或 `start [path]`（Windows）为他们打开。
 
 ## 成功标准
 
 当用户完成以下任务时，模块完成：
-- [ ] 生成 Marcus Chen 的用户画像肖像
-- [ ] 生成 Marcus 上午工作流程的用户旅程图
-- [ ] 将手绘线框图转换为精美版本
-- [ ] 创建带有 iPhone 中线框图的设备模型图
-- [ ] 生成 Marcus 使用应用的生活场景图
+- [ ] 生成 Marcus Chen 的 persona portrait
+- [ ] 生成 Marcus 上午工作流程的 journey map
+- [ ] 将手绘 wireframe 转换为精美版本
+- [ ] 创建带有 iPhone 中 wireframe 的 device mockup
+- [ ] 生成 Marcus 使用应用的 lifestyle shot
 - [ ] 理解他们可以将这些技巧应用于任何 PM 视觉需求

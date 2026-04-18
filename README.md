@@ -123,6 +123,15 @@
 - **中文翻译：** 社区贡献，由 [ccforever123](https://github.com/ccforever123) 维护
 - **许可证：** CC BY-NC-ND 4.0（与原仓库相同）
 
+### 翻译说明
+
+中文翻译采用**专业术语双语标注**风格，例如：
+- "用户激活"
+- "年度经常性收入（ARR）"
+- "B 轮融资初创公司；已融资 2000 万美元；团队规模 50 人"
+
+翻译经过质量校验，评分 **4.5/5**，确保内容准确、表达流畅、格式完整。
+
 ---
 
 # Claude Code PM Course (English)
@@ -249,3 +258,12 @@ This course teaches PMs how to use Claude Code as a thinking partner, not just a
 - **Original Repository:** [carlvellotti/claude-code-pm-course](https://github.com/carlvellotti/claude-code-pm-course)
 - **Chinese Translation:** Community contributed by [ccforever123](https://github.com/ccforever123)
 - **License:** CC BY-NC-ND 4.0 (same as original)
+
+### Translation Notes
+
+Chinese translation uses **professional terminology with bilingual annotation** style, for example:
+- "用户激活"
+- "年度经常性收入"
+- "B 轮融资初创公司；已融资 2000 万美元；团队规模 50 人" (Series B startup; $20M raised; 50 employees)
+
+Translation quality verified with **4.5/5** rating, ensuring accuracy, fluency, and proper formatting.

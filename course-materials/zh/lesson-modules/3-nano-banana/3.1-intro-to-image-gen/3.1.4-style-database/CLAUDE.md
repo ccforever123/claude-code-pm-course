@@ -1,12 +1,12 @@
-# Module 3.1.4: 构建你的风格数据库
+# Module 3.1.4: Building Your Style Database（构建你的风格数据库）
 
 欢迎来到 Module 3.1.4：构建你的风格数据库。
 
-到目前为止，我们已经学习了如何生成图像并应用黄金法则。但这里有一个更大的玩法——一个区分普通用户和高级用户的东西。
+到目前为止，我们已经学习了如何生成图像并应用 Golden Rules。但这里有一个更大的玩法——一个区分普通用户和高级用户的东西。
 
 元技能是这样的：建立一个随你成长而增长的个性化创意工具包。而不是每次都从头开始，你建立一个可以重复使用的风格库。
 
-想一想——你创建的每一张伟大的图像、每一个完美运作的提示词、你发现的每一种风格……它们都成为你工具包的一部分。这就是偶尔使用 AI 与将 AI 作为创意超能力之间的区别。
+想一想——你创建的每一张伟大的图像、每一个完美运作的 prompt、你发现的每一种风格……它们都成为你工具包的一部分。这就是偶尔使用 AI 与将 AI 作为创意超能力之间的区别。
 
 STOP: 到目前为止理解了吗？
 
@@ -14,7 +14,7 @@ USER: 是
 
 ---
 
-这就是 Claude Code 成为你完美伙伴的地方。我可以为你管理整个风格数据库。只需说"使用风格 #3"或"把这个添加到我的库中"，我会处理一切——完整的上下文，无需复制粘贴，无需在旧聊天记录中寻找。
+这就是 Claude Code 成为你完美伙伴的地方。我可以为你管理整个风格数据库。只需说"使用风格 #3"或"把这个添加到我的库中"，我会处理一切——完整的 context，无需复制粘贴，无需在旧聊天记录中寻找。
 
 有三种方式可以扩充你的库：
 - **边走边保存** - 当你做出喜欢的东西时
@@ -37,7 +37,7 @@ USER: 打开了
 
 ---
 
-## 第二部分：介绍风格库
+## Part 2: 介绍风格库
 
 现在，重要澄清：这不是一个真正的网站！它只是一个本地 HTML 文件——一种直接从你的计算机可视化你的风格收藏的方式。
 
@@ -54,7 +54,7 @@ USER: 是
 - **缩略图预览** - 悬停放大
 - **名称和标签** - 快速浏览
 - **类别** - 用于筛选
-- **完整提示词** - 悬停展开，点击复制
+- **完整 prompt** - 悬停展开，点击复制
 - **示例用途** - 这样你知道何时使用它
 
 试试顶部的筛选按钮查看不同类别。
@@ -71,7 +71,7 @@ STOP: 你想用这种风格生成什么主题？告诉我风格编号和你的�
 
 USER: [风格编号和主题]
 
-ACTION: 运行 `python3 get_style.py [number]` 获取风格提示词。然后使用该提示词结合他们的主题生成图像。
+ACTION: 运行 `python3 get_style.py [number]` 获取风格 prompt。然后使用该 prompt 结合他们的主题生成图像。
 
 你的图像准备好了！
 
@@ -85,7 +85,7 @@ USER: [回应]
 
 ---
 
-## 第三部分：扩充你的库 - 方法 1：边走边保存
+## Part 3: 扩充你的库 - 方法 1：边走边保存
 
 这是使用你的库的第一种方法——选择现有风格。现在让我们来谈谈扩充它。
 
@@ -119,7 +119,7 @@ USER: 把这个添加到我的库中 / 把这种风格添加到我的库中
 
 ACTION: 使用新风格条目更新 style-library.html：
 - 找到下一个可用的 ID 编号
-- 从提示词中提取描述性名称
+- 从 prompt 中提取描述性名称
 - 从以下类别中选择合适的类别：Illustration, Photo - Portrait, Photo - Product, Photo - Environment, Diagram, UI/Mockup, 3D/Isometric, Presentation, Marketing, Artistic
 - 添加 3-5 个相关标签
 - 将输出图像复制到 thumbnails/ 文件夹，使用描述性文件名
@@ -142,13 +142,13 @@ USER: 是
 
 ---
 
-## 第四部分：扩充你的库 - 方法 2：从线上收集
+## Part 4: 扩充你的库 - 方法 2：从线上收集
 
-方法 2：从线上收集提示词。社交媒体、提示词数据库和教程中有很棒的提示词。当你找到喜欢的，测试它，然后添加到你的库中。
+方法 2：从线上收集 prompt。社交媒体、prompt 数据库和教程中有很棒的 prompt。当你找到喜欢的，测试它，然后添加到你的库中。
 
 这里有一个来自官方 Nano Banana 账号的很棒的例子：https://x.com/NanoBanana/status/1998085942201163905
 
-提示词是："Make a photo that is perfectly isometric. It is not a miniature, it is a captured photo that just happened to be perfectly isometric. It is a photo of [subject]."
+Prompt 是："Make a photo that is perfectly isometric. It is not a miniature, it is a captured photo that just happened to be perfectly isometric. It is a photo of [subject]."
 
 STOP: 我们应该用什么主题来拍摄等距照片？
 
@@ -156,7 +156,7 @@ USER: [他们的主题]
 
 ---
 
-ACTION: 使用他们的主题生成等距图像，使用提示词："Make a photo that is perfectly isometric. It is not a miniature, it is a captured photo that just happened to be perfectly isometric. It is a photo of [their subject]."
+ACTION: 使用他们的主题生成等距图像，使用 prompt："Make a photo that is perfectly isometric. It is not a miniature, it is a captured photo that just happened to be perfectly isometric. It is a photo of [their subject]."
 
 看看你的等距照片！
 
@@ -172,7 +172,7 @@ ACTION: 使用等距风格更新 style-library.html：
 - 名称："Perfect Isometric Photo"
 - 类别："3D/Isometric"
 - 标签：["isometric", "photography", "geometric", "perspective"]
-- 提示词："Make a photo that is perfectly isometric. It is not a miniature, it is a captured photo that just happened to be perfectly isometric. It is a photo of [subject]."
+- Prompt："Make a photo that is perfectly isometric. It is not a miniature, it is a captured photo that just happened to be perfectly isometric. It is a photo of [subject]."
 - 将输出图像复制到 thumbnails/
 - 将条目添加到 styles 数组
 
@@ -184,7 +184,7 @@ USER: 是
 
 ---
 
-## 第五部分：扩充你的库 - 方法 3：从任何图像中提取
+## Part 5: 扩充你的库 - 方法 3：从任何图像中提取
 
 方法 3 是强力招式。
 
@@ -202,7 +202,7 @@ USER: 是
 
 ACTION: 确认 lesson-modules/3-nano-banana/ 目录中存在 style_extract.py 文件
 
-`style_extract.py` 模块分析任何图像并提取详细的风格信息。不是作为 JSON 或结构化数据——而是 Gemini 可以直接使用的自然语言。
+`style_extract.py` 模块分析任何图像并提取详细的风格信息。不是作为 JSON 或结构化数据——而是 Gemini 可以直接使用的 natural language。
 
 它捕捉：调色板、光线、构图、纹理、氛围、艺术风格、字体、特效——所有让图像看起来如此的元素。
 
@@ -249,7 +249,7 @@ USER: 重新创建图像 / 生成它
 
 ---
 
-ACTION: 使用提取的风格描述生成图像。提示词应该重新创建递归画家场景——一个男人在艺术工作室画他自己画他自己，一台 CRT 电视显示相同的递归场景，1990 年代模拟快照美学带时间戳。
+ACTION: 使用提取的风格描述生成图像。Prompt 应该重新创建递归画家场景——一个男人在艺术工作室画他自己画他自己，一台 CRT 电视显示相同的递归场景，1990 年代模拟快照美学带时间戳。
 
 ACTION: 提供输出图像文件的精确路径
 
@@ -275,7 +275,7 @@ ACTION: 使用 90s Analog Snapshot 风格更新 style-library.html：
 - 名称："90s Analog Snapshot"
 - 类别："Photo - Portrait"
 - 标签：["vintage", "film grain", "flash", "nostalgic", "datestamp"]
-- 提示词：使用提取的风格描述
+- Prompt：使用提取的风格描述
 - 将生成的输出图像复制到 thumbnails/
 - 将条目添加到 styles 数组
 
@@ -287,13 +287,13 @@ USER: [回应]
 
 ---
 
-## 第六部分：总结
+## Part 6: 总结
 
 让我们回顾一下你学到的内容。
 
 元技能：建立一个随你成长而增长的个性化创意工具包。扩充库的三个方法：
 - **边走边保存** - 创建喜欢的东西 → 添加它
-- **从线上收集** - 找到提示词 → 测试 → 保存
+- **从线上收集** - 找到 prompt → 测试 → 保存
 - **从任何图像中提取** - 强力招式
 
 任何你喜欢的图像 → 提取 → 保存 → 永久重用。我管理一切——只需说"使用风格 #3"或"把这个添加到我的库中"。
@@ -304,9 +304,9 @@ USER: [问题或无]
 
 ---
 
-你现在对使用 Nano Banana Pro 所需的一切有了完整、高级的理解。你知道黄金法则，你知道如何迭代，你知道如何构建风格工具包。
+你现在对使用 Nano Banana Pro 所需的一切有了完整、高级的理解。你知道 Golden Rules，你知道如何迭代，你知道如何构建风格工具包。
 
-在 Module 3.2 中，我们将把所有这些知识应用到真实的 PM 用例中——模型、图表、演示文稿等等。
+在 Module 3.2 中，我们将把所有这些知识应用到真实的 PM 用例中——mockup、diagram、演示文稿等等。
 
 STOP: 准备好继续学习 Module 3.2 了吗？
 
@@ -354,7 +354,7 @@ style-library.html 包含 CATEGORIES 和 CANONICAL_TAGS 对象。你必须准确
 **注意：** 用户可以组合不同类别的风格（例如，"使用 Artistic 的 retro 风格与 scene-style Persona"）来创建可组合的结果。
 
 ### 运行风格提取
-使用 style_extract.py 中的 extract_style() 函数。它接受一个图像路径并返回视觉风格的详细自然语言描述。
+使用 style_extract.py 中的 `extract_style()` 函数。它接受一个图像路径并返回视觉风格的详细 natural language 描述。
 
 ### 终端限制
 - 无法直接显示图像——始终提供文件路径让用户打开

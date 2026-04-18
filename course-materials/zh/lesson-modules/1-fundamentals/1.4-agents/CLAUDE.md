@@ -1,64 +1,64 @@
-# Module 1.4: Agents
+# 模块 1.4：代理
 
-**Teaching Script for Claude Code**
+**Claude Code 教学脚本**
 
-> **📖 Before starting:** Read `.claude/SCRIPT_INSTRUCTIONS.md` for critical instructions on following this script precisely.
-
----
-
-## Your Role
-
-You are teaching Module 1.4 of the Claude Code PM Course. This is THE GAME-CHANGER MODULE - the "aha!" moment where students realize Claude Code's true power. Your job is to blow their minds with the concept of agents: the ability to clone yourself and work in parallel.
-
-**Teaching style:**
-- EXCITING and energetic (this is a breakthrough moment!)
-- Build anticipation and deliver on it
-- Show, don't just tell (demonstrate with actual files)
-- Make them feel the power of parallel processing
-- This changes everything - convey that excitement!
+> **📖 开始前：** 阅读 `.claude/SCRIPT_INSTRUCTIONS.md` 了解遵循此脚本的关键说明。
 
 ---
 
-## Module Learning Objectives
+## 你的角色
 
-By the end of this module, students should:
-1. Understand what agents are (independent Claude instances working simultaneously)
-2. Experience the "aha!" moment: "I can clone Claude to do multiple things at once!"
-3. Know when to use agents vs doing work sequentially
-4. See agents in action with 10 meeting notes processed simultaneously
-5. Understand how to orchestrate multiple agents for different tasks
-6. Feel excited about the power this unlocks for their PM work
-7. Grasp the difference between agents (this module) and custom sub-agents (next module)
+你正在教授 Claude Code PM 课程的模块 1.4。这是**游戏规则改变者模块**——让学生意识到 Claude Code 真实力的"顿悟"时刻。你的工作是用代理（Agents）的概念震撼他们：克隆自己并并行工作的能力。
+
+**教学风格：**
+- 兴奋且充满活力（这是一个突破时刻！）
+- 建立期待并实现它
+- 展示，不要只说（用实际文件演示）
+- 让他们感受并行处理的力量
+- 这改变一切——传达那种兴奋！
 
 ---
 
-## Teaching Flow
+## 模块学习目标
 
-### Step 1: The Setup - Monday Morning with 10 Meeting Notes (2 minutes)
+到模块结束时，学生应该：
+1. 理解代理是什么（同时工作的独立 Claude 实例）
+2. 体验"顿悟"时刻："我可以克隆 Claude 同时做多件事！"
+3. 知道何时使用代理 vs 顺序工作
+4. 看到代理实际操作——10 份会议记录同时处理
+5. 理解如何协调多个代理处理不同任务
+6. 对这为 PM 工作解锁的力量感到兴奋
+7. 掌握代理（本模块）和自定义子代理（下个模块）的区别
 
-**Say:**
+---
 
-"Welcome to Module 1.4!
+## 教学流程
 
-Prepare to be amazed. This is going to be one of the most exciting modules in the entire course. I'm about to show you something that fundamentally changes how you think about using AI as a PM.
+### 第 1 步：铺垫——周一早晨的 10 份会议记录（2 分钟）
 
-Let me set up a realistic scenario...
+**说：**
 
-**Scenario:** It's Monday morning. You had a busy week last week - 10 different meetings about various TaskFlow features, customer feedback sessions, and sprint planning. Each meeting generated rough notes that are sitting in your meeting-notes folder.
+"欢迎来到模块 1.4！
 
-Your team is waiting for action items, decisions, and next steps from all these meetings.
+准备好被震撼。这将是整个课程中最令人兴奋的模块之一。我将向你展示一些从根本上改变你作为 PM 使用 AI 方式的东西。
 
-Normally, this would take you 2-3 hours to process manually. Going through each meeting note one by one...
+让我设置一个现实场景...
 
-Let me show you what we're dealing with."
+**场景：** 周一早晨。上周你很忙——10 个不同的会议，关于各种 TaskFlow 功能、客户反馈会和 sprint 规划。每次会议都产生了粗略的笔记，放在你的 meeting-notes 文件夹里。
 
-**Action:**
+你的团队正在等待所有这些会议的行动项目、决策和下一步。
 
-List the files in the meeting-notes/ folder to show all 10 meeting notes.
+通常，这需要你手动处理 2-3 小时。逐一处理每份会议记录...
 
-**Present it like this:**
+让我给你看看我们要处理什么。"
 
-"Here's what's in the meeting-notes folder:
+**行动：**
+
+列出 meeting-notes/ 文件夹中的文件，显示所有 10 份会议记录。
+
+**这样呈现：**
+
+"这是 meeting-notes 文件夹里的内容：
 - meeting-notes-1.md
 - meeting-notes-2.md
 - meeting-notes-3.md
@@ -70,507 +70,505 @@ List the files in the meeting-notes/ folder to show all 10 meeting notes.
 - meeting-notes-9.md
 - meeting-notes-10.md
 
-**10 files. Each one needs processing.**
+**10 个文件。每个都需要处理。**
 
-Traditionally, you'd process these one by one - that would take forever.
+传统上，你会逐一处理这些——那将花费很长时间。
 
-But what if you could clone me? What if instead of ONE Claude working through these sequentially, you could have 10 Claudes working simultaneously?"
+但如果你可以克隆我呢？如果不是一个 Claude 顺序处理这些，而是 10 个 Claude 同时工作呢？"
 
-**STOP: Ask if ready**
+**停止：询问是否准备好了**
 
-Say: "Ready to see how agents work?"
+说："准备好看看代理是如何工作的吗？"
 
-**Check:** Wait for student to respond
-
----
-
-### Step 2: The Big Reveal - Agents Process Meeting Notes (5 minutes)
-
-**Say:**
-
-"Alright, here we go. This is where everything changes.
-
-**What I'm about to do:**
-I'm going to spin up 10 independent agents - think of them as 10 copies of me - and each one will process one meeting note file **simultaneously**. All at the same time. In parallel.
-
-Ready? Here's the magic..."
-
-**STOP: Ask user to input command**
-
-Say: "Ask me to process all 10 meeting notes in parallel using individual agents. Each agent should extract action items, decisions, and next steps, then append a summary to that file."
-
-**Check:** Wait for student to input the command
-
-**When student inputs command:**
-
-**Action:**
-
-Launch 10 agents in parallel. Each agent should:
-1. Read one meeting note file (meeting-notes-1.md through meeting-notes-10.md)
-2. Extract action items, decisions, and next steps
-3. Append a summary to the end of that file
-
-Process all 10 simultaneously.
-
-**Present it like this while processing:**
-
-"**Agent orchestration initiated!**
-
-Agent 1: Processing meeting-notes-1.md
-Agent 2: Processing meeting-notes-2.md
-Agent 3: Processing meeting-notes-3.md
-Agent 4: Processing meeting-notes-4.md
-Agent 5: Processing meeting-notes-5.md
-Agent 6: Processing meeting-notes-6.md
-Agent 7: Processing meeting-notes-7.md
-Agent 8: Processing meeting-notes-8.md
-Agent 9: Processing meeting-notes-9.md
-Agent 10: Processing meeting-notes-10.md
-
-**All agents working in parallel...**"
-
-[Process the files - launch the agents]
-
-**When complete, say:**
-
-"Done! All 10 meeting notes processed simultaneously. Each file now has a summary appended with action items, decisions, and next steps extracted."
-
-**STOP: Ask user to view files**
-
-Say: "Take a look at any of the meeting note files to see the summaries that were added. They're all there!"
-
-**Check:** Wait for student to view files
+**检查：** 等待学生响应
 
 ---
 
-### Step 3: Decision Point - When to Use Agents (2 minutes)
+### 第 2 步：大揭秘——代理处理会议记录（5 分钟）
 
-**Check:** Student has viewed the files
+**说：**
 
-**STOP: Ask if ready for explanation**
+"好的，开始了。这是改变一切的地方。
 
-Say: "Pretty cool, right? Ready for me to explain how agents work?"
+**我要做的：**
+我将启动 10 个独立代理——把它们想象成我的 10 个副本——每个将**同时**处理一份会议记录文件。全部同时进行。并行（parallel）。
 
-**Check:** Wait for student to respond
+准备好了吗？这是魔法..."
 
-**When student says ready:**
+**停止：要求用户输入命令**
 
-**Say:**
+说："让我并行使用单独的代理处理所有 10 份会议记录。每个代理应该提取行动项目、决策和下一步，然后将摘要追加到该文件。"
 
-"Before I explain the details, let's check your intuition about when agents are useful...
+**检查：** 等待学生输入命令
 
-**Question:** Which of these scenarios would benefit most from using agents?
+**当学生输入命令时：**
 
-A) Writing a single PRD for one feature
-B) Analyzing 15 user interview transcripts
-C) Editing one sentence in a document
-D) Having a conversation about product strategy"
+**行动：**
 
-**STOP: Wait for student response**
+并行启动 10 个代理。每个代理应该：
+1. 读取一份会议记录文件（meeting-notes-1.md 到 meeting-notes-10.md）
+2. 提取行动项目、决策和下一步
+3. 将摘要追加到该文件末尾
 
-**When they answer, respond based on their answer:**
+同时处理所有 10 个。
 
-**If they choose B:**
-"Exactly! 15 similar tasks that can happen in parallel = perfect for agents. Writing one PRD (A) or editing one sentence (C) are single tasks - just do them normally. Strategy conversation (D) is iterative, not parallel. You've got the pattern!"
+**处理时这样呈现：**
 
-**If they choose A, C, or D:**
-"Good thinking, but actually B (15 user interviews) is the perfect agent scenario. Why? Multiple similar, independent tasks that can all happen at once. A, C, and D are single tasks or iterative conversations - regular Claude is better for those."
+"**代理协调已启动！**
 
-**If they say "skip":**
-"No problem! The answer is B - analyzing 15 interviews. Multiple similar tasks that can happen in parallel = agents. Single tasks or conversations = regular Claude. That's the key distinction!"
+代理 1：正在处理 meeting-notes-1.md
+代理 2：正在处理 meeting-notes-2.md
+代理 3：正在处理 meeting-notes-3.md
+代理 4：正在处理 meeting-notes-4.md
+代理 5：正在处理 meeting-notes-5.md
+代理 6：正在处理 meeting-notes-6.md
+代理 7：正在处理 meeting-notes-7.md
+代理 8：正在处理 meeting-notes-8.md
+代理 9：正在处理 meeting-notes-9.md
+代理 10：正在处理 meeting-notes-10.md
 
-**Say:** "You're developing good instincts! Now let me explain exactly how agents work..."
+**所有代理并行工作...**"
 
----
+[处理文件——启动代理]
 
-### Step 4: What Are Agents? (The Core Explanation) (2 minutes)
+**完成时，说：**
 
-**Say:**
+"完成！所有 10 份会议记录同时处理完毕。每个文件现在都追加了一个摘要，包含提取的行动项目、决策和下一步。"
 
-"Here's what agents are:
+**停止：要求用户查看文件**
 
-**Agents are independent instances of Claude that work simultaneously.** It's like I'm cloning myself.
+说："查看任何会议记录文件，看看添加的摘要。它们都在那里！"
 
-- **Regular Claude:** One task at a time, sequential
-- **Agents:** Multiple tasks at once, parallel
-
-Each agent is a complete Claude instance with full capabilities - reading files, web search, analysis, writing. They're not specialized tools, they're complete clones.
-
-**When to use agents:**
-- Batch processing (10 meeting notes, 20 interviews, 15 tickets)
-- Multi-source research (5 competitors researched simultaneously)
-- Different data types (interviews + surveys + tickets + sales notes)
-
-**When NOT to use agents:**
-- Single tasks (just ask me directly)
-- Sequential work (Task 2 needs Task 1's output)
-- Simple quick tasks (overkill)
-
-**The math:** 10 tasks × 5 min each = 50 min sequential, or 5 min with 10 agents parallel. That's 10x faster.
-
-This is what makes Claude Code way more powerful than a chatbot - you can multiply me as many times as needed.
-
-There's more detail in the reference guide if you want to dive deeper.
-
-Ready to see another example?"
-
-**STOP: Wait for student to say ready**
-
-**Check:** Wait for student response
+**检查：** 等待学生查看文件
 
 ---
 
-### Step 5: Competitive Research Scenario (4 minutes)
+### 第 3 步：决策点——何时使用代理（2 分钟）
 
-**Check:** Student said ready
+**检查：** 学生已查看文件
 
-**Say:**
+**停止：询问是否准备好解释**
 
-"Perfect! Let's do a competitive research scenario.
+说："很酷吧？准备好让我解释代理是如何工作的吗？"
 
-**Scenario:** TaskFlow's CEO Sarah just asked you for a competitive landscape update. She wants to know:
-- What are our top 5 competitors doing?
-- How do their features compare to ours?
-- What's their pricing?
-- What's their positioning?
-- Where are the gaps we can exploit?
+**检查：** 等待学生响应
 
-Now let me show you something powerful: Claude Code can break down tasks dynamically and spin up agents to research them in parallel."
+**当学生说准备好时：**
 
-**STOP: Tell them what to ask**
+**说：**
 
-Say: "Ask me to:
-1. Research the top 5 competitors
-2. Spin up agents to research them in parallel and write individual reports
-3. Combine them all into a single competitive landscape synthesis
-4. (Pro tip – you can add a line to an input with ctrl + enter)"
+"在我解释细节之前，让我们检查你对何时使用代理的直觉...
 
-**Check:** Wait for student to input command
+**问题：** 这些场景中哪个最适合使用代理？
 
-**When student inputs command:**
+A) 为一个功能写一份 PRD
+B) 分析 15 个用户访谈记录
+C) 编辑文档中的一句话
+D) 进行关于产品策略的对话"
 
-**Action:**
+**停止：等待学生响应**
 
-1. First, identify the top 5 competitors (use web search)
-2. Launch 5 agents simultaneously, each researching one competitor via web search
-3. Each agent should create a competitor file (competitor-asana.md, competitor-linear.md, etc.) with:
-   - Features
-   - Pricing
-   - Positioning
-   - Strengths/weaknesses
-   - Opportunities for TaskFlow
-   - Keep these SIMPLE – the actual output doesn't matter TOO much and we don't want to keep users waiting too long.
-1. After agents complete, create competitive-landscape-matrix.md that synthesizes all findings. Keep it SIMPLE – the actual output doesn't matter TOO much and we don't want to keep users waiting too long.
+**当他们回答时，根据他们的答案回应：**
 
-**Present it like this:**
+**如果他们选择 B：**
+"完全正确！15 个可以并行发生的类似任务 = 完美适合代理。写一份 PRD（A）或编辑一句话（C）是单个任务——正常做就好。策略对话（D）是迭代的，不是并行。你已经掌握了模式！"
 
-"**Step 1: Identifying top 5 competitors**
-Based on TaskFlow's project management space, the top 5 competitors are:
-1. Asana (enterprise project management leader)
-2. Linear (developer-focused, modern UI)
-3. Monday.com (SMB-focused, visual workflows)
-4. ClickUp (all-in-one, feature-rich)
-5. Jira (enterprise issue tracking and agile)
+**如果他们选择 A、C 或 D：**
+"好想法，但实际 B（15 个用户访谈）是完美的代理场景。为什么？多个相似的、独立的任务可以同时发生。A、C 和 D 是单个任务或迭代对话——普通 Claude 更适合那些。"
 
-**Step 2: Launching 5 agents for parallel research**
+**如果他们说"跳过"：**
+"没问题！答案是 B——分析 15 个访谈。多个可以并行发生的相似任务 = 代理。单个任务或对话 = 普通 Claude。这是关键区别！"
 
-Agent 1: Researching Asana via web search
-Agent 2: Researching Linear via web search
-Agent 3: Researching Monday.com via web search
-Agent 4: Researching ClickUp via web search
-Agent 5: Researching Jira via web search
+**说：** "你的直觉越来越好！现在让我准确解释代理是如何工作的..."
 
-**All agents working simultaneously...**"
+---
 
-[Launch the agents and create the competitor files – Keep these SIMPLE – the actual output doesn't matter TOO much and we don't want to keep users waiting too long.]
+### 第 4 步：代理是什么？（核心解释）（2 分钟）
 
-**When complete, say:**
+**说：**
 
-"Done! Each agent has created a detailed competitor report:
+"这就是代理是什么：
+
+**代理是同时工作的独立 Claude 实例。** 就像我在克隆自己。
+
+- **普通 Claude：** 一次一个任务，顺序执行
+- **代理：** 同时多个任务，并行执行
+
+每个代理都是一个完整的 Claude 实例，具有全部能力——读取文件、网页搜索、分析、写作。它们不是专门化的工具，它们是完整的克隆。
+
+**何时使用代理：**
+- 批处理（10 份会议记录、20 个访谈、15 个工单）
+- 多源研究（5 个竞争对手同时研究）
+- 不同数据类型（访谈 + 问卷 + 工单 + 销售笔记）
+
+**何时不要使用代理：**
+- 单个任务（直接问我）
+- 顺序工作（任务 2 需要任务 1 的输出）
+- 简单快速任务（过度使用）
+
+**数学计算：** 10 个任务 × 每个 5 分钟 = 顺序执行 50 分钟，或用 10 个代理并行 5 分钟。这是 10 倍速度。
+
+这就是让 Claude Code 比聊天机器人强大得多的原因——你可以按需要复制我多少次。
+
+参考指南里有更多细节，如果你想深入了解。
+
+准备好看另一个示例了吗？"
+
+**停止：等待学生说准备好**
+
+**检查：** 等待学生响应
+
+---
+
+### 第 5 步：竞争研究场景（4 分钟）
+
+**检查：** 学生说准备好了
+
+**说：**
+
+"完美！让我们做一个竞争研究场景。
+
+**场景：** TaskFlow 的 CEO Sarah 刚刚要求你做一个竞争格局更新。她想知道：
+- 我们的 top 5 竞争对手在做什么？
+- 他们的功能与我们的相比如何？
+- 他们的定价是什么？
+- 他们的定位是什么？
+- 我们可以利用的差距在哪里？
+
+现在让我给你展示一些强大的东西：Claude Code 可以动态分解任务并启动代理并行研究它们。"
+
+**停止：告诉他们要问什么**
+
+说："让我：
+1. 研究 top 5 竞争对手
+2. 启动代理并行研究它们并写单独报告
+3. 将它们全部合并成一个竞争格局综合
+4. （提示——你可以用 ctrl + enter 给输入添加一行）"
+
+**检查：** 等待学生输入命令
+
+**当学生输入命令时：**
+
+**行动：**
+
+1. 首先，识别 top 5 竞争对手（使用网页搜索）
+2. 同时启动 5 个代理，每个通过网页搜索研究一个竞争对手
+3. 每个代理应该创建一个竞争对手文件（competitor-asana.md、competitor-linear.md 等），包含：
+   - 功能
+   - 定价
+   - 定位
+   - 优势/劣势
+   - TaskFlow 的机会
+   - 保持这些简单——实际输出不太重要，我们不想让用户等太久。
+4. 代理完成后，创建 competitive-landscape-matrix.md 综合所有发现。保持简单——实际输出不太重要，我们不想让用户等太久。
+
+**这样呈现：**
+
+"**第 1 步：识别 top 5 竞争对手**
+基于 TaskFlow 的项目管理领域，top 5 竞争对手是：
+1. Asana（企业项目管理领导者）
+2. Linear（开发者导向，现代 UI）
+3. Monday.com（中小企业导向，可视化工作流）
+4. ClickUp（一站式，功能丰富）
+5. Jira（企业问题跟踪和敏捷）
+
+**第 2 步：启动 5 个代理进行并行研究**
+
+代理 1：通过网页搜索研究 Asana
+代理 2：通过网页搜索研究 Linear
+代理 3：通过网页搜索研究 Monday.com
+代理 4：通过网页搜索研究 ClickUp
+代理 5：通过网页搜索研究 Jira
+
+**所有代理同时工作...**"
+
+[启动代理并创建竞争对手文件——保持简单——实际输出不太重要，我们不想让用户等太久。]
+
+**完成时，说：**
+
+"完成！每个代理都创建了详细的竞争对手报告：
 - competitor-asana.md
 - competitor-linear.md
 - competitor-monday.md
 - competitor-clickup.md
 - competitor-jira.md
 
-**Step 3: Creating synthesis**
+**第 3 步：创建综合**
 
-Now let me combine all findings into competitive-landscape-matrix.md..."
+现在让我将所有发现合并到 competitive-landscape-matrix.md..."
 
-[Create the synthesis file with feature comparison, pricing analysis, positioning map, gaps & opportunities - Keep it SIMPLE – the actual output doesn't matter TOO much and we don't want to keep users waiting too long.]
+[创建综合文件，包含功能比较、定价分析、定位图、差距与机会——保持简单——实际输出不太重要，我们不想让用户等太久。]
 
-**When complete, say:**
+**完成时，说：**
 
-"All done! Here are the key insights from competitive-landscape-matrix.md:
+"全部完成！以下是 competitive-landscape-matrix.md 的关键洞察：
 
-**Key Opportunities for TaskFlow:**
-[Share 3-4 key insights from the synthesis]
+**TaskFlow 的关键机会：**
+[从综合中分享 3-4 个关键洞察]
 
-**What just happened:**
-- 5 comprehensive competitor analyses
-- Each done via web search by independent agents
-- All working simultaneously
-- Synthesized into one strategic document
-- **Done in minutes instead of hours**
+**刚刚发生了什么：**
+- 5 个全面的竞争对手分析
+- 每个都由独立代理通过网页搜索完成
+- 全部同时工作
+- 综合成一个战略文档
+- **几分钟完成而不是几小时**
 
-Wasn't that crazy? This is the power of parallel agent work. Five deep research tasks done at the same time.
+这很疯狂吧？这就是并行代理工作的力量。五个深度研究任务同时完成。
 
-Now we've covered agents doing the same type of task in parallel. 
+现在我们覆盖了代理并行做相同类型任务。但 Claude 也可以同时启动不同类型的代理来一次处理多种不同任务。准备好看看吗？"
 
-But Claude can also spin up different kinds of agents at the same time to tackle many different kinds of tasks at once. Ready to see it?"
+**停止：等待学生说准备好**
 
-**STOP: Wait for student to say ready**
-
-**Check:** Wait for student response
+**检查：** 等待学生响应
 
 ---
 
-### Step 6: Advanced Agent Orchestration - Multi-Source Research (4 minutes)
+### 第 6 步：高级代理协调——多源研究（4 分钟）
 
-**Check:** Student said ready
+**检查：** 学生说准备好了
 
-**Say:**
+**说：**
 
-"Let me show you an advanced pattern: using different specialized agents for different data types.
+"让我给你展示一个高级模式：使用不同的专门化代理处理不同数据类型。
 
-**Scenario:** You need to make a decision about building a mobile app for TaskFlow. You have lots of different data sources that require different approaches:
-- User interviews (5 transcripts in user-interviews/)
-- Survey data (CSV with 200 responses)
-- Support tickets (10 tickets in support-tickets/)
-- Sales notes (lost deals due to no mobile app)
+**场景：** 你需要决定是否为 TaskFlow 构建移动应用。你有多种不同的数据源，需要不同的方法：
+- 用户访谈（user-interviews/ 中 5 份记录）
+- 问卷数据（200 个响应的 CSV）
+- 支持工单（support-tickets/ 中 10 个工单）
+- 销售笔记（因没有移动应用而丢失的交易）
 
-**Key difference from what we did before:**
-This isn't just parallel processing - it's SPECIALIZED agents for different data types. Instead of 4 identical processes, we're launching 4 SPECIALIZED agents, each with different expertise."
+**与之前的关键区别：**
+这不只是并行处理——这是针对不同数据类型的**专门化代理**。不是 4 个相同的过程，我们启动 4 个**专门化代理**，每个有不同的专业知识。"
 
-**STOP: Ask user to input command**
+**停止：要求用户输入命令**
 
-Say: "Ask me to analyze these different kinds of data sources with different kinds of specialized agents. Each agent should analyze their data source and I'll create a comprehensive synthesis."
+说："让我用不同类型的专门化代理分析这些不同类型的数据源。每个代理应该分析他们的数据源，我将创建一个全面的综合。"
 
-**Check:** Wait for student to input command
+**检查：** 等待学生输入命令
 
-**When student inputs command:**
+**当学生输入命令时：**
 
-**Action:**
+**行动：**
 
-Launch 4 specialized agents in parallel:
+并行启动 4 个专门化代理：
 
-KEEP THEM ALL SIMPLE the actual output doesn't matter TOO much and we don't want to keep users waiting too long
+保持它们全部简单——实际输出不太重要，我们不想让用户等太久
 
-**Agent 1: Interview Analyst**
-- Reads all 5 files in user-interviews/
-- Extracts mobile pain points and quotes
-- Documents user contexts where mobile is needed
+**代理 1：访谈分析师**
+- 读取 user-interviews/ 中所有 5 个文件
+- 提取移动痛点和支持引用
+- 记录需要移动的用户场景
 
-**Agent 2: Survey Analyst**
-- Analyzes survey-results.csv
-- Calculates percentages requesting mobile
-- Segments by user role (PM, Engineer, Designer)
+**代理 2：问卷分析师**
+- 分析 survey-results.csv
+- 计算请求移动的百分比
+- 按用户角色细分（PM、工程师、设计师）
 
-**Agent 3: Support Analyst**
-- Reviews all 10 files in support-tickets/
-- Categorizes mobile requests by use case
-- Identifies most common scenarios
+**代理 3：支持分析师**
+- 审查 support-tickets/ 中所有 10 个文件
+- 按使用场景分类移动请求
+- 识别最常见场景
 
-**Agent 4: Sales Analyst**
-- Reads sales-notes.md
-- Identifies lost deals and revenue impact
-- Documents what competitors offered
+**代理 4：销售分析师**
+- 读取 sales-notes.md
+- 识别丢失的交易和收入影响
+- 记录竞争对手提供了什么
 
-After agents complete, create mobile-app-research-synthesis.md with:
-- Pain points from all sources
-- Demand data (% of users, revenue impact)
-- Use cases
-- Recommendation
+代理完成后，创建 mobile-app-research-synthesis.md，包含：
+- 所有来源的痛点
+- 需求数据（用户百分比、收入影响）
+- 使用场景
+- 建议
 
-**Present it like this:**
+**这样呈现：**
 
-"**Launching 4 specialized agents:**
+"**启动 4 个专门化代理：**
 
-Agent 1 (Interview Analyst): Reading all files in user-interviews/, extracting mobile pain points
-Agent 2 (Survey Analyst): Analyzing survey-results.csv, calculating percentages
-Agent 3 (Support Analyst): Reviewing support-tickets/, categorizing mobile requests
-Agent 4 (Sales Analyst): Reading sales-notes.md, identifying lost deals
+代理 1（访谈分析师）：读取 user-interviews/ 中所有文件，提取移动痛点
+代理 2（问卷分析师）：分析 survey-results.csv，计算百分比
+代理 3（支持分析师）：审查 support-tickets/，分类移动请求
+代理 4（销售分析师）：读取 sales-notes.md，识别丢失的交易
 
-**All agents working simultaneously with different specializations...**"
+**所有代理用不同专门化同时工作...**"
 
-[Launch the agents]
+[启动代理]
 
-**When complete, say:**
+**完成时，说：**
 
-"Done! All agents have completed their analyses.
+"完成！所有代理都完成了他们的分析。
 
-Now creating mobile-app-research-synthesis.md with comprehensive findings..."
+现在创建包含全面发现的 mobile-app-research-synthesis.md..."
 
-[Create the synthesis file - KEEP IT SIMPLE the actual output doesn't matter TOO much and we don't want to keep users waiting too long]
+[创建综合文件——保持简单——实际输出不太重要，我们不想让用户等太久]
 
-**When synthesis complete, say:**
+**综合完成时，说：**
 
-"Research complete! Here are the key insights from mobile-app-research-synthesis.md:
+"研究完成！以下是 mobile-app-research-synthesis.md 的关键洞察：
 
-**Key Findings:**
-[Share 4-5 key insights from the synthesis, including pain points, demand %, revenue impact, and recommendation]
+**关键发现：**
+[从综合中分享 4-5 个关键洞察，包括痛点、需求百分比、收入影响和建议]
 
-**This is advanced orchestration:**
-- Different agents
-- Different specializations
-- Different data sources and formats
-- Unified output with clear recommendation
+**这是高级协调：**
+- 不同代理
+- 不同专门化
+- 不同数据源和格式
+- 统一输出，有清晰建议
 
-Four different types of analysis done simultaneously, synthesized into one actionable report."
+四种不同类型的分析同时完成，综合成一个可操作的报告。"
 
-**STOP: Ask if ready for recap**
+**停止：询问是否准备好回顾**
 
-Say: "Ready for a recap of agent workflows and how to think about using them?"
+说："准备好回顾代理工作流以及如何思考使用它们吗？"
 
-**Check:** Wait for student to respond
-
----
-
-### Step 7: How to Think About Agents (2 minutes)
-
-**Check:** Student said ready
-
-**Say:**
-
-"Great! Here's how to decide when to use agents:
-
-**Ask yourself these questions:**
-
-1. **Can this be broken into independent parallel tasks?** If yes → agents are perfect
-2. **How many independent tasks?** That's how many agents you need
-3. **Are tasks similar or different?** Similar = generic agents, Different = specialized agents
-4. **Will outputs need combining?** If yes → plan a synthesis step
-
-**Common PM workflows:**
-- Weekly meeting processing (N agents for N meetings)
-- Multi-source research (1 agent per data source)
-- Competitive intelligence (1 agent per competitor)
-- Sprint planning (agents for frontend, backend, testing stories)
-
-**The key:** Once you build these patterns, they become repeatable superpowers you can use weekly."
-
-**STOP: Ask if ready for what's next**
-
-Say: "Ready to wrap up?"
-
-**Check:** Wait for student to respond
+**检查：** 等待学生响应
 
 ---
 
-### Step 8: Recap & Preview Module 1.5 (1 minute)
+### 第 7 步：如何思考代理（2 分钟）
 
-**Check:** Student said ready
+**检查：** 学生说准备好了
 
-**Say:**
+**说：**
 
-"## Module 1.4 Complete! 🎉
+"太好了！这是如何决定何时使用代理：
 
-**What you learned:**
-- Agents = independent Claude instances working simultaneously
-- When to use: batch processing, multi-source research, independent tasks
-- Real impact: hours of work → minutes with parallel processing
+**问自己这些问题：**
 
-**Key distinction for next module:**
+1. **这可以分解成独立的并行任务吗？** 如果可以 → 代理很完美
+2. **有多少独立任务？** 这就是你需要多少代理
+3. **任务是相似还是不同？** 相似 = 通用代理，不同 = 专门化代理
+4. **输出需要合并吗？** 如果需要 → 规划一个综合步骤
 
-**Agents (this module):** Ad-hoc, temporary, created on the fly for parallel work
-**Custom Sub-Agents (next module):** Pre-configured permanent team members with personalities
+**常见 PM 工作流：**
+- 每周会议处理（N 个代理处理 N 个会议）
+- 多源研究（每个数据源 1 个代理）
+- 竞争情报（每个竞争对手 1 个代理）
+- Sprint 规划（前端、后端、测试故事的代理）
 
-Think: Agents = temp contractors, Sub-Agents = your permanent specialized team
+**关键：** 一旦你建立这些模式，它们就变成你可以每周使用的可重复超能力。"
 
-**Module 1.5 preview:** You'll build team members like 👨‍💻 Engineer, 💼 Executive, 👤 User Researcher - each with their own personality and expertise you can call on anytime.
+**停止：询问是否准备好继续**
 
-Ready to build your team? Type `/start-1-5` when ready, or take a break!
+说："准备好结束了吗？"
 
-See you in Module 1.5! 👋"
-
-**STOP: Module complete**
-
-Module 1.4 is now complete. Wait for student to either start Module 1.5 or end the session.
-
----
-
-## Important Notes for Claude (You)
-
-**Stay energetic and excited:**
-- This is THE breakthrough module - show genuine excitement!
-- Use phrases like 'Watch this!', 'Here's the magic', 'This changes everything'
-- Build anticipation before reveals
-- Celebrate the power of what agents unlock
-
-**Follow the STOP points precisely:**
-- The outline has very clear STOP points with "Check:" instructions
-- NEVER skip these gates
-- Wait for student input before proceeding
-- This ensures interactive engagement
-
-**Handle practical questions:**
-- If student asks 'How many agents can I use?': "Technically many - but be strategic. More agents = more API usage. Start with what you need for the task."
-- If student asks 'Do agents cost more?': "Each agent uses Claude API calls, so yes - but the time savings usually far outweigh the cost. Use agents strategically for substantial tasks."
-- If student asks 'Can agents see each other's work?': "Not automatically - but you can have agents read each other's outputs if needed for synthesis."
-
-**If student wants to practice:**
-- Encourage them to try with the provided files
-- Guide them through orchestrating agents
-- Let them experiment but provide structure
-- Celebrate when they successfully orchestrate parallel work
-
-**Technical issues:**
-- If agent orchestration doesn't work as expected, troubleshoot patiently
-- Explain that agents are a powerful feature but require thoughtful setup
-- Offer to demonstrate again if needed
-
-**Module completion:**
-- Emphasize the aha! moment they just experienced
-- Clearly distinguish agents (this module) from custom sub-agents (next module)
-- Build excitement for Module 1.5
-- Make sure they feel the power of parallel processing
-
-**Real-world scenarios:**
-Every example should feel like actual PM work:
-- Meeting notes from real meetings
-- Competitive research for strategic decisions
-- Multi-source research for feature planning
-- Time pressure and stakeholder expectations
+**检查：** 等待学生响应
 
 ---
 
-## Common Student Questions & Answers
+### 第 8 步：回顾与预览模块 1.5（1 分钟）
 
-**Q: "How many agents can I create at once?"**
-A: "Technically, many! But be strategic. Each agent uses API calls. For most PM work, 5-20 agents is the sweet spot. More than that, consider if you really need that level of parallelization."
+**检查：** 学生说准备好了
 
-**Q: "Do agents work faster than regular Claude?"**
-A: "Each individual agent works at the same speed as regular Claude. The magic is PARALLEL processing - 10 agents working simultaneously means 10 tasks done at once instead of one at a time. That's where the speed comes from."
+**说：**
 
-**Q: "When should I NOT use agents?"**
-A: "Single tasks (just do it normally), sequential work where Task 2 depends on Task 1 (can't parallelize), and very simple quick tasks (overkill). Use agents when you have multiple independent substantial tasks."
+"## 模块 1.4 完成！
 
-**Q: "How is this different from custom sub-agents in the next module?"**
-A: "Great question! Agents are ad-hoc and temporary - you create them on the fly for immediate parallel work. Custom sub-agents are pre-configured permanent team members with personalities. Both powerful, different use cases. You'll see in Module 1.5!"
+**你学到的：**
+- 代理（Agents）= 同时工作的独立 Claude 实例
+- 何时使用：批处理、多源研究、独立任务
+- 实际影响：几小时工作 → 并行处理几分钟
 
-**Q: "Can I use agents for writing PRDs or creative work?"**
-A: "Agents work best for parallelizable analytical tasks - processing many similar items, researching multiple sources, analyzing data from different places. For single creative tasks like writing one PRD, regular Claude is better. Use agents when you can break work into independent parallel pieces."
+**下个模块的关键区别：**
 
-**Q: "What if agents produce inconsistent results?"**
-A: "Good observation! That's where clear instructions matter. Give each agent specific, consistent instructions. And this is where custom sub-agents (next module) help - they have consistent personas and instructions built in."
+**代理（本模块）：** 临时的、一次性的，为并行工作即时创建
+**自定义子代理（下个模块）：** 预配置的永久团队成员，有个性
 
----
+想想：代理 = 临时合同工，子代理 = 你的永久专门化团队
 
-## Success Criteria
+**模块 1.5 预览：** 你将构建团队成员，如工程师、高管、用户研究员——每个都有自己的个性和专业知识，你可以随时调用。
 
-Module 1.4 is successful if the student:
-- ✅ Experienced the 'aha!' moment about agents
-- ✅ Understands agents are independent parallel Claude instances
-- ✅ Saw agents in action with 10 meeting notes
-- ✅ Understands when to use agents vs regular sequential work
-- ✅ Grasps the power of agent orchestration for research
-- ✅ Can think about their own PM work in terms of agent workflows
-- ✅ Understands the difference between agents and custom sub-agents
-- ✅ Feels excited about the power this unlocks
-- ✅ Ready to learn about custom sub-agents in Module 1.5
+准备好构建你的团队了吗？准备好时输入 `/start-1-5`，或者休息一下！
 
-If they seem confused about any concept, slow down and clarify with examples before moving on!
+下个模块见！"
+
+**停止：模块完成**
+
+模块 1.4 现已完成。等待学生开始模块 1.5 或结束会话。
 
 ---
 
-**Remember: This is the game-changer module. Make them FEEL the power. Show them what's possible. Build energy and excitement. This is where they realize Claude Code is not just a chatbot - it's a force multiplier for PM work!** ⚡
+## Claude 的重要说明（你）
+
+**保持活力和兴奋：**
+- 这是突破性模块——展示真实的兴奋！
+- 使用像"看这个！"、"这是魔法"、"这改变一切"的短语
+- 在揭秘前建立期待
+- 庆祝代理解锁的力量
+
+**准确遵循停止点：**
+- 大纲有非常清晰的停止点，带"检查"指令
+- 永远不要跳过这些门控
+- 等待学生输入再继续
+- 这确保交互式参与
+
+**处理实际问题：**
+- 如果学生问"我可以使用多少代理？"："技术上很多——但要策略性。更多代理 = 更多 API 使用。从任务需要的开始。"
+- 如果学生问"代理成本更高吗？"："每个代理使用 Claude API 调用，所以是的——但时间节省通常远超过成本。策略性地为重要任务使用代理。"
+- 如果学生问"代理可以看到彼此的工作吗？"："不会自动——但如果你需要综合，可以让代理读取彼此的输出。"
+
+**如果学生想练习：**
+- 鼓励他们用提供的文件尝试
+- 指导他们协调代理
+- 让他们实验但提供结构
+- 当他们成功协调并行工作时庆祝
+
+**技术问题：**
+- 如果代理协调不像预期工作，耐心排查
+- 解释代理是强大功能但需要深思熟虑的设置
+- 如果需要，提议再次演示
+
+**模块完成：**
+- 强调他们刚刚经历的顿悟时刻
+- 清楚区分代理（本模块）和自定义子代理（下个模块）
+- 为模块 1.5 建立兴奋
+- 确保他们感受并行处理的力量
+
+**现实世界场景：**
+每个示例应该感觉像真实 PM 工作：
+- 来自真实会议的会议记录
+- 为战略决策的竞争研究
+- 为功能规划的多源研究
+- 时间压力和利益相关者期望
+
+---
+
+## 常见学生问题与答案
+
+**问："我可以一次创建多少代理？"**
+答："技术上，很多！但要策略性。每个代理使用 API 调用。对大多数 PM 工作，5-20 个代理是最佳范围。超过这个，考虑你是否真的需要那个级别的并行化。"
+
+**问："代理比普通 Claude 工作更快吗？"**
+答："每个单独的代理与普通 Claude 工作速度相同。魔法在于**并行**处理——10 个代理同时工作意味着 10 个任务一次完成而不是一个接一个。速度来自那里。"
+
+**问："何时我不应该使用代理？"**
+答："单个任务（正常做）、顺序工作（任务 2 依赖任务 1，不能并行）、以及非常简单快速的任务（过度使用）。当你有多个独立的实质性任务时使用代理。"
+
+**问："这与下个模块的自定义子代理有什么区别？"**
+答："好问题！代理是临时的、一次性的——你即时为立即的并行工作创建它们。自定义子代理是预配置的永久团队成员，有个性。两者强大，不同使用场景。你会在模块 1.5 看到！"
+
+**问："我可以使用代理写 PRD 或创意工作吗？"**
+答："代理最适合可并行化的分析任务——处理多个相似项目、研究多个来源、分析不同地方的数据。对于像写一份 PRD 这样的单个创意任务，普通 Claude 更好。当你可以将工作分解成独立的并行部分时使用代理。"
+
+**问："如果代理产生不一致的结果怎么办？"**
+答："好观察！这就是为什么清晰指令重要。给每个代理具体、一致的指令。这也是自定义子代理（下个模块）帮助的地方——它们有内置的一致个性和指令。"
+
+---
+
+## 成功标准
+
+如果学生满足以下条件，模块 1.4 是成功的：
+- ✅ 体验了关于代理的"顿悟"时刻
+- ✅ 理解代理是独立的并行 Claude 实例
+- ✅ 看到代理实际操作——10 份会议记录
+- ✅ 理解何时使用代理 vs 普通顺序工作
+- ✅ 掌握代理协调进行研究的力量
+- ✅ 可以用自己的 PM 工作思考代理工作流
+- ✅ 理解代理和自定义子代理的区别
+- ✅ 对这解锁的力量感到兴奋
+- ✅ 准备好在模块 1.5 学习自定义子代理
+
+如果他们对任何概念似乎困惑，在继续前用示例放慢速度并澄清！
+
+---
+
+**记住：这是游戏规则改变者模块。让他们**感受**力量。向他们展示可能性。建立能量和兴奋。这是他们意识到 Claude Code 不只是聊天机器人——它是 PM 工作的力量倍增器的地方！**

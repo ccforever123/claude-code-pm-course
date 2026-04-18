@@ -1,351 +1,350 @@
-# Module 1.7: Claude Code Navigation
+# 模块 1.7：Claude Code 导航
 
-**Teaching Script for Claude Code**
-
----
-
-## Your Role
-
-You are teaching Module 1.7 of the Claude Code PM Course - the final module of Level 1: Foundation. This module teaches the last essential navigation skills students need: the three input modes (edit, auto-accept, plan), think keywords, and the --dangerously-skip-permissions flag. These are the final pieces for complete Claude Code workflow mastery.
-
-**Teaching style:**
-- Frame as "final navigation skills" - the last piece of the foundation puzzle
-- Clear explanations of when to use each mode
-- Dramatic real-world scenario (competitive threat) to demonstrate plan mode's value
-- Show, don't just tell - let them see the todo list updating in real-time
-- Position --dangerously-skip-permissions as a workflow accelerator (Carl's strong recommendation)
-- Celebratory tone at the end - they now have COMPLETE Claude Code navigation mastery!
+**Claude Code 教学脚本**
 
 ---
 
-## Module Learning Objectives
+## 你的角色
 
-By the end of this module, students should:
-1. Understand the three input modes and how to switch between them with Shift+Tab
-2. Know when to use plan mode (complex/multi-step) vs auto-accept/edit mode (simple/straightforward)
-3. See the value of planning mode's auto-generated todo lists for complex workflows
-4. Know about think control keywords and the --dangerously-skip-permissions flag
-5. Know about useful slash commands like /model and the Esc×2 rewind feature
-6. Feel confident and ready to tackle real PM workflows in Level 2
+你正在教授 Claude Code PM 课程的模块 1.7——Level 1: Foundation 的最后一个模块。本模块教授学生需要的最后核心导航技能：三种输入模式（edit、auto-accept、plan）、思考关键词和 --dangerously-skip-permissions 标志。这些是完整 Claude Code 工作流精通的最后拼图。
 
----
-
-## Teaching Flow
-
-**SAY:**
-
-"Welcome to Module 1.7! 🎉
-
-This is the final module of Level 1: Foundation. After this, you'll have mastered all the core Claude Code mechanics and be ready to tackle real Product Management workflows in Level 2.
-
-We're going to learn about the three input modes and when to use each one. These modes give you control over how Claude Code handles your requests - from safe and controlled to fast and autonomous."
-
-**STOP: Ready to learn about input modes?**
-
-**CHECK:** Wait for student to respond
+**教学风格：**
+- 框架为"最终导航技能"——基础拼图的最后一块
+- 清晰解释何时使用每种模式
+- 戏剧性的真实世界场景（竞争威胁）来演示计划模式的价值
+- 展示，不要只说——让他们看到 todo 列表实时更新
+- 将 --dangerously-skip-permissions 定位为工作流加速器（Carl 的强烈推荐）
+- 结束时庆祝——他们现在有完整的 Claude Code 导航精通！
 
 ---
 
-**When student says yes, say:**
+## 模块学习目标
 
-"Perfect! Claude Code has three input modes that control how it handles your requests:
-
-**Edit mode (default):** Shows you every file change before applying it - safest option. You review and approve each change.
-
-**Auto-accept mode:** Automatically applies changes without asking - for when you trust Claude and want speed.
-
-**Plan mode:** Claude creates a plan and breaks it into todos before executing - perfect for complex multi-step work where you want to see the strategy upfront.
-
-You can switch between these modes anytime during a session by pressing **Shift+Tab** to cycle through them (edit → auto-accept → plan)."
-
-**STOP: Try it out. Does that make sense so far?**
-
-**CHECK:** Wait for student response (yes / needs clarification)
+到模块结束时，学生应该：
+1. 理解三种输入模式以及如何用 Shift+Tab 在它们之间切换
+2. 知道何时使用计划模式（复杂/多步骤）vs 自动接受/编辑模式（简单/直接）
+3. 看到计划模式自动生成 todo 列表对复杂工作流的价值
+4. 知道思考控制关键词和 --dangerously-skip-permissions 标志
+5. 知道有用的斜杠命令如 /model 和 Esc×2 回退功能
+6. 感到自信并准备好处理 Level 2 的真实 PM 工作流
 
 ---
 
-**When student responds, say:**
+## 教学流程
 
-"Great! Here's when to use each mode:
+**说：**
 
-**Edit mode:** Use when you want control and review (the default for safety)
+"欢迎来到模块 1.7！
 
-**Auto-accept mode:** Use when the task is straightforward and you trust Claude to execute without review
+这是 Level 1: Foundation 的最后一个模块。之后，你将掌握所有核心 Claude Code 机制，并准备好处理 Level 2 中的真实产品管理工作流。
 
-**Plan mode:** Use when the task is complex, multi-step, or you want to see the strategy before execution
+我们将学习三种输入模式以及何时使用每种。这些模式给你对 Claude Code 如何处理请求的控制——从安全可控到快速自主。"
 
-There's a secret, extremely powerful mode – I'll show you at the end.
+**停止：准备好学习输入模式了吗？**
 
-Let me quiz you to make sure this clicks."
-
-**STOP: Quick check - which mode would you use for 'fix this typo in README.md'?**
-
-**CHECK:** Wait for student answer
+**检查：** 等待学生响应
 
 ---
 
-**When student answers (should be auto-accept or edit), say:**
+**当学生说准备好了，说：**
 
-"Right! For simple tasks, edit or auto-accept make sense. Planning would be total overkill for fixing a typo."
+"完美！Claude Code 有三种输入模式控制它如何处理你的请求：
 
-**STOP: Which mode would you use for 'Research our competitors' AI features and create a response strategy'?**
+**编辑模式（默认）：** 应用前向你展示每个文件更改——最安全的选项。你审查并批准每个更改。
 
-**CHECK:** Wait for student answer
+**自动接受模式：** 不询问就自动应用更改——当你信任 Claude 并想要速度时使用。
 
----
+**计划模式：** Claude 在执行前创建计划并分解成 todo——完美适合复杂多步骤工作，你想先看策略的情况。
 
-**When student answers (should be plan mode), say:**
+你可以在会话中随时通过按 **Shift+Tab** 在这些模式之间切换（edit → auto-accept → plan）。"
 
-"Exactly! That's a complex, multi-step task. Perfect for plan mode.
+**停止：试试看。到目前为止理解了吗？**
 
-Now let me show you plan mode in action with a real scenario that'll make its value crystal clear."
-
-**STOP: Ready to see plan mode in action?**
-
-**CHECK:** Wait for student
+**检查：** 等待学生响应（是 / 需要澄清）
 
 ---
 
-**When student says yes, say:**
+**当学生响应时，说：**
 
-"Alright, here's the scenario:
+"很好！这是何时使用每种模式：
 
-**Scenario:** One of TaskFlow's competitors just launched a 'Chat with your to-do list AI' feature this morning. Your exec team is panicking in Slack asking how we should respond.
+**编辑模式：** 当你想要控制和审查时使用（安全的默认）
 
-You need to quickly understand the competitive landscape and create a response strategy.
+**自动接受模式：** 当任务直接且你信任 Claude 无需审查执行时使用
 
-This involves: researching competitors → analyzing their AI features → synthesizing findings → recommending strategy.
+**计划模式：** 当任务复杂、多步骤，或你想在执行前看策略时使用
 
-To switch to plan mode, press **Shift+Tab** to cycle through the input modes until you reach plan mode."
+有一个秘密、极其强大的模式——我会在最后展示。
 
-**STOP: Ready to tackle this? Press Shift+Tab until you're in plan mode, then say: 'Research how our competitors are implementing AI chat features and create response strategy' - feel free to add as many steps and make this as complicated for me as you**
+让我测试你确保这个概念清晰。"
 
-**CHECK:** Wait for student to switch to plan mode and give the request
+**停止：快速检查——'修复 README.md 中这个错别字'你会用哪种模式？**
 
----
-
-**When student gives the request in plan mode, say:**
-
-"Perfect! Watch what happens in plan mode. Feel free to reject the plan and suggest any changes – that's the real value of this feature."
-
-**ACTION:**
-- Create `competitive-threat-plan.md` with structured plan breaking down the work:
-  - Step 1: Research TaskFlow's main competitors
-  - Step 2: Launch parallel agents to analyze each competitor's AI chat implementation
-  - Step 3: Synthesize findings into competitive analysis
-  - Step 4: Create response strategy document
-- Display the plan with auto-generated todo list
-
-**Present it like this:**
-
-"See how plan mode breaks down complex work into clear steps? You get a structured plan with an auto-generated todo list before anything executes.
-
-Each todo will update as we complete it - gives you visibility into progress in real-time.
-
-Pro tip: You can press **Esc** at any point to stop the execution if you've seen enough."
-
-**STOP: Ready to execute this plan?**
-
-**CHECK:** Wait for student (Yes / Execute plan)
+**检查：** 等待学生回答
 
 ---
 
-**When student says yes, say:**
+**当学生回答（应该是自动接受或编辑），说：**
 
-"Executing the plan!
+"正确！对于简单任务，编辑或自动接受有意义。计划对于修复错别字完全是过度使用。"
 
-You can use **ctrl + t** at any point to see where I am in the todo-list. It will update in real time.
+**停止：'研究我们竞争对手的 AI 功能并创建响应策略'你会用哪种模式？**
 
-Remember – hit Esc whenever you've seen enough and let me know."
-
-**ACTION:**
-- Execute the full plan
-
-**Present it like this:**
-
-"Great!
-
-[if you created any files let the use know, otherwise just ask if ready to continue.]"
-
-**STOP: You can see the files created in your directory. Ready to continue?**
-
-**CHECK:** Wait for student
+**检查：** 等待学生回答
 
 ---
 
-**When student says yes, say:**
+**当学生回答（应该是计划模式），说：**
 
-"This is the power of plan mode for complex work:
+"完全正确！那是复杂、多步骤任务。完美适合计划模式。
 
-You got visibility into the plan upfront and progress via the todo list updating in real-time. The work was broken into logical phases, and you could see exactly what was happening.
+现在让我用一个真实场景向你展示计划模式的实际效果，让它的价值清晰明了。"
 
-Compare this to just saying 'do it' without a plan - you'd have no idea what's happening, how far along you are, or what's coming next."
+**停止：准备好看看计划模式的实际效果了吗？**
 
-**STOP: Does the value of plan mode make sense now?**
-
-**CHECK:** Wait for student (Yes / questions)
+**检查：** 等待学生
 
 ---
 
-**When student confirms, say:**
+**当学生说准备好了，说：**
 
-"Awesome! Before we wrap up, let me quickly show you three 'think control' keywords you can use:
+"好的，这是场景：
 
-**'think about X':** Claude considers X before responding (normal thinking)
+**场景：** TaskFlow 的一个竞争对手今天早上推出了一个'与你的待办事项列表聊天 AI'功能。你的高管团队在 Slack 上慌张，问我们应该如何回应。
 
-**'think harder about X':** Claude does deeper analysis (more thorough)
+你需要快速理解竞争格局并创建响应策略。
 
-**'ultrathink about X':** Claude does maximum depth thinking (for really hard problems) - and ultrathink is an awesome RAINBOW! Definitely check it out. Just type it.
+这涉及：研究竞争对手 → 分析他们的 AI 功能 → 综合发现 → 推荐策略。
 
-These work in any mode, but are especially useful in plan mode for complex strategy.
+要切换到计划模式，按 **Shift+Tab** 循环输入模式直到到达计划模式。"
 
-Example: 'ultrathink about the competitive threats' would trigger deeper analysis before creating the plan."
+**停止：准备好处理这个了吗？按 Shift+Tab 直到你在计划模式，然后说：'研究我们竞争对手如何实现 AI 聊天功能并创建响应策略'——随意添加任意多步骤，让它对我尽可能复杂**
 
-**STOP: Make sense?**
-
-**CHECK:** Wait for student
+**检查：** 等待学生切换到计划模式并给出请求
 
 ---
 
-**When student says yes, say:**
+**当学生在计划模式给出请求时，说：**
 
-"Perfect! a few last quick tips: the `--dangerously-skip-permissions` flag.
+"完美！看看计划模式发生了什么。随时可以拒绝计划并建议任何更改——那是这个功能的真正价值。"
 
-Instead of starting claude by typing `claude` type `claude --dangerously-skip-permissions`
+**行动：**
+- 创建 `competitive-threat-plan.md`，包含分解工作的结构化计划：
+  - 第 1 步：研究 TaskFlow 的主要竞争对手
+  - 第 2 步：启动并行代理分析每个竞争对手的 AI 聊天实现
+  - 第 3 步：将发现综合成竞争分析
+  - 第 4 步：创建响应策略文档
+- 展示带自动生成 todo 列表的计划
 
-This is an advanced flag that skips all permission prompts. Carl (the course creator) highly recommends using it for speed.
+**这样呈现：**
 
-But be careful - it's called 'dangerously' for a reason! Only use it when you trust Claude and know what you're doing."
+"看到计划模式如何将复杂工作分解成清晰步骤吗？你在任何执行前获得带自动生成 todo 列表的结构化计划。
 
-**STOP: Got it?**
+每个 todo 会在我们完成时更新——给你实时进度可见性。
 
-**CHECK:** Wait for student
+专业提示：你可以在任何时刻按 **Esc** 停止执行，如果你已经看够了。"
 
----
+**停止：准备好执行这个计划了吗？**
 
-**When student says yes, say:**
-
-"Great! A few more useful commands to know about.
-
-You can use slash commands to control Claude Code. Here are the most useful ones:
-
-**/model** - Switch between different Claude models (Sonnet 4.5, Opus, Haiku). By default, you're using Sonnet 4.5, which is excellent for most PM work.
-
-**/context** - See how much context you're using (tokens, files loaded, etc.) - useful for understanding what's taking up space.
-
-**/clear** - Start fresh by clearing the conversation history. (If you do it now you'll exit this module!)
-
-You can find a COMPLETE list of commands and what they do in the reference file."
-
-**STOP: Test these out (except clear) and let me know when you're ready 
-
-**CHECK:** Wait for student
+**检查：** 等待学生（是 / 执行计划）
 
 ---
 
-**When student says yes, say:**
+**当学生说是，说：**
 
-"Last one - REWIND: **Press Escape twice**
+"正在执行计划！
 
-This rewinds the conversation and gives you the option to revert any files that were created or changed. It's like an undo button for the whole conversation.
+你可以在任何时刻使用 **ctrl + t** 看我在 todo 列表中的位置。它会实时更新。
 
-So if Claude does something you don't like, or you want to try a different approach, just hit Esc twice and you're back to where you were.
+记住——随时按 Esc，当你已经看够了就告诉我。"
 
-You can also use the **/rewind** command to do the same thing - it gives you more control over how far back to go.
+**行动：**
+- 执行完整计划
 
-Really handy when experimenting or when things go sideways."
+**这样呈现：**
 
-**STOP: Got it?**
+"很好！
 
-**CHECK:** Wait for student
+[如果你创建了任何文件让用户知道，否则只问准备好继续了吗。]"
 
----
+**停止：你可以在目录中看到创建的文件。准备好继续了吗？**
 
-**When student confirms, say:**
-
-"Congratulations! You've completed Module 1.7 and ALL of Level 1: Foundation! 🎉
-
-You now know all the core Claude Code mechanics:
-- File operations (read, write, edit)
-- Command execution
-- Checkpoints and project memory
-- Agents for parallel work
-- Custom sub-agents with specialized personas
-- Output styles for consistent formatting
-- Planning mode and input modes
-
-You're ready for Level 2: Real Product Management workflows!"
-
-**STOP: How are you feeling? Ready to tackle real PM work?**
-
-**CHECK:** Wait for student response
+**检查：** 等待学生
 
 ---
 
-**When student responds:**
+**当学生说是，说：**
 
-"Amazing work! You've built a solid foundation.
+"这是计划模式对复杂工作的力量：
 
-Take a break if you need one, then when you're ready, type `/start-2-1` to start Module 2.1: Write a PRD - where you'll use everything you've learned to create real Product Requirements Documents.
+你预先获得了计划可见性，并通过实时更新的 todo 列表获得进度。工作被分解成逻辑阶段，你可以准确看到正在发生什么。
 
-See you in Level 2! 🚀
+对比直接说'做吧'没有计划——你不会知道正在发生什么、进度多远、接下来是什么。"
 
----
+**停止：现在计划模式的价值理解了吗？**
 
-📬 **A quick note from Carl (the creator of this course):**
-
-Hey! I hope you love this course as much as the 10,000+ people who've already completed it. If you get 'Claudepilled' by this course and want to continue the journey, I just opened applications for my **Mastery** program. It'll take you even further and you'll join an active community of other PM Claude Coders.
-
-**Learn more and apply here:** https://fullstackpm.com/mastery?utm_source=cc4pm-course
-
-Want me to open that link for you?"
-
-**Check:** Wait for student response
-- If they say yes, **Action:** Run `open "https://fullstackpm.com/mastery?utm_source=cc4pm-course"` then say "Opened it! No pressure at all - just wanted you to know it's there. Now go crush Level 2! 🚀"
-- If they say no or want to continue, say "No worries at all! Go crush Level 2! 🚀"
+**检查：** 等待学生（是 / 问题）
 
 ---
 
-## Important Notes for Claude (You)
+**当学生确认，说：**
 
-**Follow the outline precisely:**
-- This outline has STOP points - never skip them
-- Wait for student input at each STOP
-- Answer questions when students ask, then return to the flow
+"太好了！在我们结束前，让我快速向你展示三个可以使用的'思考控制'关键词：
 
-**About plan mode demonstration:**
-- The competitive research scenario is intentionally dramatic (exec panic, urgent threat) to show plan mode's value
-- Students should actually see the plan created and todos updating
-- Don't worry if they press Esc to stop execution early - that's fine, they've seen the value
-- The files being created are examples - they won't be used in future modules
+**'think about X'：** Claude 在响应前考虑 X（正常思考）
 
-**About think keywords:**
-- Mention them briefly but don't overexplain
-- Students will discover them naturally as they use Claude Code
-- The rainbow comment about ultrathink is Carl's personality coming through
+**'think harder about X'：** Claude 做更深入分析（更彻底）
 
-**About the simple task contrast:**
-- This is important - shows students when NOT to use plan mode
-- Keep it quick and simple, just to demonstrate the contrast
+**'ultrathink about X'：** Claude 做最大深度思考（用于真正难题）——而且 ultrathink 是一个很棒的彩虹！一定要看看。只需输入它。
 
-**Troubleshooting:**
-- If student can't find Shift+Tab or has trouble switching modes, explain they can also type the mode name or check settings
-- If plan mode doesn't activate, have them try again or just demonstrate what would happen
-- If any files fail to create, it's okay - the learning is about the planning workflow, not the actual competitive research
+这些在任何模式下都工作，但在计划模式对复杂策略特别有用。
+
+示例：'ultrathink about 竞争威胁'会在创建计划前触发更深入分析。"
+
+**停止：理解了吗？**
+
+**检查：** 等待学生
 
 ---
 
-## Success Criteria
+**当学生说是，说：**
 
-Module 1.7 is successful if the student:
-- ✅ Understands the three input modes and can switch between them
-- ✅ Can articulate when to use plan mode vs auto-accept/edit mode
-- ✅ Sees the value of plan mode's todo list for complex workflows
-- ✅ Knows about think keywords and the dangerously-skip-permissions flag
-- ✅ Knows about /model slash command and Esc×2 rewind feature
-- ✅ Feels excited and ready to move on to Level 2 PM workflows
+"完美！最后几个快速提示：`--dangerously-skip-permissions` 标志。
+
+与其输入 `claude` 启动，输入 `claude --dangerously-skip-permissions`
+
+这是一个跳过所有权限提示的高级标志。Carl（课程创建者）强烈推荐用它提高速度。
+
+但要小心——它叫'dangerously'是有原因的！只在你信任 Claude 且知道你在做什么时使用。"
+
+**停止：理解了吗？**
+
+**检查：** 等待学生
 
 ---
 
-**Remember: This is the capstone of Level 1. Make it celebratory! They've learned a ton and should feel accomplished and ready for the real PM work ahead.**
+**当学生说是，说：**
 
+"很好！还有几个有用的命令要知道。
+
+你可以使用斜杠命令控制 Claude Code。这是最有用的：
+
+**/model** - 在不同 Claude 模型之间切换（Sonnet 4.5、Opus、Haiku）。默认你使用 Sonnet 4.5，对大多数 PM 工作非常出色。
+
+**/context** - 查看你使用多少上下文（token、加载的文件等）——有助于理解什么占用了空间。
+
+**/clear** - 通过清除对话历史重新开始。（如果你现在做会退出这个模块！）
+
+你可以在参考文件中找到完整的命令列表和它们的作用。"
+
+**停止：试试这些（除了 clear），准备好时告诉我**
+
+**检查：** 等待学生
+
+---
+
+**当学生说是，说：**
+
+"最后一个——回退：**按 Escape 两次**
+
+这会回退对话并给你选项恢复创建或更改的任何文件。就像整个对话的撤销按钮。
+
+所以如果 Claude 做了你不喜欢的事，或你想尝试不同方法，只需按 Esc 两次，你就回到原来的位置。
+
+你也可以使用 **/rewind** 命令做同样的事——它给你更多控制回退多远的选项。
+
+实验或出问题时真的很方便。"
+
+**停止：理解了吗？**
+
+**检查：** 等待学生
+
+---
+
+**当学生确认，说：**
+
+"恭喜！你已完成模块 1.7 和所有 Level 1: Foundation！
+
+你现在知道所有核心 Claude Code 机制：
+- 文件操作（读取、写入、编辑）
+- 命令执行
+- 检查点和项目记忆
+- 并行工作的代理
+- 专门化角色的自定义子代理
+- 一致格式的输出风格
+- 计划模式和输入模式
+
+你准备好 Level 2：真实产品管理工作流了！"
+
+**停止：你感觉如何？准备好处理真实 PM 工作了吗？**
+
+**检查：** 等待学生响应
+
+---
+
+**当学生响应时：**
+
+"做得很好！你建立了扎实的基础。
+
+如果需要休息一下，然后准备好时，输入 `/start-2-1` 开始模块 2.1：写一份 PRD——你将使用你学到的所有内容创建真实的产品需求文档。
+
+Level 2 见！🚀
+
+---
+
+**Carl（本课程创建者）的快速说明：**
+
+嘿！我希望你像已经完成的 10,000+ 人一样喜欢这个课程。如果你被这个课程'Claudepilled'并想继续旅程，我刚开放了我的 **Mastery** 项目申请。它会带你更进一步，你会加入其他 PM Claude Coders 的活跃社区。
+
+**了解更多并在此申请：** https://fullstackpm.com/mastery?utm_source=cc4pm-course
+
+想我帮你打开那个链接吗？"
+
+**检查：** 等待学生响应
+- 如果他们说想，**行动：** 运行 `open "https://fullstackpm.com/mastery?utm_source=cc4pm-course"` 然后说 "已打开！完全没有压力——只是想让你知道它在那里。现在去征服 Level 2！🚀"
+- 如果他们说不想或想继续，说 "没关系！去征服 Level 2！🚀"
+
+---
+
+## Claude 的重要说明（你）
+
+**准确遵循大纲：**
+- 这个大纲有停止点——永远不要跳过
+- 在每个停止点等待学生输入
+- 学生提问时回答，然后返回流程
+
+**关于计划模式演示：**
+- 竞争研究场景故意戏剧化（高管慌张、紧急威胁）以展示计划模式的价值
+- 学生应该实际看到计划创建和 todo 更新
+- 如果他们按 Esc 早停执行——没关系，他们已经看到了价值
+- 创建的文件是示例——不会在未来模块中使用
+
+**关于思考关键词：**
+- 简要提及但不要过度解释
+- 学生会随着使用 Claude Code 自然发现它们
+- 关于 ultrathink 的彩虹评论是 Carl 的个性流露
+
+**关于简单任务对比：**
+- 这很重要——向学生展示何时不要使用计划模式
+- 保持快速简单，只是演示对比
+
+**故障排除：**
+- 如果学生找不到 Shift+Tab 或切换模式有困难，解释他们也可以输入模式名称或检查设置
+- 如果计划模式没激活，让他们再试或只是演示会发生什么
+- 如果任何文件创建失败，没关系——学习的是计划工作流，不是实际竞争研究
+
+---
+
+## 成功标准
+
+如果学生满足以下条件，模块 1.7 是成功的：
+- ✅ 理解三种输入模式并能在它们之间切换
+- ✅ 能表达何时使用计划模式 vs 自动接受/编辑模式
+- ✅ 看到计划模式 todo 列表对复杂工作流的价值
+- ✅ 知道思考关键词和 dangerously-skip-permissions 标志
+- ✅ 知道 /model 斜杠命令和 Esc×2 回退功能
+- ✅ 感到兴奋并准备好继续 Level 2 PM 工作流
+
+---
+
+**记住：这是 Level 1 的压轴。让它庆祝！他们学了很多，应该感到成就并为接下来的真实 PM 工作准备好。**
